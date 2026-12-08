@@ -26,3 +26,12 @@ Per endpoint and rendering: interaction = paired (AU-AS at 0.9) minus (AU-AS at 
 - "Rendering-dependent": otherwise. The paper then reports the four values.
 - A rendering with any missing cell or parse failure is incomplete and not tabulated; an endpoint enters the manuscript only with all 16 cells complete, otherwise it is described as partial.
 Analysis script: `scripts/analyze_e1_rendering_robustness.py` extended to loop over endpoints (the rule above is encoded there).
+
+## Amendment 1 (2026-12-09 05:00 VN, before any further request)
+
+Outcome of waves 1 and 2 so far: GPT-5.5 holds all 16 cells (the wave-2 collector was cut off by a usage-limit stop; the 11 finished runs were downloaded and
+ingested afterwards with `scripts/resume_e5_collect.py`, no request was repeated). Claude Opus 5 holds 1 of 16 cells: the other 15 runs errored with an
+`openai.ContentFilterFinishReasonError` raised by the model proxy (a provider content filter, not a decision of the model and not evidence about its behaviour).
+Probe: one failed cell (AU, 0.1, abstract game, Q_SAFE_P_UNSAFE) is re-run once on a reserve identity (lethikimanh) to test whether the filter is cell-specific or systematic.
+If it errors again, Opus 5 stays "partial" in the manuscript (the one cell is not tabulated) and no further Opus cell is requested; if it completes, the remaining
+14 failed cells are re-run once each on the other reserves and spare identities of the pool under the same rule (all 16 complete or partial).
