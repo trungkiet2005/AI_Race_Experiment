@@ -40,3 +40,9 @@ Failure records: pushes by chinguyentran, huynhthitrang and loanothyphng were re
 (no request reached the model; not evidence). Replacement from the declared reserve order: Gemini 3 Flash AS 0.1 on devivrejoie, AS 0.9 on mlinhbng, AU 0.1 on thinthinudng.
 The runner of the other five cells (mlbang, mlinh776, trungkiet, foundnotkiet, vkhoinguyen) stopped after the push validated and before the run step, because the driver script was
 rewritten while bash was executing it; those five are resumed with `SKIP_PUSH=1` (same baked source, no new push) and each runs once.
+
+## Amendment 2 (2026-12-09 06:45 VN, outcome of the Gemini 3 Flash cells)
+
+All four Gemini 3 Flash cells (identities mlbang, devivrejoie, mlinhbng, thinthinudng) ended in a run error within two minutes: under `reasoning=low` the route returned its reasoning trace
+(`<think>...`) in the message content, which the task's structured action decoder rejects as invalid JSON, and the transport retries were exhausted. No race completed and no action was
+substituted. By the plan's rule this is a refused contract, recorded as a failure, not as behaviour; Gemini 3 Flash is reported as untestable under the common contract and no further Gemini cell is requested.
