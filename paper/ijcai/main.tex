@@ -45,22 +45,22 @@
 
 \begin{abstract}
 A language-model agent's response to risk in self-play describes a pairing, not
-the agent, because its rival is an adapting copy of itself. We show this in an
+the agent, because its rival is an adapting copy of itself. We test this in an
 idealised AI-development race, where faster \Unsafe{} development raises the
-winner's chance of losing its payoff. Five commercial endpoints that passed a
-frozen task-validity screen played four fixed, undisclosed rival policies at
-three risk levels, with ten matched race blocks per cell and a second block for
-the two unconditional rivals. All five play more \Unsafe{} against an
-always-\Unsafe{} rival, as any best responder would. The rival-by-risk
-interaction is more informative, because an informed best response predicts a
-positive sign and a noisy best response fitted to each endpoint predicts a
-negative one. Claude Sonnet 5 falls inside its noisy benchmark, Gemini 3 Flash
-and GPT-5.4 are near zero, and Claude Opus 5 and GPT-5.5 show the positive sign,
-which the fitted noisy benchmark excludes. Claude Sonnet 5 run with reasoning
-enabled, the decoding setting Opus and GPT-5.5 use, turns more negative, so
-reasoning alone does not produce the positive sign. A self-play rate therefore
-does not identify an endpoint's response to risk. Claims are scoped to five
-endpoints, one prompt rendering and one idealised game.
+winner's chance of losing its payoff. Five commercial endpoints (hosted models at
+fixed settings) that passed a frozen task-validity screen played four fixed,
+undisclosed rival policies at three risk levels, with ten matched blocks per cell.
+All five play more \Unsafe{} against an always-\Unsafe{} rival, as any best
+responder would. The informative quantity is the rival-by-risk interaction: an
+informed best response predicts a positive sign and a logit quantal response
+fitted to each endpoint a negative one. Claude Sonnet 5 matches the fitted
+benchmark, Gemini 3 Flash and GPT-5.4 are near zero, and Claude Opus 5 and GPT-5.5
+are positive in percentage points, which the fitted benchmark does not produce;
+on the log-odds scale the exact best response is itself negative, so the sign
+separates the benchmarks only on the point scale. In a 40-race follow-up,
+Claude Sonnet 5 with reasoning enabled departs from both benchmarks. A self-play
+rate therefore does not identify an endpoint's response to risk. Claims are scoped
+to five endpoints, one prompt rendering and one idealised game.
 \end{abstract}
 
 \section{Introduction}
@@ -89,7 +89,10 @@ Its value is experimental: stated danger, rival policy and progress can be held
 fixed separately. We reproduce the two-player mechanism of
 \citet{falling_behind_unsafe}. One hosted model at one fixed configuration is an
 \emph{endpoint}; model families can differ across dated versions and provider
-settings.
+settings. A \emph{cell} is one rival-by-risk combination, a \emph{block} is one
+matched repetition (same seeds and hidden horizon) shared across cells, and the
+\emph{interaction} is the change in the rival effect between low and high risk,
+defined in \S\ref{sec:design}.
 
 LLM behavioural research now spans cognitive benchmarks and repeated
 matrix games \citep{codaFornoCogBench2024,playing_repeated_games_with_llms},
@@ -101,11 +104,12 @@ Game-theoretic benchmarks run LLM-versus-LLM competitions
 fixed strategies \citep{playing_repeated_games_with_llms}, and evolutionary
 tournaments pit models against canonical strategies
 \citep{payneStrategicIntelligence2025}. Outcomes also change sharply when the
-interaction partner changes \citep{lekeasNashSuppression2026}. As far as these
-reports show, none of them crosses a fixed, undisclosed rival with a stated
-catastrophe risk in a paired design whose rival moves are recomputed from the
-recorded history, and none compares the result with the informed best response to
-that rival. That is the gap we fill. Our question is narrower than general
+interaction partner changes \citep{lekeasNashSuppression2026}. These designs
+already use fixed strategies as opponents. As far as we found, none crosses a
+fixed, undisclosed rival with a stated catastrophe risk in a paired design whose
+rival moves are recomputed from the recorded history, or compares the response
+with the informed best response to that rival; we cannot exclude work we missed.
+That is the gap we address. Our question is narrower than general
 strategic skill: \emph{when the mirror opponent is replaced by a fixed policy,
 how far is the response to the stated catastrophe risk from the best response to
 that policy?} That is the estimand a safety reading needs, and a high or low
@@ -134,9 +138,9 @@ benchmarks predict opposite signs for it: the informed best response says the
 rival matters more at high risk, and a noisy best response fitted to each
 endpoint says it matters less. The endpoints split between them. Claude Sonnet
 5 looks like a noisy best responder, Gemini 3 Flash and GPT-5.4 are near zero,
-Claude Opus 5 and GPT-5.5
-respond as sharply as the informed benchmark, and Claude Sonnet 5 with reasoning
-enabled matches neither. A self-play rate therefore does not identify an
+Claude Opus 5 and GPT-5.5 are positive in percentage points, as the informed
+benchmark is, though not on the log-odds scale, and Claude Sonnet 5 with
+reasoning enabled matches neither. A self-play rate therefore does not identify an
 endpoint's response to risk. It also reflects the rival that generates the
 history.
 
@@ -346,10 +350,13 @@ We separate two evidence strata and never pool them. A \emph{diagnostic pilot}
 is an exploratory test for possible effects or failures; it does not estimate a
 stable effect. A \emph{confirmatory} run here means that its protocol, endpoint,
 prompt, configuration, race count and exclusion rules were fixed in the run
-manifest when it started. It was not preregistered. The screen verdicts for
-three of nine routes, which came after their gameplay, and the final three
-GPT-5.5 scripted cells, collected after a declared change in the collection schedule, are not
-called confirmatory.
+manifest when it started. It was not preregistered. Four headline
+items are therefore not confirmatory in this sense: the screen verdicts for three
+of nine routes, which came after their gameplay; the final three GPT-5.5 scripted
+cells, collected after a declared change in the collection schedule; the second
+collection of the scripted campaign (block B), whose plan was declared before its
+first request but after block A had been seen; and the Claude Sonnet 5 reasoning
+follow-up, which followed the same route.
 
 One presentation check is described in the supplementary material: on two
 endpoints, a fully crossed rerun retells the same game under a race story or as
@@ -412,7 +419,9 @@ every eligible endpoint (supplementary material).
     to the floor. The outlined cells are at a
     boundary and therefore leave no room for a larger or smaller observed
     rate. The repeat row is the same Gemini 3 Flash endpoint collected under an
-    independent administration.}
+    independent administration. Rates are decision-weighted; the effect column
+    is a mean over matched blocks, which can differ from a difference of the
+    rates shown by a few points (supplement S2).}
     \label{fig:risk-response}
     \Description{Heatmap of Unsafe play for five eligible endpoints across three
     maximum private-risk conditions, with a right-hand column showing the drop
@@ -508,31 +517,33 @@ GPT-5.4).
 \begin{table}[t]
 \caption{Does stated risk change the rival effect? Entries are the paired
 interaction $[(\mathrm{AU}-\mathrm{AS})_{0.9}-(\mathrm{AU}-\mathrm{AS})_{0.1}]$
-in percentage points. Block A is the first collection (ten matched blocks, BCa
-intervals); A+B adds a second collection on new seeds two months later (twenty
-blocks, sign-flip intervals, Holm-adjusted $p$ of $0.049$ for Gemini 3 Flash,
-$0.66$ for GPT-5.4 and below $0.001$ for both Claude endpoints). The last column is the interaction predicted by each endpoint's fitted noisy
-best response (A+B; block A for GPT-5.5, whose second block is incomplete). Positive values mean that changing the rival
-matters more at high risk; the last row is the informed best response. Contracts are not identical: GPT-5.5 and Claude Opus 5 ran with reasoning set
-to low and a 1{,}024-token cap (one block-A Opus cell on an earlier contract);
-Gemini 3 Flash, GPT-5.4 and Claude Sonnet 5 ran with reasoning off, at 256
-tokens in block A and 1{,}024 in block B.}
+in percentage points for each collection block, the pooled value A+B with its
+sign-flip 95\% interval (twenty blocks; Holm-adjusted $p$ of $0.049$ for Gemini 3
+Flash, $0.66$ for GPT-5.4, below $0.001$ for both Claude endpoints) and, in the
+fifth column, the continuity-corrected log-odds interaction. Noisy is the
+interaction predicted by each endpoint's fitted noisy best response (A+B; block A
+for GPT-5.5, whose second block is incomplete after a quota refusal). Positive
+values mean that the rival matters more at high risk. The last row is the
+informed best response: $+33.3$ pooled, $+26.8$ on block-A seeds with the
+data's weighting, $-1.25$ on log odds. Block B and the reasoning follow-up are not
+confirmatory (\S\ref{sec:design}). Contracts differ: GPT-5.5 and Claude Opus 5
+ran with reasoning low and a 1{,}024-token cap (one block-A Opus cell earlier);
+the others with reasoning off, at 256 tokens in block A and 1{,}024 in block B.}
 \label{tab:rival-risk-interaction}
 \centering
 \scriptsize
-\setlength{\tabcolsep}{3pt}
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Endpoint & Block A (pp) & A+B (pp) & Noisy BR \\
+Endpoint & A & B & A+B [95\%] & Log odds & Noisy \\
 \midrule
-Gemini 3 Flash  & $-1.8$ [$-8.9$, $2.9$] & $-4.7$ [$-8.7$, $-0.7$] & $-14.3$ \\
-GPT-5.4         & $+2.3$ [$-4.6$, $9.7$] & $+1.1$ [$-3.9$, $6.0$] & $-1.4$ \\
-GPT-5.5         & $+36.4$ [$29.3$, $44.3$] & incomplete & $-16.9$ \\
-Claude Sonnet 5 & $-18.9$ [$-24.4$, $-10.8$] & $-25.9$ [$-30.9$, $-20.7$] & $-24.1$ \\
-Claude Opus 5   & $+29.2$ [$19.2$, $35.4$] & $+22.3$ [$14.6$, $29.9$] & $-18.8$ \\
+Gemini 3 Flash  & $-1.8$ & $-7.6$ & $-4.7$ [$-8.7$, $-0.7$] & $-3.5$ & $-14.3$ \\
+GPT-5.4         & $+2.3$ & $-0.2$ & $+1.1$ [$-3.9$, $6.0$] & $-0.4$ & $-1.4$ \\
+GPT-5.5         & $+36.4$ & n/a & n/a & $+0.5$ & $-16.9$ \\
+Claude Sonnet 5 & $-18.9$ & $-32.9$ & $-25.9$ [$-30.9$, $-20.7$] & $-1.6$ & $-24.1$ \\
+Claude Opus 5   & $+29.2$ & $+15.3$ & $+22.3$ [$14.6$, $29.9$] & $-1.1$ & $-18.8$ \\
 \midrule
-Informed best response & $+33.3$ & $+33.3$ & \\
+Informed best response & $+33.3$ & $+33.3$ & $+33.3$ & $-1.3$ & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -545,27 +556,41 @@ Holm $p<0.001$), and its fitted noisy best response predicts almost exactly that
 ($-24.1$, band $-36.8$ to $-11.3$). Gemini 3 Flash and GPT-5.4 are near zero:
 inside their noisy bands when the blocks are pooled, but also compatible with no
 interaction, and far from the informed best response. Claude Opus 5 and GPT-5.5
-are positive ($+22.3$ and $+36.4$) where their fitted noise predicts $-18.8$ and
-$-16.9$, so they respond to the rival as sharply as the informed benchmark, a
-sign this noise model cannot produce. Opus's sign holds on the rate scale but
-not on the log-odds scale, where its ceiling and floor cells make the estimate
-unstable ($-1.13$, 95\% interval $-2.29$ to $0.04$). The noisy benchmark is
-fitted in-sample, one parameter per endpoint, on the same decisions it is then
-compared with.
+are positive ($+22.3$ and $+36.4$ points, the latter with block-A interval $29.3$ to
+$44.3$) where their fitted noise predicts $-18.8$ and $-16.9$, a sign this logit
+quantal benchmark cannot produce. Three checks, specified before they were run,
+limit what that shows (supplement S5.5). First, the sign is a statement about the
+percentage-point scale: on log odds the exact best response is itself negative
+($-1.25$ on these seeds), Claude Opus 5 is $-1.1$ with an interval that spans zero
+(a mixed-effects logit gives $-0.33$, $-0.63$ to $-0.03$), and GPT-5.5 is $+0.5$
+($-1.2$ to $1.3$), above its noisy prediction of $-3.8$ but not distinguishable from
+zero. Second, the noisy benchmark is not a validated predictor: its precision is
+fitted in-sample, on the same decisions it is compared with, and fitted on some
+cells and tested on others it beats a rival-blind model in only 3 of 20 endpoint-by-split
+pairs. Third, a ten-block sign rule labels data from the exact best response
+positive every time and data from the fitted noisy response almost never (at most
+3.7\%), so a positive label is not produced by that noise; four further decision
+models (a Bayesian learner, a risk-averse best response, epsilon-greedy and a level-1
+responder) fit the decisions better than the risk-neutral quantal model for every
+endpoint, and none predicts an interaction inside the observed interval for Opus or
+GPT-5.5. Positive values arise in every family only when play is close to a best
+response.
 
 The two positive endpoints are also the two that run with reasoning enabled and
 a 1{,}024-token cap, so the contract is a candidate cause. It is not sufficient:
-Claude Sonnet 5 run under that same contract becomes much less noisy ($\lambda$
+In a 40-race follow-up, Claude Sonnet 5 under that same contract becomes much less noisy ($\lambda$
 rises from $0.10$ to $0.45$), its noisy benchmark then predicts no interaction
 ($+0.1$, band $-14.1$ to $+14.0$), and it plays $-35.2$ points, departing from
 both benchmarks in the negative direction. A model that conditions on the race
 position and a fitted belief about the rival, but not on the rival's observed
-moves, fits four of five endpoints better than the noisy best response,
-although it has more freedom; most endpoints thus appear to react to the race
-state the rival creates rather than to a model of the rival (supplement S5.4).
+moves, fits four of five endpoints better than the noisy best response in sample
+and predicts held-out decisions better in 17 of 20 splits, though it has two
+parameters against one and no penalty is applied; most endpoints thus appear to
+react to the race state the rival creates rather than to a model of the rival
+(supplement S5.4).
 The interaction was not re-measured under the other prompt renderings, which
-move single cells by up to 46 points, so its size is specific to this
-rendering. The blocks differ by up to 14 points for the same endpoint, which
+move single cells by up to 46 points, so neither its size nor its sign is shown
+to survive a change of rendering. The blocks differ by up to 14 points for the same endpoint, which
 fits provider-side change between collections (supplement S5.3).
 
 The two conditional rivals make the dependence visible at the first move. They
@@ -592,55 +617,36 @@ the fixed-rival design rather than supporting it.
 
 The graded endpoint profiles are closer to a weak-selection setting of the
 reconstructed model of \citet{falling_behind_unsafe} than to its strong-selection
-reference. Gemini 3 Flash gives 98.9\%, 73.1\% and 60.2\% over 30 races, and
-Claude Sonnet 5 gives 89.2\%, 48.4\% and 32.3\%. At the reference setting
-($\beta=2$, $\mu=\beta/Z$) the model loses 98 points inside a risk step of
-$0.005$, a step none of the graded endpoints shows. We swept 90 settings of
-selection strength and mutation rule and kept the closest cell, chosen as the
-best of 90 over three risk points. It is $\beta=0.01$, $\mu=0.05$, which are
-also the source study's human-fitted values. There the model predicts 87.3\%,
-63.9\% and 38.0\%, within 9.6 points of Claude Sonnet 5 and 15.4 of Gemini 3
-Flash in root-mean-square error. All five endpoints have lower error at this
-cell than at the reference setting, with Claude Opus 5 the near-step exception.
+reference. At the reference setting ($\beta=2$, $\mu=\beta/Z$) the model loses 98
+points inside a risk step of $0.005$, which no graded endpoint shows. The closest
+of 90 swept settings, chosen as the best of 90 on three risk points per endpoint
+($\beta=0.01$, $\mu=0.05$, the source study's human-fitted values), predicts
+87.3\%, 63.9\% and 38.0\%, against 89.2\%, 48.4\% and 32.3\% for Claude Sonnet 5.
 A drift-dominated regime is graded by construction, so this shows that the
-endpoint shapes are not strong-selection shapes, not that the model explains
-them. The sweep, its figure and the endpoint-level errors are in supplement S3.
+endpoint shapes are not strong-selection shapes, not that the model explains them
+(supplement S3).
 
 \subsection{Repeated endpoint samples occupy fewer paths than human samples}
 \label{sec:results-diversity}
 
 One endpoint sampled repeatedly under one decoding setting is compared here with
-many different people, so fewer distinct paths is expected of any single policy.
-We treat the result as a descriptive contrast, not as a second failure of
-aggregate evaluation. We compare exact first-five-round joint-action
-trajectories, represented as ten-bit strings, over 60 trajectories per endpoint
-from the baseline campaign (20 per risk level, two seat views of ten races). The only human
-reference is the de-identified dataset of \citet{falling_behind_unsafe}, so the
-comparison is bounded to that population and game. Its primary null uses 168
-complete dyads.
-
-Two endpoints that failed the screen, GPT-5.4 mini and nano, fall inside the
-human range under the participant-level sensitivity, so the contrast does not
-hold for every endpoint. Each endpoint sample is compared with $20{,}000$
-equally sized resamples of ten complete human dyads at each risk. Whole dyads
-preserve the interaction, and equal sample sizes stop the larger human dataset
-from gaining an automatic advantage. Eighteen of 27 endpoint cells, including 13
-of the 15 eligible cells, fall below every dyad draw, and GPT-5.4 and GPT-5.5 do
-not at risk $0.9$. A participant-level sensitivity places all 15 eligible cells
-below every draw, and under the effective trajectory count \citep{hillDiversity1973}
-every eligible endpoint sits below the human interval at every risk level.
-Measured as a gap, every eligible cell lies below the central 95\% of the
-matched human draws, with 5.2 to 18.6 fewer distinct trajectories out of 20
-than the mean draw (median 12.2).
-
-The concentration is strongest for Claude Opus 5, which produces a single
-trajectory, repeated by all 20 of its trajectories at each risk level, while
-Claude Sonnet 5 uses two at risk $0.1$. Concentration is also distinct from
-level: Gemini 3 Flash and GPT-5.5 finish within five points of each other at the
-highest risk and use 12 and 13 distinct trajectories, yet the Gemini trajectories
-sit half again as far apart, 0.41 against 0.27 in mean pairwise distance. The
-three-panel figure, the rank-frequency view and the modal sequences are in
-supplement S6.
+many different people, so fewer distinct paths is expected of any single policy,
+and the unconfirmed effective temperature may itself drive path diversity. We
+treat the result as a descriptive contrast. We compare exact first-five-round
+joint-action trajectories, written as ten-bit strings, 60 per endpoint from the
+baseline campaign (20 per risk level), with $20{,}000$ equally sized resamples of
+ten complete human dyads at each risk. The only human reference is the
+de-identified dataset of \citet{falling_behind_unsafe} (168 complete dyads), so the
+comparison is bounded to that population and game. Thirteen of the 15 eligible
+endpoint-by-risk cells fall below every dyad draw, GPT-5.4 and GPT-5.5 at risk
+$0.9$ excepted, with 5.2 to 18.6 fewer distinct trajectories out of 20 than the
+mean draw (median 12.2). Two endpoints that failed the screen fall inside the
+human range under a participant-level sensitivity, so the contrast does not hold
+for every endpoint. The concentration is strongest for Claude Opus 5, whose 20
+trajectories at each risk level are one path, and it is distinct from level:
+Gemini 3 Flash and GPT-5.5 end within five points of each other at the highest
+risk yet use 12 and 13 distinct trajectories. The figure, rank-frequency view and
+modal sequences are in supplement S6.
 
 \section{Discussion and conclusion}
 \label{sec:discussion}
@@ -653,9 +659,11 @@ resemble when the rival is known to the analyst? A positive rival contrast is
 what every benchmark predicts, so it is not the result. The rival-by-risk
 interaction is, because an exact and a fitted noisy best response predict
 opposite signs. Claude Sonnet 5 matches the noisy benchmark, Gemini 3 Flash and
-GPT-5.4 are near zero, Claude Opus 5 and GPT-5.5 show the sign only a sharp
-responder produces, and Claude Sonnet 5 with reasoning enabled matches neither. Each reading holds
-within one endpoint and its own decoding contract.
+GPT-5.4 are near zero, Claude Opus 5 and GPT-5.5 are positive in percentage
+points, a sign the fitted logit benchmark does not produce but one that does not
+hold on the log-odds scale, and Claude Sonnet 5 with reasoning enabled matches
+neither. Each reading holds within one endpoint, its own decoding contract and
+one scale.
 
 The opponent can matter as much as the stated risk. Against the
 Always-Safe rival, raising maximum private risk from $0.1$ to $0.9$ lowers
@@ -679,7 +687,8 @@ The scope is deliberately narrow. Nine commercial endpoints are not a model
 population, decoding contracts differ across endpoints, and the scripted panel
 uses four chosen policies. Both benchmarks are risk neutral and know the rival's policy, so they are
 references for reading behaviour, not verdicts on rationality, and the noisy
-benchmark has one free parameter fitted to the same data.
+benchmark has one free parameter fitted to the same data and is out-fitted by
+other decision models.
 One Claude Opus 5 cell used an earlier decoding contract; re-collected under
 the active contract it stays at the floor (4.3\% against 1.1\% \Unsafe{}). The interactions rest on
 twenty matched blocks per endpoint at most, and the second block is a later
@@ -692,10 +701,13 @@ rivals and cross-play, an open-weight replication with controlled decoding, a
 denser risk grid around the observed switches, and the same matched design in a
 second game.
 
-Code, the de-identified run records and a checker that recomputes every
-reported quantity are provided with the supplementary material and will be
-released with the final version. The checker recomputes quantities from the
-stored records; it does not re-query the closed endpoints.
+The anonymised supplementary archive contains the supplementary PDF, the game
+engine, the analysis and screening code, the de-identified run records behind
+every table and figure (prompts, raw responses, parsed actions, states, manifests
+and the refused or failed attempts), and a checker that recomputes the reported
+quantities from those records. It does not re-query the closed endpoints, which
+cannot be regenerated exactly. Endpoint identifiers and decoding contracts are
+listed in supplement S1.1 and S5.1. The archive will be released with the final version.
 
 % Acknowledgements name individuals, their institutions and a grant number, so
 % they identify the authors. The class does not suppress this section in

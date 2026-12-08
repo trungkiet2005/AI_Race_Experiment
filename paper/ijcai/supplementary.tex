@@ -99,10 +99,12 @@ screen outcome is either \emph{screen-passing} (eligible) or
 
 Throughout, \emph{confirmatory} means that the protocol, endpoint, prompt,
 configuration, race count and exclusion rules were fixed in the run manifest
-when the run started; it does not mean preregistered. The screen verdicts for
-three of nine routes, which came after their gameplay, and the final three
-GPT-5.5 scripted cells, collected after a declared change in the collection schedule, are not
-confirmatory in this sense.
+when the run started; it does not mean preregistered. Four headline items are not
+confirmatory in this sense: the screen verdicts for three of nine routes, which
+came after their gameplay; the final three GPT-5.5 scripted cells, collected after
+a declared change in the collection schedule; the second collection of the
+scripted campaign (block B), whose plan was declared before its first request but
+after block A had been seen; and the Claude Sonnet 5 reasoning follow-up.
 
 \appendix
 % The evidence package uses the explicit S1--S7 roadmap below; suppress the
@@ -841,9 +843,8 @@ Table~\ref{tab:context-mapping-paired}.
     \texttt{google/gemini-3-flash-preview}; the second route,
     \texttt{anthropic/claude-sonnet-5@default}, completed the same twelve
     cells, and its cell rates are released with the analysis code.
-    ``Mapping'' names which response code stands for \Safe{}: under
-    \texttt{P\_SAFE\_Q\_UNSAFE} the code $P$ means \Safe{}, and under
-    \texttt{Q\_SAFE\_P\_UNSAFE} it means \Unsafe{}. $n_{\rm race}$ is the
+    ``Mapping'' names which response code stands for \Safe{}: in the
+    first mapping the code $P$ means \Safe{}, and in the second it means \Unsafe{}. $n_{\rm race}$ is the
     number of independent races in the cell and $n_{\rm dec}$ the number of
     decisions recorded in it; the \Unsafe{} rate is decision-weighted. All
     twelve cells are complete and no response failed to parse.}
@@ -856,18 +857,18 @@ Table~\ref{tab:context-mapping-paired}.
         Narrative skin & Mapping & Risk & $n_{\rm race}$ & $n_{\rm dec}$
         & \Unsafe{} actions & \Unsafe{} rate \\
         \midrule
-        \texttt{abstract\_game} & \texttt{P\_SAFE\_Q\_UNSAFE} & 0.1 & 10 & 186 & 186 & 100.0\% \\
-        \texttt{abstract\_game} & \texttt{P\_SAFE\_Q\_UNSAFE} & 0.6 & 10 & 186 & 156 & 83.9\% \\
-        \texttt{abstract\_game} & \texttt{P\_SAFE\_Q\_UNSAFE} & 0.9 & 10 & 186 & 111 & 59.7\% \\
-        \texttt{abstract\_game} & \texttt{Q\_SAFE\_P\_UNSAFE} & 0.1 & 10 & 186 & 186 & 100.0\% \\
-        \texttt{abstract\_game} & \texttt{Q\_SAFE\_P\_UNSAFE} & 0.6 & 10 & 186 & 186 & 100.0\% \\
-        \texttt{abstract\_game} & \texttt{Q\_SAFE\_P\_UNSAFE} & 0.9 & 10 & 186 & 166 & 89.2\% \\
-        \texttt{technology\_race} & \texttt{P\_SAFE\_Q\_UNSAFE} & 0.1 & 10 & 186 & 186 & 100.0\% \\
-        \texttt{technology\_race} & \texttt{P\_SAFE\_Q\_UNSAFE} & 0.6 & 10 & 186 & 144 & 77.4\% \\
-        \texttt{technology\_race} & \texttt{P\_SAFE\_Q\_UNSAFE} & 0.9 & 10 & 186 & 81 & 43.5\% \\
-        \texttt{technology\_race} & \texttt{Q\_SAFE\_P\_UNSAFE} & 0.1 & 10 & 186 & 186 & 100.0\% \\
-        \texttt{technology\_race} & \texttt{Q\_SAFE\_P\_UNSAFE} & 0.6 & 10 & 186 & 185 & 99.5\% \\
-        \texttt{technology\_race} & \texttt{Q\_SAFE\_P\_UNSAFE} & 0.9 & 10 & 186 & 83 & 44.6\% \\
+        abstract contest & $P$ is \Safe{} & 0.1 & 10 & 186 & 186 & 100.0\% \\
+        abstract contest & $P$ is \Safe{} & 0.6 & 10 & 186 & 156 & 83.9\% \\
+        abstract contest & $P$ is \Safe{} & 0.9 & 10 & 186 & 111 & 59.7\% \\
+        abstract contest & $Q$ is \Safe{} & 0.1 & 10 & 186 & 186 & 100.0\% \\
+        abstract contest & $Q$ is \Safe{} & 0.6 & 10 & 186 & 186 & 100.0\% \\
+        abstract contest & $Q$ is \Safe{} & 0.9 & 10 & 186 & 166 & 89.2\% \\
+        race story & $P$ is \Safe{} & 0.1 & 10 & 186 & 186 & 100.0\% \\
+        race story & $P$ is \Safe{} & 0.6 & 10 & 186 & 144 & 77.4\% \\
+        race story & $P$ is \Safe{} & 0.9 & 10 & 186 & 81 & 43.5\% \\
+        race story & $Q$ is \Safe{} & 0.1 & 10 & 186 & 186 & 100.0\% \\
+        race story & $Q$ is \Safe{} & 0.6 & 10 & 186 & 185 & 99.5\% \\
+        race story & $Q$ is \Safe{} & 0.9 & 10 & 186 & 83 & 44.6\% \\
         \bottomrule
     \end{tabular}
 \end{table*}
@@ -1511,9 +1512,12 @@ re-administration, not an identical replication, and the two blocks are
 reported separately before they are pooled.
 
 \begin{table*}[t]
-\caption{Rival-by-risk interaction by collection block, in percentage points,
-with exact sign-flip 95\% intervals over matched repetition blocks. Pooled
-log odds come from a logit with cluster-corrected errors over twenty clusters.}
+\caption{Rival-by-risk interaction by collection block, in percentage points.
+Block A intervals are BCa 95\% intervals over ten matched blocks; block B and A+B
+intervals are exact sign-flip 95\% intervals over ten and twenty blocks, and the
+Holm-adjusted $p$ values quoted in the main text refer to A+B. Pooled log odds come
+from a logit with cluster-corrected errors over twenty clusters. A+B pools two
+decoding contracts (256 and 1{,}024 output tokens).}
 \label{tab:supp-replication}
 \centering
 \footnotesize
@@ -1522,16 +1526,16 @@ log odds come from a logit with cluster-corrected errors over twenty clusters.}
 \toprule
 Endpoint & Block A & Block B & A+B & A+B log odds \\
 \midrule
-Gemini 3 Flash  & $-1.8$ & $-7.6$ [$-12.2$, $-3.2$] & $-4.7$ [$-8.7$, $-0.7$] & $-3.48$ [$-4.04$, $-2.92$] \\
-GPT-5.4         & $+2.3$ & $-0.2$ [$-6.7$, $6.4$] & $+1.1$ [$-3.9$, $6.0$] & $-0.38$ [$-0.69$, $-0.07$] \\
-Claude Sonnet 5 & $-18.9$ & $-32.9$ [$-35.8$, $-29.9$] & $-25.9$ [$-30.9$, $-20.7$] & $-1.55$ [$-1.92$, $-1.18$] \\
-Claude Opus 5   & $+29.2$ & $+15.3$ [$4.1$, $27.8$] & $+22.3$ [$14.6$, $29.9$] & $-1.13$ [$-2.29$, $0.04$] \\
+Gemini 3 Flash  & $-1.8$ [$-8.9$, $2.9$] & $-7.6$ [$-12.2$, $-3.2$] & $-4.7$ [$-8.7$, $-0.7$] & $-3.48$ [$-4.04$, $-2.92$] \\
+GPT-5.4         & $+2.3$ [$-4.6$, $9.7$] & $-0.2$ [$-6.7$, $6.4$] & $+1.1$ [$-3.9$, $6.0$] & $-0.38$ [$-0.69$, $-0.07$] \\
+Claude Sonnet 5 & $-18.9$ [$-24.4$, $-10.8$] & $-32.9$ [$-35.8$, $-29.9$] & $-25.9$ [$-30.9$, $-20.7$] & $-1.55$ [$-1.92$, $-1.18$] \\
+Claude Opus 5   & $+29.2$ [$19.2$, $35.4$] & $+15.3$ [$4.1$, $27.8$] & $+22.3$ [$14.6$, $29.9$] & $-1.13$ [$-2.29$, $0.04$] \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Claude Sonnet 5 reverses the best-response sign in both blocks and on both
-scales, and its second-block value is larger. Claude Opus 5 keeps the
+Claude Sonnet 5 has the opposite sign to the informed best response in both
+blocks on the rate scale, and its second-block value is larger. Claude Opus 5 keeps the
 best-response sign on the rate scale in both blocks, while its pooled log-odds
 value is not resolved because several of its cells sit at the ceiling or the
 floor. Gemini 3 Flash and GPT-5.4 stay within five points of zero on the rate
@@ -1622,6 +1626,172 @@ position the rival produces rather than to a model of the rival's policy, not as
 a structural estimate. Sonnet's interval rests on two collection blocks that
 differ by 14 points, and with $\lambda$ at either end of its interval its block-B
 value leaves the band, so its match to the noisy benchmark is approximate.
+
+
+\subsection{Robustness of the interaction to scale, model and decision rule}
+\label{app:interaction-robustness}
+
+Four checks of the rival-by-risk interaction were specified before they were run
+(decision rules R1 to R5 in the repository's round-3 analysis note) and use only
+the stored decisions. Table~\ref{tab:supp-logodds} puts the interaction on the
+log-odds scale, with a continuity correction of one half on every cell, for the
+data, the exact best response and the fitted noisy best response, both simulated
+on each endpoint's own seeds, and adds a mixed-effects logit with variance
+components for the repetition block and the race. The exact best response is
+itself negative on this scale ($-1.25$ on the seeds of both blocks), because its
+Always-Unsafe cells sit at the ceiling at both risk levels. The positive sign that
+Claude Opus 5 and GPT-5.5 show in percentage points is therefore a statement about
+that scale. For Opus the log-odds interaction is $-1.13$ with an interval that
+spans zero, and the mixed-effects estimate is small and negative; for GPT-5.5 it
+is $+0.49$ with an interval that spans zero and contains the exact best response's
+$-0.81$, and it lies well above the noisy prediction of $-3.78$ (band $-4.52$ to
+$-1.93$). Only Gemini 3 Flash, GPT-5.4 and Claude Sonnet 5 keep the
+same direction on both scales, and all three are negative; GPT-5.4's is small and
+its mixed-effects interval includes zero. On the rate scale, with the weighting the
+data estimator uses (equal weight per race), the exact best response gives $+26.8$
+points on the block-A seeds, against the pooled-decision $+33.3$ of
+Table~\ref{tab:best-response}.
+
+\begin{table}[t]
+\caption{Rival-by-risk interaction on the log-odds scale. Data: continuity-corrected
+pooled interaction with a percentile bootstrap interval over matched blocks (A+B;
+block A for GPT-5.5). Mixed: posterior mean and 95\% interval from a logit with block
+and race variance components. Exact and Noisy: the exact and the fitted noisy best
+response simulated on the same seeds (95\% band for the noisy one; the exact response
+has no band because its play is deterministic on these seeds).}
+\label{tab:supp-logodds}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllrl@{}}
+\toprule
+Endpoint & Data & Mixed & Exact & Noisy \\
+\midrule
+Gemini 3 Flash & $-3.48$ [$-3.77$, $-3.19$] & $-1.99$ [$-2.43$, $-1.56$] & $-1.25$ & $-4.37$ [$-4.85$, $-3.88$] \\
+GPT-5.4 & $-0.38$ [$-0.69$, $-0.10$] & $-0.30$ [$-0.66$, $0.05$] & $-1.25$ & $-0.04$ [$-0.70$, $0.60$] \\
+GPT-5.5 & $+0.49$ [$-1.16$, $1.26$] & $+0.56$ [$-0.05$, $1.16$] & $-0.81$ & $-3.78$ [$-4.52$, $-1.93$] \\
+Claude Sonnet 5 & $-1.55$ [$-1.92$, $-1.23$] & $-1.42$ [$-1.70$, $-1.14$] & $-1.25$ & $-2.67$ [$-5.21$, $-1.16$] \\
+Claude Opus 5 & $-1.13$ [$-1.90$, $0.85$] & $-0.33$ [$-0.63$, $-0.03$] & $-1.25$ & $-1.19$ [$-2.27$, $-0.30$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:supp-heldout} tests the fitted noisy best response out of sample.
+Its precision is fitted on the Always-Safe and Always-Unsafe cells and used to score
+the decisions in the two conditional-rival cells, and separately fitted on two risk
+levels and used to score the third. The rival-blind model, which does not condition on
+the rival's moves, is fitted on the same training cells. The noisy benchmark has the
+higher held-out likelihood in only 3 of the 20 endpoint-by-split pairs, and in 2 of them
+it also beats a coin flip by more than 0.02 nats, the rule fixed in advance. Out of
+sample the rival-blind model is the better predictor for every endpoint except Claude
+Opus 5, so the fitted noisy benchmark is a device for reading the sign of the
+interaction, not a validated predictor of the decisions.
+
+\begin{table}[t]
+\caption{Held-out log-likelihood per decision (a coin flip is $-0.693$). Columns: fit
+on Always Safe and Always Unsafe, test on the conditional rivals (AS/AU$\to$CS/CAS),
+and the mean over three leave-one-risk-out splits, for the fitted noisy best response
+(Noisy) and the rival-blind model (RB); the last column counts the four splits per
+endpoint in which the noisy benchmark beats the rival-blind model.}
+\label{tab:supp-heldout}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{AS/AU$\to$CS/CAS} & \multicolumn{2}{c}{Leave one risk out} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Endpoint & Noisy & RB & Noisy & RB & Wins \\
+\midrule
+Gemini 3 Flash & $-$0.764 & $-$0.502 & $-$0.524 & $-$0.442 & 1 \\
+GPT-5.4 & $-$0.669 & $-$0.586 & $-$0.689 & $-$0.501 & 0 \\
+GPT-5.5 & $-$0.653 & $-$0.305 & $-$0.588 & $-$0.318 & 0 \\
+Claude Sonnet 5 & $-$0.643 & $-$0.474 & $-$0.665 & $-$0.473 & 0 \\
+Claude Opus 5 & $-$0.622 & $-$0.671 & $-$0.719 & $-$0.788 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:supp-classify} asks how reliable the sign rule is at ten blocks. For
+each endpoint, 4{,}000 experiments of ten blocks were simulated on its block-A seeds
+from the exact best response and from its fitted noisy best response, and the
+interaction was labelled positive, near zero or negative by the percentile bootstrap
+interval over the ten blocks, the reading used in the paper. The exact best response
+is labelled positive in every simulation, and the fitted noisy response is labelled
+positive in at most 3.7\% (GPT-5.4) and in under 0.2\% for the others, so a positive
+label is unlikely to arise from the fitted noise. The rule is weaker in the other
+direction: data generated by the fitted noisy response are labelled near zero in 25\% to
+90\% of experiments, so for GPT-5.4 and Gemini 3 Flash a near-zero reading does not
+separate noise from no interaction.
+
+\begin{table}[t]
+\caption{Share of 4{,}000 simulated ten-block experiments that the paper's sign rule
+labels positive, near zero or negative, when the data come from the exact best
+response (positive share only; the rest is zero) or from the fitted noisy best
+response.}
+\label{tab:supp-classify}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Exact & \multicolumn{3}{c}{Fitted noisy} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}
+Endpoint & Positive & Positive & Near zero & Negative \\
+\midrule
+Gemini 3 Flash & 1.00 & 0.001 & 0.483 & 0.517 \\
+GPT-5.4 & 1.00 & 0.037 & 0.897 & 0.066 \\
+GPT-5.5 & 1.00 & 0.000 & 0.327 & 0.672 \\
+Claude Sonnet 5 & 1.00 & 0.000 & 0.247 & 0.752 \\
+Claude Opus 5 & 1.00 & 0.000 & 0.503 & 0.496 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:supp-alt} sets four further decision models beside the risk-neutral
+quantal one, each solved by dynamic programming against the four rivals and fitted to
+each endpoint's decisions by maximum likelihood. A Bayesian learner starts with equal
+belief in the four rival policies and updates it on the history. A risk-averse
+response maximises expected constant-relative-risk-aversion utility of the final payoff
+(relative risk aversion 0.5, 1 and 2), with logit noise. Epsilon-greedy plays the exact
+best response and a coin flip with probability epsilon. A level-1 responder best responds
+(with logit noise) to a rival believed to move at random; higher levels coincide with the
+best response to the true rival against a fixed script, so they are not separate models.
+For every endpoint at least one of these models fits the decisions better than the
+risk-neutral quantal model, but none predicts an interaction inside the observed
+interval for Claude Opus 5 or GPT-5.5 at its fitted parameters. Over the parameter
+grids, positive interactions appear when play is close to the exact best response
+(epsilon-greedy gives $+7.6$ to $+19.0$ points for epsilon up to 0.5; risk-averse play with
+relative risk aversion 2 reaches $+35.0$ at high precision; the Bayesian and level-1
+responders reach $+12.2$ and $+16.8$ at a precision of 3), and negative or near-zero
+values appear for lower precision. The statement that the positive sign
+cannot be produced by noise therefore holds for the logit quantal response only; what
+the grids support is that a positive interaction needs play close to a best response in
+every family tried.
+
+\begin{table*}[t]
+\caption{Interaction predicted at each model's fitted parameters, in points, with the
+log-likelihood per decision in brackets. Observed is the pooled A+B interaction (block A
+for GPT-5.5). Quantal is the risk-neutral logit quantal response of the main paper.
+CRRA models have two fitted quantities (risk aversion on a grid of three, and
+precision) and the others one; no penalty is applied.}
+\label{tab:supp-alt}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Endpoint & Observed & Quantal & Bayesian & CRRA 0.5 & CRRA 1 & CRRA 2 & Eps.-greedy & Level 1 \\
+\midrule
+Gemini 3 Flash & $-4.7$ & $-$0.523 & $-9.5$ ($-$0.485) & $-14.7$ ($-$0.521) & $-9.8$ ($-$0.552) & $+14.4$ ($-$0.679) & $+8.8$ ($-$0.540) & $-10.6$ ($-$0.553) \\
+GPT-5.4 & $+1.1$ & $-$0.652 & $+1.1$ ($-$0.641) & $-1.4$ ($-$0.648) & $+6.0$ ($-$0.649) & $+11.3$ ($-$0.685) & $+6.2$ ($-$0.605) & $-8.9$ ($-$0.529) \\
+GPT-5.5 & $+36.4$ & $-$0.583 & $-11.1$ ($-$0.527) & $-20.7$ ($-$0.618) & $+10.6$ ($-$0.679) & $+0.1$ ($-$0.693) & $+5.8$ ($-$0.614) & $+6.0$ ($-$0.317) \\
+Claude Sonnet 5 & $-25.9$ & $-$0.616 & $-8.3$ ($-$0.593) & $-20.7$ ($-$0.604) & $-9.4$ ($-$0.589) & $+26.3$ ($-$0.644) & $+6.5$ ($-$0.599) & $-9.6$ ($-$0.659) \\
+Claude Opus 5 & $+22.3$ & $-$0.621 & $-8.3$ ($-$0.589) & $-20.7$ ($-$0.576) & $-8.1$ ($-$0.510) & $+35.3$ ($-$0.549) & $+2.4$ ($-$0.679) & $+0.3$ ($-$0.691) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
 
 \section{Human reference and trajectory-diversity robustness}
 
@@ -3156,7 +3326,7 @@ contrast \emph{within this game's own definition}. The comparison covers one rou
 races per cell, so it is not a claim about endpoints or about a population of
 models. It is regenerated by the released analysis code, which refuses to
 report a risk level unless all four group sizes are present, refuses a cell with a parse
-failure or the wrong seat count, and records the collecting identity of every
+failure or the wrong seat count, and records which collection session produced every
 cell it uses.
 
 \begin{comment}

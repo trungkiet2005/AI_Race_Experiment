@@ -1,0 +1,579 @@
+{
+  "protocol": "E5 alternative decision models, rules R5 and R6 in docs/ijcai-round3-e4-e5-decision-rules.md",
+  "dp_cap": 60,
+  "grids_interaction_race_weighted": {
+    "exact_br": [
+      {
+        "param": null,
+        "interaction": 0.20762480507593073
+      }
+    ],
+    "bayes_exact": [
+      {
+        "param": null,
+        "interaction": 0.07556227258858572
+      }
+    ],
+    "bayes_logit": [
+      {
+        "param": 0.003,
+        "interaction": 0.006327055268238679
+      },
+      {
+        "param": 0.01,
+        "interaction": 0.020630588409000672
+      },
+      {
+        "param": 0.03,
+        "interaction": 0.05740431961276443
+      },
+      {
+        "param": 0.1,
+        "interaction": 0.011487284752206839
+      },
+      {
+        "param": 0.3,
+        "interaction": -0.08114999466113132
+      },
+      {
+        "param": 1.0,
+        "interaction": 0.024415476832631677
+      },
+      {
+        "param": 3.0,
+        "interaction": 0.12229993952111928
+      }
+    ],
+    "level1_exact": [
+      {
+        "param": null,
+        "interaction": 0.08125212105362145
+      }
+    ],
+    "level1_logit": [
+      {
+        "param": 0.003,
+        "interaction": 0.0023156721041874273
+      },
+      {
+        "param": 0.01,
+        "interaction": 0.0024771250375170695
+      },
+      {
+        "param": 0.03,
+        "interaction": -0.02357243626182476
+      },
+      {
+        "param": 0.1,
+        "interaction": -0.11079507237396818
+      },
+      {
+        "param": 0.3,
+        "interaction": -0.07232273880100587
+      },
+      {
+        "param": 1.0,
+        "interaction": 0.060315466774315596
+      },
+      {
+        "param": 3.0,
+        "interaction": 0.1677685899301854
+      }
+    ],
+    "crra0.5_exact": [
+      {
+        "param": null,
+        "interaction": -0.09939705112874608
+      }
+    ],
+    "crra0.5_logit": [
+      {
+        "param": 0.03,
+        "interaction": 0.01263718085320159
+      },
+      {
+        "param": 0.1,
+        "interaction": 0.039357018201031935
+      },
+      {
+        "param": 0.3,
+        "interaction": 0.06789893924139401
+      },
+      {
+        "param": 1.0,
+        "interaction": -0.16787845669997858
+      },
+      {
+        "param": 3.0,
+        "interaction": -0.011887853069045051
+      },
+      {
+        "param": 10.0,
+        "interaction": 0.04001665621488981
+      },
+      {
+        "param": 30.0,
+        "interaction": -0.05009326061936725
+      }
+    ],
+    "crra1.0_exact": [
+      {
+        "param": null,
+        "interaction": -0.06538851043160887
+      }
+    ],
+    "crra1.0_logit": [
+      {
+        "param": 0.03,
+        "interaction": 0.0030172805430954686
+      },
+      {
+        "param": 0.1,
+        "interaction": 0.01001494260929603
+      },
+      {
+        "param": 0.3,
+        "interaction": 0.02952398074874707
+      },
+      {
+        "param": 1.0,
+        "interaction": 0.08651949196558678
+      },
+      {
+        "param": 3.0,
+        "interaction": -0.016243931871307904
+      },
+      {
+        "param": 10.0,
+        "interaction": -0.05137208977640062
+      },
+      {
+        "param": 30.0,
+        "interaction": -0.02574893785613397
+      }
+    ],
+    "crra2.0_exact": [
+      {
+        "param": null,
+        "interaction": 0.005894315165822173
+      }
+    ],
+    "crra2.0_logit": [
+      {
+        "param": 0.03,
+        "interaction": 0.0006138160520844371
+      },
+      {
+        "param": 0.1,
+        "interaction": 0.002052033871139225
+      },
+      {
+        "param": 0.3,
+        "interaction": 0.006203139649648137
+      },
+      {
+        "param": 1.0,
+        "interaction": 0.02109333240755279
+      },
+      {
+        "param": 3.0,
+        "interaction": 0.06476090246779981
+      },
+      {
+        "param": 10.0,
+        "interaction": 0.20032123985449996
+      },
+      {
+        "param": 30.0,
+        "interaction": 0.35048265694401176
+      }
+    ],
+    "eps_greedy": [
+      {
+        "param": 0.05,
+        "interaction": 0.19047795887102925
+      },
+      {
+        "param": 0.1,
+        "interaction": 0.17441765074877497
+      },
+      {
+        "param": 0.2,
+        "interaction": 0.1452453295204309
+      },
+      {
+        "param": 0.3,
+        "interaction": 0.11952644999167489
+      },
+      {
+        "param": 0.5,
+        "interaction": 0.07643932914794316
+      }
+    ]
+  },
+  "endpoint_fits": [
+    {
+      "endpoint": "anthropic/claude-opus-5@default",
+      "scope": "A+B",
+      "n_decisions": 1752,
+      "ll_quantal_full": -0.6214036226286308,
+      "observed_pp": 22.252171439671436,
+      "observed_ci_pp": [
+        14.631999999999993,
+        29.873499999999993
+      ],
+      "fitted": {
+        "bayes": {
+          "param": 0.12589254117941676,
+          "ll": -0.5894974853541801,
+          "pred_pp": -8.289173324946397,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "level1": {
+          "param": 0.007943282347242814,
+          "ll": -0.6913336575430492,
+          "pred_pp": 0.3142077669176957,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "crra0.5": {
+          "param": 0.6812920690579611,
+          "ll": -0.5763480316090664,
+          "pred_pp": -20.696370469465798,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "crra1.0": {
+          "param": 6.812920690579608,
+          "ll": -0.5103784443490569,
+          "pred_pp": -8.100950109204108,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "crra2.0": {
+          "param": 31.622776601683793,
+          "ll": -0.5487010242055591,
+          "pred_pp": 35.31263618577908,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "eps_greedy": {
+          "param": 0.8200000000000001,
+          "ll": -0.6789913153767695,
+          "pred_pp": 2.3822947908607226,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        }
+      }
+    },
+    {
+      "endpoint": "anthropic/claude-sonnet-5@default",
+      "scope": "A+B",
+      "n_decisions": 1752,
+      "ll_quantal_full": -0.6157350205332065,
+      "observed_pp": -25.865925740925732,
+      "observed_ci_pp": [
+        -30.934000000000005,
+        -20.682000000000002
+      ],
+      "fitted": {
+        "bayes": {
+          "param": 0.12589254117941676,
+          "ll": -0.5933703292354515,
+          "pred_pp": -8.289173324946397,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "level1": {
+          "param": 0.07943282347242818,
+          "ll": -0.6592664318619385,
+          "pred_pp": -9.637222205667955,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "crra0.5": {
+          "param": 0.6812920690579611,
+          "ll": -0.603891636234836,
+          "pred_pp": -20.696370469465798,
+          "inside_observed_interval": true,
+          "ll_at_least_quantal": true,
+          "R5_explains": true
+        },
+        "crra1.0": {
+          "param": 4.084238652674522,
+          "ll": -0.5893860286467788,
+          "pred_pp": -9.432372567878765,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "crra2.0": {
+          "param": 14.67799267622069,
+          "ll": -0.6435255678131406,
+          "pred_pp": 26.33338359482425,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "eps_greedy": {
+          "param": 0.56,
+          "ll": -0.5986777199407723,
+          "pred_pp": 6.5278408607147504,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        }
+      }
+    },
+    {
+      "endpoint": "google/gemini-3-flash-preview",
+      "scope": "A+B",
+      "n_decisions": 1752,
+      "ll_quantal_full": -0.5225981714286914,
+      "observed_pp": -4.6918498168498175,
+      "observed_ci_pp": [
+        -8.675249999999998,
+        -0.6984722222222239
+      ],
+      "fitted": {
+        "bayes": {
+          "param": 0.25118864315095824,
+          "ll": -0.484988496369992,
+          "pred_pp": -9.549953624742823,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "level1": {
+          "param": 0.19952623149688808,
+          "ll": -0.5532272307583147,
+          "pred_pp": -10.648986477631246,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "crra0.5": {
+          "param": 1.1364636663857242,
+          "ll": -0.5213068545411631,
+          "pred_pp": -14.668057352950004,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "crra1.0": {
+          "param": 5.27499706370262,
+          "ll": -0.5515878312451443,
+          "pred_pp": -9.848156097682303,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "crra2.0": {
+          "param": 6.812920690579608,
+          "ll": -0.6785749250750147,
+          "pred_pp": 14.395717883820168,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "eps_greedy": {
+          "param": 0.44,
+          "ll": -0.5400616256253689,
+          "pred_pp": 8.834792039380352,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        }
+      }
+    },
+    {
+      "endpoint": "openai/gpt-5.4-2026-03-05",
+      "scope": "A+B",
+      "n_decisions": 1752,
+      "ll_quantal_full": -0.6517615052337846,
+      "observed_pp": 1.0545634920634914,
+      "observed_ci_pp": [
+        -3.8577500000000016,
+        5.978999999999998
+      ],
+      "fitted": {
+        "bayes": {
+          "param": 0.1,
+          "ll": -0.6413029519006653,
+          "pred_pp": 1.1487284752206839,
+          "inside_observed_interval": true,
+          "ll_at_least_quantal": true,
+          "R5_explains": true
+        },
+        "level1": {
+          "param": 0.25118864315095824,
+          "ll": -0.5285266866374391,
+          "pred_pp": -8.887832793339411,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "crra0.5": {
+          "param": 0.40842386526745217,
+          "ll": -0.6479707383140516,
+          "pred_pp": -1.3819177207160305,
+          "inside_observed_interval": true,
+          "ll_at_least_quantal": true,
+          "R5_explains": true
+        },
+        "crra1.0": {
+          "param": 2.448436746822227,
+          "ll": -0.6489536168161115,
+          "pred_pp": 6.014643196272873,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "crra2.0": {
+          "param": 5.27499706370262,
+          "ll": -0.6848911901891066,
+          "pred_pp": 11.32225601447473,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "eps_greedy": {
+          "param": 0.58,
+          "ll": -0.6052603486227843,
+          "pred_pp": 6.171080352003077,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        }
+      }
+    },
+    {
+      "endpoint": "openai/gpt-5.5-2026-04-23",
+      "scope": "A",
+      "n_decisions": 1116,
+      "ll_quantal_full": -0.5833319939244009,
+      "observed_pp": 36.378080253080256,
+      "observed_ci_pp": [
+        26.67387500000001,
+        45.79262500000001
+      ],
+      "fitted": {
+        "bayes": {
+          "param": 0.19952623149688808,
+          "ll": -0.5268357745117686,
+          "pred_pp": -11.109075026037162,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "level1": {
+          "param": 1.0,
+          "ll": -0.3172031676666475,
+          "pred_pp": 6.031546677431559,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": true,
+          "R5_explains": false
+        },
+        "crra0.5": {
+          "param": 0.6812920690579611,
+          "ll": -0.6184952437151808,
+          "pred_pp": -20.696370469465798,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "crra1.0": {
+          "param": 1.8957356524063753,
+          "ll": -0.6785568939594374,
+          "pred_pp": 10.556279154994197,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "crra2.0": {
+          "param": 0.03162277660168379,
+          "ll": -0.693329295896324,
+          "pred_pp": 0.06470637480271435,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        },
+        "eps_greedy": {
+          "param": 0.6,
+          "ll": -0.6136309677024323,
+          "pred_pp": 5.821503407336315,
+          "inside_observed_interval": false,
+          "ll_at_least_quantal": false,
+          "R5_explains": false
+        }
+      }
+    },
+    {
+      "endpoint": "anthropic/claude-sonnet-5@default [low]",
+      "scope": "low",
+      "n_decisions": 372,
+      "ll_quantal_full": -0.4158110113262683,
+      "observed_pp": null,
+      "fitted": {
+        "bayes": {
+          "param": 0.3981071705534973,
+          "ll": -0.40008342906687056,
+          "pred_pp": -5.9579025377490265,
+          "inside_observed_interval": null,
+          "ll_at_least_quantal": true,
+          "R5_explains": null
+        },
+        "level1": {
+          "param": 0.06309573444801933,
+          "ll": -0.6645320677607603,
+          "pred_pp": -7.812232932482272,
+          "inside_observed_interval": null,
+          "ll_at_least_quantal": false,
+          "R5_explains": null
+        },
+        "crra0.5": {
+          "param": 3.1622776601683795,
+          "ll": -0.39629668097706383,
+          "pred_pp": -0.7089295015137109,
+          "inside_observed_interval": null,
+          "ll_at_least_quantal": true,
+          "R5_explains": null
+        },
+        "crra1.0": {
+          "param": 14.67799267622069,
+          "ll": -0.38348376259375117,
+          "pred_pp": -3.2631429876456064,
+          "inside_observed_interval": null,
+          "ll_at_least_quantal": true,
+          "R5_explains": null
+        },
+        "crra2.0": {
+          "param": 24.484367468222267,
+          "ll": -0.6066308583865611,
+          "pred_pp": 33.42424431848538,
+          "inside_observed_interval": null,
+          "ll_at_least_quantal": false,
+          "R5_explains": null
+        },
+        "eps_greedy": {
+          "param": 0.42,
+          "ll": -0.5360877727482498,
+          "pred_pp": 9.249786642700963,
+          "inside_observed_interval": null,
+          "ll_at_least_quantal": false,
+          "R5_explains": null
+        }
+      }
+    }
+  ],
+  "refused_cells": {}
+}
