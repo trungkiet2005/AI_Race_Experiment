@@ -45,6 +45,7 @@ ORIG_TV = br.terminal_value
 
 def crra_terminal(rho):
     def util(y):
+        y = np.maximum(y, 0.0)
         return np.log1p(y) if rho == 1.0 else ((y + 1.0) ** (1.0 - rho) - 1.0) / (1.0 - rho)
 
     def tv(r, u, v, risk_max, prize):
