@@ -26,3 +26,10 @@ Interaction = paired (AU - AS at 0.9) minus (AU - AS at 0.1), the same block-A e
 - "Contract does not explain the sign": the sign is unchanged. Anything else: reported as inconclusive, with both values.
 An endpoint enters the manuscript only with all four cells complete; a cell with parse failures, a provider filter error or a rejected request argument
 (a route may refuse `reasoning`) is a failure record and the endpoint is reported as partial or refused, honestly.
+
+## Amendment 1 (2026-12-09 04:58 VN, before any request was accepted)
+
+The pushes on chinguyentran, huynhthitrang and loanothyphng were refused with "Phone and identity verification required for accounts created after 12/15/2025"
+(failure records `results/_build/ijcai_revision/A_*_20261209045319`; no task was created, no request made). Their cells move to the declared reserves in order:
+AS 0.1 Gemini 3 Flash to devivrejoie; AS 0.9 Gemini 3 Flash to mlinhbng; AU 0.1 Gemini 3 Flash to thinthinudng. The other five cells did not start
+because of a shell syntax error in the driver while it was being read (no push happened); they are launched again on the same declared identities.
