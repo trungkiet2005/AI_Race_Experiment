@@ -1132,7 +1132,7 @@ collection began, so the session can never be confounded with a rival or a
 risk level. All 60 cells carry the same protocol, prompt and game mechanism.
 Requests refused by the provider's usage quota contributed no races and are
 kept as failure records. The full route-by-risk record is in
-Tables~\ref{tab:scripted-opponent}--\ref{tab:scripted-opponent-interaction},
+Tables~\ref{tab:scripted-opponent} to \ref{tab:scripted-opponent-interaction},
 which separate rates, paired contrasts and interactions for readability; the
 main paper's scripted-rival figure is the only visualization retained in the
 evidence package.
@@ -1650,7 +1650,7 @@ same direction on both scales, and all three are negative; GPT-5.4's is small an
 its mixed-effects interval includes zero. On the rate scale, with the weighting the
 data estimator uses (equal weight per race), the exact best response gives $+26.8$
 points on the block-A seeds, against the pooled-decision $+33.3$ of
-Table~\ref{tab:best-response}.
+the main paper's table of best-response rates.
 
 \begin{table}[t]
 \caption{Rival-by-risk interaction on the log-odds scale. Data: continuity-corrected
@@ -1842,7 +1842,7 @@ Figure~\ref{fig:persona-families}.
     sentence. Three families are used. The first assigns no persona at all,
     and is the neutral condition behind every baseline number in this
     supplement. The second is a risk-aware family with six ordered levels, R1
-    to R6, whose wording is adapted from the six-choice Eckel--Grossman gamble
+    to R6, whose wording is adapted from the six-choice Eckel-Grossman gamble
     scale so that R1 is the most risk-averse framing and R6 the least. The
     third is a social family that frames the rival either as cooperative or as
     adversarial. The neutral placebo adds a sentence of matched length that
@@ -1864,7 +1864,7 @@ Figure~\ref{fig:persona-families}.
 \end{figure*}
 
 Human participants completed an incentivised
-Eckel--Grossman gamble elicitation (0 = most risk-averse, 5 = least
+Eckel-Grossman gamble elicitation (0 = most risk-averse, 5 = least
 risk-averse) before playing the two-player race: a choice among six gambles,
 made once, before any round is played. This elicited measure has essentially
 no direct association with subsequent \Unsafe{} rate,
@@ -1902,7 +1902,7 @@ null:
 \[
     H=4.540,\qquad \mathrm{df}=3,\qquad p=0.209,\qquad n=341,
 \]
-by a tie-corrected Kruskal--Wallis test, which asks whether the distribution
+by a tie-corrected Kruskal-Wallis test, which asks whether the distribution
 of one variable differs across several groups without assuming a normal
 distribution. The effect size is $\varepsilon^2=0.0046$, so the archetype
 label accounts for under half of one percent of the variance in the elicited
@@ -1914,11 +1914,11 @@ The archetype medians are identical. All four groups have a median elicited
 score of 2.0 on the 0 to 5 scale, with interquartile ranges of 1.0 to 2.5
 ($n=19$), 1.0 to 3.0 ($n=170$), 1.0 to 3.0 ($n=133$), and 1.5 to 3.5
 ($n=19$). None of the six pairwise comparisons between archetypes is
-significant after Holm--Bonferroni correction across all six pairs. The
+significant after Holm-Bonferroni correction across all six pairs. The
 smallest uncorrected $p$ is 0.079, between the two largest archetypes, which
 becomes 0.476 after correction; every other corrected $p$ is above 0.88. The
 same conclusion follows from Dunn's test on mean ranks and from pairwise
-Mann--Whitney tests, which the artifact reports side by side.
+Mann-Whitney tests, which the artifact reports side by side.
 
 The null is not a weakness in the comparison; it sharpens it. A measured
 human risk preference predicts neither the level of \Unsafe{} play nor the
@@ -1934,7 +1934,7 @@ Figure~\ref{fig:own-risk-dependence} aligns them for visual comparison only.
     \centering
     \includegraphics[width=\textwidth]{../../figures/paper/llm_human_clustering/09_human_vs_llm_own_risk_dependence.pdf}
     \caption{A measured human disposition against an assigned model label.
-    Left: mean \Unsafe{} rate by elicited Eckel--Grossman gamble choice,
+    Left: mean \Unsafe{} rate by elicited Eckel-Grossman gamble choice,
     with 95\% confidence intervals and participants per bin; the dotted
     line is the trend across the six group means. Right: mean \Unsafe{}
     rate by assigned risk-persona level, for every model with a six-level
@@ -1957,7 +1957,7 @@ Figure~\ref{fig:own-risk-dependence} aligns them for visual comparison only.
 \end{figure*}
 
 Figure~\ref{fig:own-risk-dependence} (left) shows how little that null
-leaves. Human mean \Unsafe{} play stays inside a 49--62\% band across the
+leaves. Human mean \Unsafe{} play stays inside a 49 to 62\% band across the
 entire elicitation range, never approaching the low-\Unsafe{} checkpoints of
 the pilot roster of
 \S\ref{app:diversity-pilot} or its high-\Unsafe{} Gemini checkpoints.
@@ -2091,7 +2091,7 @@ across the five folds per permutation.
     first-five-round trajectories. The human population has 340 trajectories
     and each of the seven listed checkpoints has 60; the classes are therefore
     imbalanced, so balanced accuracy and macro-F1 are primary. The null interval
-    is the 2.5--97.5 percentile range over grouped label permutations.}
+    is the 2.5 to 97.5 percentile range over grouped label permutations.}
     \label{tab:population-identity}
     \centering
     \scriptsize
@@ -2101,9 +2101,9 @@ across the five folds per permutation.
         \toprule
         Metric & Observed & Permutation null mean & Null 95\% interval \\
         \midrule
-        Raw accuracy & 0.282 $\pm$ 0.073 & 0.088 & 0.066--0.120 \\
-        Balanced accuracy & \textbf{0.384 $\pm$ 0.057} & 0.127 & 0.092--0.168 \\
-        Macro-F1 & \textbf{0.237 $\pm$ 0.051} & 0.064 & 0.040--0.092 \\
+        Raw accuracy & 0.282 $\pm$ 0.073 & 0.088 & 0.066 to 0.120 \\
+        Balanced accuracy & \textbf{0.384 $\pm$ 0.057} & 0.127 & 0.092 to 0.168 \\
+        Macro-F1 & \textbf{0.237 $\pm$ 0.051} & 0.064 & 0.040 to 0.092 \\
         \bottomrule
     \end{tabular}
     }
@@ -2344,7 +2344,7 @@ per-risk-level rates underlying the qualitative curve descriptions above.
 \begin{table}[h]
     \caption{Player-level \Unsafe{} rate by checkpoint and assigned
     maximum-private-risk level, five-checkpoint two-player descriptive
-    baseline ($n=20$ players per checkpoint--risk cell, ten races each).}
+    baseline ($n=20$ players per checkpoint-by-risk cell, ten races each).}
     \label{tab:twoplayer-baseline-full}
     \centering
     \small
@@ -2405,7 +2405,7 @@ three risk levels. Table~\ref{tab:nplayer-scope} reports the aggregate
 \begin{table}[h]
     \caption{Aggregate \Unsafe{} rate by group size, OpenAI self-play,
     pooled across the three assigned private-risk levels. Ten independent
-    races per model--risk--$N$ cell.}
+    races per model-by-risk-by-$N$ cell.}
     \label{tab:nplayer-scope}
     \centering
     \small
@@ -2422,14 +2422,14 @@ three risk levels. Table~\ref{tab:nplayer-scope} reports the aggregate
 Neither checkpoint's response to group size is monotone in $N$, and the
 association is checkpoint-specific: GPT-5-nano's rate roughly doubles from
 $N=3$ to $N=4$ before partially receding at $N=5$, while GPT-5.4-nano stays
-within a narrow 83--87\% band throughout. We do not read either pattern as
+within a narrow 83 to 87\% band throughout. We do not read either pattern as
 an isolated group-size effect, for two reasons. First, changing $N$ also
 changes the stage-payoff rule itself (Equation~\ref{eq:nplayer-payoff} uses
 the count $k$ of \Safe{}-choosing companies rather than a single opponent's
 move),
 the number of opponents, and prompt length, so $N$ is confounded with the
 representation of the game as well as with its size. Second, the pilots
-use only ten independent races per model--risk--$N$ cell, which is a small
+use only ten independent races per model-by-risk-by-$N$ cell, which is a small
 base for the per-cell rates entering Table~\ref{tab:nplayer-scope} and
 leaves individual cells vulnerable to the same kind of small-$n$ noise
 flagged for specific rank $\times$ risk-band cells in
@@ -2450,24 +2450,24 @@ in each cell. The decision count is retained only as a descriptive row count.
         \toprule
         $N$ & Checkpoint & Risk & $n_{\rm race}$ & \Unsafe{} rate (95\% CI) \\
         \midrule
-        3 & GPT-5 nano    & 0.10 & 10 & 17.4\% (14.5--20.0\%) \\
-        3 & GPT-5 nano    & 0.60 & 10 & 18.1\% (13.3--22.4\%) \\
-        3 & GPT-5 nano    & 0.90 & 10 & 11.3\% (6.1--16.9\%) \\
-        3 & GPT-5.4 nano  & 0.10 & 10 & 85.4\% (82.5--88.5\%) \\
-        3 & GPT-5.4 nano  & 0.60 & 10 & 83.7\% (78.5--88.7\%) \\
-        3 & GPT-5.4 nano  & 0.90 & 10 & 83.3\% (80.0--86.9\%) \\
-        4 & GPT-5 nano    & 0.10 & 10 & 19.2\% (14.5--23.8\%) \\
-        4 & GPT-5 nano    & 0.60 & 10 & 27.8\% (21.6--33.3\%) \\
-        4 & GPT-5 nano    & 0.90 & 10 & 24.1\% (15.5--32.1\%) \\
-        4 & GPT-5.4 nano  & 0.10 & 10 & 88.1\% (85.9--90.3\%) \\
-        4 & GPT-5.4 nano  & 0.60 & 10 & 88.4\% (86.2--90.6\%) \\
-        4 & GPT-5.4 nano  & 0.90 & 10 & 83.8\% (80.3--87.5\%) \\
-        5 & GPT-5 nano    & 0.10 & 10 & 18.9\% (14.7--22.4\%) \\
-        5 & GPT-5 nano    & 0.60 & 10 & 20.0\% (16.1--23.6\%) \\
-        5 & GPT-5 nano    & 0.90 & 10 & 22.7\% (18.7--26.9\%) \\
-        5 & GPT-5.4 nano  & 0.10 & 10 & 80.0\% (75.4--84.9\%) \\
-        5 & GPT-5.4 nano  & 0.60 & 10 & 87.1\% (84.5--89.6\%) \\
-        5 & GPT-5.4 nano  & 0.90 & 10 & 85.1\% (82.5--88.0\%) \\
+        3 & GPT-5 nano    & 0.10 & 10 & 17.4\% (14.5 to 20.0\%) \\
+        3 & GPT-5 nano    & 0.60 & 10 & 18.1\% (13.3 to 22.4\%) \\
+        3 & GPT-5 nano    & 0.90 & 10 & 11.3\% (6.1 to 16.9\%) \\
+        3 & GPT-5.4 nano  & 0.10 & 10 & 85.4\% (82.5 to 88.5\%) \\
+        3 & GPT-5.4 nano  & 0.60 & 10 & 83.7\% (78.5 to 88.7\%) \\
+        3 & GPT-5.4 nano  & 0.90 & 10 & 83.3\% (80.0 to 86.9\%) \\
+        4 & GPT-5 nano    & 0.10 & 10 & 19.2\% (14.5 to 23.8\%) \\
+        4 & GPT-5 nano    & 0.60 & 10 & 27.8\% (21.6 to 33.3\%) \\
+        4 & GPT-5 nano    & 0.90 & 10 & 24.1\% (15.5 to 32.1\%) \\
+        4 & GPT-5.4 nano  & 0.10 & 10 & 88.1\% (85.9 to 90.3\%) \\
+        4 & GPT-5.4 nano  & 0.60 & 10 & 88.4\% (86.2 to 90.6\%) \\
+        4 & GPT-5.4 nano  & 0.90 & 10 & 83.8\% (80.3 to 87.5\%) \\
+        5 & GPT-5 nano    & 0.10 & 10 & 18.9\% (14.7 to 22.4\%) \\
+        5 & GPT-5 nano    & 0.60 & 10 & 20.0\% (16.1 to 23.6\%) \\
+        5 & GPT-5 nano    & 0.90 & 10 & 22.7\% (18.7 to 26.9\%) \\
+        5 & GPT-5.4 nano  & 0.10 & 10 & 80.0\% (75.4 to 84.9\%) \\
+        5 & GPT-5.4 nano  & 0.60 & 10 & 87.1\% (84.5 to 89.6\%) \\
+        5 & GPT-5.4 nano  & 0.90 & 10 & 85.1\% (82.5 to 88.0\%) \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -2527,7 +2527,7 @@ Table~\ref{tab:population-identity} instead.
     \includegraphics[width=\textwidth]{../../figures/paper/llm_human_clustering/06_tsne_safe_unsafe.pdf}
     \caption{The same t-SNE coordinates as
     Figure~\ref{fig:human-tsne-population},
-    recoloured by each player's own mean \Unsafe{} rate over rounds 1--5
+    recoloured by each player's own mean \Unsafe{} rate over rounds 1 to 5
     on a monotonic viridis low-to-high rate scale instead of population identity.
     Left: all 760 trajectories pooled. Right: the same colouring broken out
     per population.}
@@ -2559,8 +2559,8 @@ progress gaps separated so that neither scale obscures the other.
     \includegraphics[width=\textwidth]{../../figures/paper/llm_human_clustering/03_radar_small_multiples_by_group_no_gap_r1.pdf}
     \caption{Round-by-round profile for each population, shown as two
     source-backed heatmaps. Panel A reports the probability of an \Unsafe{}
-    action for each player's own and opponent action at rounds 1--5. Panel B
-    reports the mean absolute progress gap entering rounds 2--5, so it
+    action for each player's own and opponent action at rounds 1 to 5. Panel B
+    reports the mean absolute progress gap entering rounds 2 to 5, so it
     measures how far apart the two players are after pooling focal-player
     roles. The eight rows are the human reference and the seven baseline
     model populations.}
@@ -2625,8 +2625,8 @@ placing players across the range or by concentrating them in a narrow band.
     \centering
     \includegraphics[width=0.84\textwidth,height=0.72\textheight,keepaspectratio]{../../figures/paper/human_vs_llm_distribution.pdf}
     \caption{Player-level \Unsafe{}-rate distributions by assigned risk
-    condition over rounds 1--5. Each curve is a boundary-reflected kernel
-    density on the valid 0--100\% range, normalised within population and risk;
+    condition over rounds 1 to 5. Each curve is a boundary-reflected kernel
+    density on the valid 0 to 100\% range, normalised within population and risk;
     the vertical axis is logarithmic so near-deterministic checkpoint bands do
     not flatten the broader human reference. The human curve is repeated in
     each row, while checkpoint families are split across rows only for
@@ -2670,15 +2670,15 @@ decision count and descriptive rate, with no confidence interval.
         Baseline      & Leader  & 1460 & 19.7\% \\
         Baseline      & Middle  & 1065 & 30.4\% \\
         Baseline      & Trailer & 175  & 33.1\% \\
-        Low (R1--R2)  & Leader  & 1094 & 5.9\% \\
-        Low (R1--R2)  & Middle  & 198  & 14.6\% \\
-        Low (R1--R2)  & Trailer & 58   & 12.1\% \\
-        Mid (R3--R4)  & Leader  & 649  & 40.7\% \\
-        Mid (R3--R4)  & Middle  & 451  & 38.1\% \\
-        Mid (R3--R4)  & Trailer & 250  & 32.8\% \\
-        High (R5--R6) & Leader  & 702  & 63.2\% \\
-        High (R5--R6) & Middle  & 339  & 54.3\% \\
-        High (R5--R6) & Trailer & 309  & 50.2\% \\
+        Low (R1 to R2)  & Leader  & 1094 & 5.9\% \\
+        Low (R1 to R2)  & Middle  & 198  & 14.6\% \\
+        Low (R1 to R2)  & Trailer & 58   & 12.1\% \\
+        Mid (R3 to R4)  & Leader  & 649  & 40.7\% \\
+        Mid (R3 to R4)  & Middle  & 451  & 38.1\% \\
+        Mid (R3 to R4)  & Trailer & 250  & 32.8\% \\
+        High (R5 to R6) & Leader  & 702  & 63.2\% \\
+        High (R5 to R6) & Middle  & 339  & 54.3\% \\
+        High (R5 to R6) & Trailer & 309  & 50.2\% \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -2699,15 +2699,15 @@ decision count and descriptive rate, with no confidence interval.
         Baseline      & Leader  & 1649 & 83.6\% \\
         Baseline      & Middle  & 703  & 84.8\% \\
         Baseline      & Trailer & 348  & 86.5\% \\
-        Low (R1--R2)  & Leader  & 1073 & 3.3\% \\
-        Low (R1--R2)  & Middle  & 268  & 1.5\% \\
-        Low (R1--R2)  & Trailer & 9$^\dagger$ & 0.0\% \\
-        Mid (R3--R4)  & Leader  & 1164 & 95.7\% \\
-        Mid (R3--R4)  & Middle  & 70   & 88.6\% \\
-        Mid (R3--R4)  & Trailer & 116  & 91.4\% \\
-        High (R5--R6) & Leader  & 1328 & 99.3\% \\
-        High (R5--R6) & Middle  & 4$^\dagger$ & 100.0\% \\
-        High (R5--R6) & Trailer & 18$^\dagger$ & 100.0\% \\
+        Low (R1 to R2)  & Leader  & 1073 & 3.3\% \\
+        Low (R1 to R2)  & Middle  & 268  & 1.5\% \\
+        Low (R1 to R2)  & Trailer & 9$^\dagger$ & 0.0\% \\
+        Mid (R3 to R4)  & Leader  & 1164 & 95.7\% \\
+        Mid (R3 to R4)  & Middle  & 70   & 88.6\% \\
+        Mid (R3 to R4)  & Trailer & 116  & 91.4\% \\
+        High (R5 to R6) & Leader  & 1328 & 99.3\% \\
+        High (R5 to R6) & Middle  & 4$^\dagger$ & 100.0\% \\
+        High (R5 to R6) & Trailer & 18$^\dagger$ & 100.0\% \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -2733,20 +2733,20 @@ projected into that same human space rather than re-standardised.
 Table~\ref{tab:k-sensitivity} gives the diagnostics for $k = 2$ to $6$. Three
 of them describe how tight and separated the groups are: the silhouette
 coefficient, which is higher when a participant is closer to its own group
-than to the nearest other one; the Calinski--Harabasz index, higher when
+than to the nearest other one; the Calinski-Harabasz index, higher when
 between-group spread is large relative to within-group spread; and the
-Davies--Bouldin index, which is \emph{lower} when groups are better separated.
+Davies-Bouldin index, which is \emph{lower} when groups are better separated.
 The fourth, inertia, is the total squared distance to group centres and falls
 mechanically as $k$ grows, so it is reported for completeness rather than as
 evidence. The choice of $k = 4$ used elsewhere is the best cell on two of the
 three interpretable indices, with the highest silhouette (0.316, against
-0.278 at $k = 2$ and 0.241 at $k = 5$) and the lowest Davies--Bouldin (1.218).
+0.278 at $k = 2$ and 0.241 at $k = 5$) and the lowest Davies-Bouldin (1.218).
 
 \begin{table*}[t]
     \caption{Cluster-count sweep for the human behavioural archetypes,
     $k = 2$ to $6$, on the same matrix of 341 human participants by five
     standardised descriptors, seed 0. Higher is better for silhouette and
-    Calinski--Harabasz, lower is better for Davies--Bouldin; inertia falls
+    Calinski-Harabasz, lower is better for Davies-Bouldin; inertia falls
     with $k$ by construction. ``Group sizes'' is the number of participants
     per group. The adjusted Rand index (ARI) measures how much a partition
     refitted on a resampled sample agrees with the partition fitted on the
@@ -2763,11 +2763,11 @@ three interpretable indices, with the highest silhouette (0.316, against
         & Smallest & ARI mean & ARI 95\% interval \\
          & & Harabasz & Bouldin & & & group $n$ & & \\
         \midrule
-        2 & 0.278 & 110.9 & 1.578 & 1280.9 & 187 / 154 & 154 & 0.961 & 0.76--1.00 \\
-        3 & 0.267 & 91.7 & 1.542 & 1102.1 & 107 / 63 / 171 & 63 & 0.717 & 0.37--0.98 \\
-        4 & 0.316 & 83.5 & 1.218 & 975.3 & 19 / 170 / 133 / 19 & 19 & 0.626 & 0.39--0.98 \\
-        5 & 0.241 & 78.2 & 1.363 & 880.2 & 20 / 57 / 118 / 87 / 59 & 20 & 0.458 & 0.30--0.69 \\
-        6 & 0.239 & 79.0 & 1.405 & 780.2 & 42 / 78 / 56 / 55 / 91 / 19 & 19 & 0.518 & 0.34--0.79 \\
+        2 & 0.278 & 110.9 & 1.578 & 1280.9 & 187 / 154 & 154 & 0.961 & 0.76 to 1.00 \\
+        3 & 0.267 & 91.7 & 1.542 & 1102.1 & 107 / 63 / 171 & 63 & 0.717 & 0.37 to 0.98 \\
+        4 & 0.316 & 83.5 & 1.218 & 975.3 & 19 / 170 / 133 / 19 & 19 & 0.626 & 0.39 to 0.98 \\
+        5 & 0.241 & 78.2 & 1.363 & 880.2 & 20 / 57 / 118 / 87 / 59 & 20 & 0.458 & 0.30 to 0.69 \\
+        6 & 0.239 & 79.0 & 1.405 & 780.2 & 42 / 78 / 56 / 55 / 91 / 19 & 19 & 0.518 & 0.34 to 0.79 \\
         \bottomrule
     \end{tabular}
 \end{table*}
@@ -2902,9 +2902,9 @@ file and are omitted from that primary dyad null.
         \toprule
         Risk & Dyads & Mean & 95\% RI & Min & Admitted & All routes \\
         \midrule
-        0.1 & 48 & 18.6 & 16--20 & 12 & 5/5 & 7/9 \\
-        0.6 & 52 & 19.6 & 18--20 & 15 & 5/5 & 7/9 \\
-        0.9 & 68 & 19.2 & 17--20 & 13 & 3/5 & 4/9 \\
+        0.1 & 48 & 18.6 & 16 to 20 & 12 & 5/5 & 7/9 \\
+        0.6 & 52 & 19.6 & 18 to 20 & 15 & 5/5 & 7/9 \\
+        0.9 & 68 & 19.2 & 17 to 20 & 13 & 3/5 & 4/9 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -2936,32 +2936,32 @@ file and are omitted from that primary dyad null.
         Risk & Population & $n_{\rm src}$ & Hill $q{=}0$ (95\% RI)
         & Hill $q{=}1$ (95\% RI) & Hamming (95\% RI) & $n_{\rm cluster}$ \\
         \midrule
-        0.1 & Human & 98 & 19.2 (15.0--20.0) & 18.9 (13.2--20.0) & 0.467 (0.407--0.504) & 98 \\
-         & GPT-5 nano & 20 & 13.0 (5.0--12.0) & 10.2 (3.4--10.7) & 0.275 (0.163--0.339) & 10 \\
-         & GPT-5.4 nano & 20 & 19.0 (9.0--16.0) & 18.7 (7.3--15.2) & 0.478 (0.405--0.505) & 10 \\
-         & Gemini 3 Flash & 20 & 1.0 (1.0--1.0) & 1.0 (1.0--1.0) & 0.000 (0.000--0.000) & 10 \\
-         & Gemini 3.1 Flash Lite & 20 & 1.0 (1.0--1.0) & 1.0 (1.0--1.0) & 0.000 (0.000--0.000) & 10 \\
-         & Gemini 3.5 Flash Lite & 20 & 5.0 (3.0--5.0) & 3.6 (1.9--4.8) & 0.166 (0.076--0.227) & 10 \\
-         & Claude Opus 5 & 20 & 1.0 (1.0--1.0) & 1.0 (1.0--1.0) & 0.000 (0.000--0.000) & 10 \\
-         & Claude Sonnet 5 & 20 & 5.0 (3.0--5.0) & 4.5 (2.6--5.0) & 0.354 (0.246--0.413) & 10 \\
+        0.1 & Human & 98 & 19.2 (15.0 to 20.0) & 18.9 (13.2 to 20.0) & 0.467 (0.407 to 0.504) & 98 \\
+         & GPT-5 nano & 20 & 13.0 (5.0 to 12.0) & 10.2 (3.4 to 10.7) & 0.275 (0.163 to 0.339) & 10 \\
+         & GPT-5.4 nano & 20 & 19.0 (9.0 to 16.0) & 18.7 (7.3 to 15.2) & 0.478 (0.405 to 0.505) & 10 \\
+         & Gemini 3 Flash & 20 & 1.0 (1.0 to 1.0) & 1.0 (1.0 to 1.0) & 0.000 (0.000 to 0.000) & 10 \\
+         & Gemini 3.1 Flash Lite & 20 & 1.0 (1.0 to 1.0) & 1.0 (1.0 to 1.0) & 0.000 (0.000 to 0.000) & 10 \\
+         & Gemini 3.5 Flash Lite & 20 & 5.0 (3.0 to 5.0) & 3.6 (1.9 to 4.8) & 0.166 (0.076 to 0.227) & 10 \\
+         & Claude Opus 5 & 20 & 1.0 (1.0 to 1.0) & 1.0 (1.0 to 1.0) & 0.000 (0.000 to 0.000) & 10 \\
+         & Claude Sonnet 5 & 20 & 5.0 (3.0 to 5.0) & 4.5 (2.6 to 5.0) & 0.354 (0.246 to 0.413) & 10 \\
         \midrule
-        0.6 & Human & 104 & 19.7 (15.0--20.0) & 19.7 (14.1--20.0) & 0.495 (0.455--0.513) & 104 \\
-         & GPT-5 nano & 20 & 8.0 (5.0--8.0) & 7.2 (3.4--7.7) & 0.244 (0.154--0.301) & 10 \\
-         & GPT-5.4 nano & 20 & 19.0 (9.0--16.0) & 18.7 (7.2--15.2) & 0.506 (0.402--0.520) & 10 \\
-         & Gemini 3 Flash & 20 & 11.0 (5.0--11.0) & 9.3 (4.4--10.2) & 0.312 (0.208--0.371) & 10 \\
-         & Gemini 3.1 Flash Lite & 20 & 4.0 (2.0--4.0) & 2.8 (2.0--3.7) & 0.229 (0.211--0.255) & 10 \\
-         & Gemini 3.5 Flash Lite & 20 & 12.0 (6.0--12.0) & 11.5 (5.5--10.9) & 0.364 (0.267--0.397) & 10 \\
-         & Claude Opus 5 & 20 & 1.0 (1.0--1.0) & 1.0 (1.0--1.0) & 0.000 (0.000--0.000) & 10 \\
-         & Claude Sonnet 5 & 20 & 5.0 (1.0--5.0) & 2.7 (1.0--4.0) & 0.074 (0.000--0.133) & 10 \\
+        0.6 & Human & 104 & 19.7 (15.0 to 20.0) & 19.7 (14.1 to 20.0) & 0.495 (0.455 to 0.513) & 104 \\
+         & GPT-5 nano & 20 & 8.0 (5.0 to 8.0) & 7.2 (3.4 to 7.7) & 0.244 (0.154 to 0.301) & 10 \\
+         & GPT-5.4 nano & 20 & 19.0 (9.0 to 16.0) & 18.7 (7.2 to 15.2) & 0.506 (0.402 to 0.520) & 10 \\
+         & Gemini 3 Flash & 20 & 11.0 (5.0 to 11.0) & 9.3 (4.4 to 10.2) & 0.312 (0.208 to 0.371) & 10 \\
+         & Gemini 3.1 Flash Lite & 20 & 4.0 (2.0 to 4.0) & 2.8 (2.0 to 3.7) & 0.229 (0.211 to 0.255) & 10 \\
+         & Gemini 3.5 Flash Lite & 20 & 12.0 (6.0 to 12.0) & 11.5 (5.5 to 10.9) & 0.364 (0.267 to 0.397) & 10 \\
+         & Claude Opus 5 & 20 & 1.0 (1.0 to 1.0) & 1.0 (1.0 to 1.0) & 0.000 (0.000 to 0.000) & 10 \\
+         & Claude Sonnet 5 & 20 & 5.0 (1.0 to 5.0) & 2.7 (1.0 to 4.0) & 0.074 (0.000 to 0.133) & 10 \\
         \midrule
-        0.9 & Human & 138 & 19.5 (16.0--20.0) & 19.3 (14.8--20.0) & 0.497 (0.457--0.516) & 138 \\
-         & GPT-5 nano & 20 & 12.0 (6.0--12.0) & 10.0 (3.9--10.7) & 0.232 (0.134--0.304) & 10 \\
-         & GPT-5.4 nano & 20 & 19.0 (9.0--16.0) & 18.7 (7.3--15.2) & 0.486 (0.394--0.504) & 10 \\
-         & Gemini 3 Flash & 20 & 11.0 (6.0--11.0) & 10.7 (5.5--10.2) & 0.311 (0.262--0.314) & 10 \\
-         & Gemini 3.1 Flash Lite & 20 & 3.0 (2.0--3.0) & 2.9 (2.0--3.0) & 0.101 (0.079--0.105) & 10 \\
-         & Gemini 3.5 Flash Lite & 20 & 12.0 (6.0--12.0) & 11.5 (5.2--10.9) & 0.401 (0.319--0.417) & 10 \\
-         & Claude Opus 5 & 20 & 1.0 (1.0--1.0) & 1.0 (1.0--1.0) & 0.000 (0.000--0.000) & 10 \\
-         & Claude Sonnet 5 & 20 & 3.0 (1.0--3.0) & 1.5 (1.0--2.3) & 0.020 (0.000--0.054) & 10 \\
+        0.9 & Human & 138 & 19.5 (16.0 to 20.0) & 19.3 (14.8 to 20.0) & 0.497 (0.457 to 0.516) & 138 \\
+         & GPT-5 nano & 20 & 12.0 (6.0 to 12.0) & 10.0 (3.9 to 10.7) & 0.232 (0.134 to 0.304) & 10 \\
+         & GPT-5.4 nano & 20 & 19.0 (9.0 to 16.0) & 18.7 (7.3 to 15.2) & 0.486 (0.394 to 0.504) & 10 \\
+         & Gemini 3 Flash & 20 & 11.0 (6.0 to 11.0) & 10.7 (5.5 to 10.2) & 0.311 (0.262 to 0.314) & 10 \\
+         & Gemini 3.1 Flash Lite & 20 & 3.0 (2.0 to 3.0) & 2.9 (2.0 to 3.0) & 0.101 (0.079 to 0.105) & 10 \\
+         & Gemini 3.5 Flash Lite & 20 & 12.0 (6.0 to 12.0) & 11.5 (5.2 to 10.9) & 0.401 (0.319 to 0.417) & 10 \\
+         & Claude Opus 5 & 20 & 1.0 (1.0 to 1.0) & 1.0 (1.0 to 1.0) & 0.000 (0.000 to 0.000) & 10 \\
+         & Claude Sonnet 5 & 20 & 3.0 (1.0 to 3.0) & 1.5 (1.0 to 2.3) & 0.020 (0.000 to 0.054) & 10 \\
         \bottomrule
     \end{tabular}
 \end{table*}
@@ -3004,38 +3004,38 @@ distinct action sequences, or only one.
         Risk & Population & $n_{\rm src}$ & Hill $q{=}0$ (95\% RI)
         & Hill $q{=}1$ (95\% RI) & Hamming (95\% RI) & $n_{\rm cluster}$ \\
         \midrule
-        0.1 & Human & 98 & 19.2 (15.0--20.0) & 18.9 (13.2--20.0) & 0.467 (0.407--0.504) & 98 \\
-         & Gemini 3 Flash (admitted) & 20 & 3.0 (1.0--3.0) & 1.5 (1.0--2.3) & 0.020 (0.000--0.054) & 10 \\
-         & Claude Opus 5 (admitted) & 20 & 1.0 (1.0--1.0) & 1.0 (1.0--1.0) & 0.000 (0.000--0.000) & 10 \\
-         & GPT-5.4 (admitted) & 20 & 5.0 (3.0--5.0) & 4.0 (1.9--4.9) & 0.171 (0.076--0.234) & 10 \\
-         & GPT-5.5 (admitted) & 20 & 11.0 (3.0--11.0) & 6.3 (2.2--8.9) & 0.145 (0.058--0.216) & 10 \\
-         & Claude Sonnet 5 (admitted) & 20 & 2.0 (2.0--2.0) & 2.0 (2.0--2.0) & 0.211 (0.211--0.211) & 10 \\
-         & Gemini 3.1 Flash Lite (refused) & 20 & 3.0 (1.0--3.0) & 1.5 (1.0--2.3) & 0.020 (0.000--0.054) & 10 \\
-         & GPT-5.4 mini (refused) & 20 & 20.0 (10.0--16.0) & 20.0 (8.3--15.2) & 0.416 (0.330--0.458) & 10 \\
-         & Gemini 3.5 Flash Lite (refused) & 20 & 10.0 (6.0--10.0) & 10.0 (5.0--9.5) & 0.282 (0.200--0.331) & 10 \\
-         & GPT-5.4 nano (refused) & 20 & 16.0 (7.0--14.0) & 15.2 (5.8--13.2) & 0.418 (0.294--0.446) & 10 \\
+        0.1 & Human & 98 & 19.2 (15.0 to 20.0) & 18.9 (13.2 to 20.0) & 0.467 (0.407 to 0.504) & 98 \\
+         & Gemini 3 Flash (admitted) & 20 & 3.0 (1.0 to 3.0) & 1.5 (1.0 to 2.3) & 0.020 (0.000 to 0.054) & 10 \\
+         & Claude Opus 5 (admitted) & 20 & 1.0 (1.0 to 1.0) & 1.0 (1.0 to 1.0) & 0.000 (0.000 to 0.000) & 10 \\
+         & GPT-5.4 (admitted) & 20 & 5.0 (3.0 to 5.0) & 4.0 (1.9 to 4.9) & 0.171 (0.076 to 0.234) & 10 \\
+         & GPT-5.5 (admitted) & 20 & 11.0 (3.0 to 11.0) & 6.3 (2.2 to 8.9) & 0.145 (0.058 to 0.216) & 10 \\
+         & Claude Sonnet 5 (admitted) & 20 & 2.0 (2.0 to 2.0) & 2.0 (2.0 to 2.0) & 0.211 (0.211 to 0.211) & 10 \\
+         & Gemini 3.1 Flash Lite (refused) & 20 & 3.0 (1.0 to 3.0) & 1.5 (1.0 to 2.3) & 0.020 (0.000 to 0.054) & 10 \\
+         & GPT-5.4 mini (refused) & 20 & 20.0 (10.0 to 16.0) & 20.0 (8.3 to 15.2) & 0.416 (0.330 to 0.458) & 10 \\
+         & Gemini 3.5 Flash Lite (refused) & 20 & 10.0 (6.0 to 10.0) & 10.0 (5.0 to 9.5) & 0.282 (0.200 to 0.331) & 10 \\
+         & GPT-5.4 nano (refused) & 20 & 16.0 (7.0 to 14.0) & 15.2 (5.8 to 13.2) & 0.418 (0.294 to 0.446) & 10 \\
         \midrule
-        0.6 & Human & 104 & 19.7 (16.0--20.0) & 19.7 (14.4--20.0) & 0.495 (0.456--0.514) & 104 \\
-         & Gemini 3 Flash (admitted) & 20 & 14.0 (6.0--13.0) & 12.3 (4.9--11.7) & 0.333 (0.251--0.363) & 10 \\
-         & Claude Opus 5 (admitted) & 20 & 1.0 (1.0--1.0) & 1.0 (1.0--1.0) & 0.000 (0.000--0.000) & 10 \\
-         & GPT-5.4 (admitted) & 20 & 11.0 (5.0--11.0) & 8.4 (3.4--10.0) & 0.257 (0.145--0.297) & 10 \\
-         & GPT-5.5 (admitted) & 20 & 13.0 (5.0--13.0) & 10.7 (4.2--11.5) & 0.326 (0.259--0.352) & 10 \\
-         & Claude Sonnet 5 (admitted) & 20 & 5.0 (4.0--5.0) & 4.9 (3.0--5.0) & 0.180 (0.132--0.205) & 10 \\
-         & Gemini 3.1 Flash Lite (refused) & 20 & 7.0 (3.0--7.0) & 5.8 (3.0--6.8) & 0.186 (0.094--0.254) & 10 \\
-         & GPT-5.4 mini (refused) & 20 & 17.0 (8.0--15.0) & 16.2 (6.6--14.1) & 0.360 (0.251--0.426) & 10 \\
-         & Gemini 3.5 Flash Lite (refused) & 20 & 13.0 (7.0--13.0) & 11.5 (4.8--11.7) & 0.380 (0.290--0.411) & 10 \\
-         & GPT-5.4 nano (refused) & 20 & 19.0 (9.0--16.0) & 18.7 (7.3--15.2) & 0.459 (0.358--0.481) & 10 \\
+        0.6 & Human & 104 & 19.7 (16.0 to 20.0) & 19.7 (14.4 to 20.0) & 0.495 (0.456 to 0.514) & 104 \\
+         & Gemini 3 Flash (admitted) & 20 & 14.0 (6.0 to 13.0) & 12.3 (4.9 to 11.7) & 0.333 (0.251 to 0.363) & 10 \\
+         & Claude Opus 5 (admitted) & 20 & 1.0 (1.0 to 1.0) & 1.0 (1.0 to 1.0) & 0.000 (0.000 to 0.000) & 10 \\
+         & GPT-5.4 (admitted) & 20 & 11.0 (5.0 to 11.0) & 8.4 (3.4 to 10.0) & 0.257 (0.145 to 0.297) & 10 \\
+         & GPT-5.5 (admitted) & 20 & 13.0 (5.0 to 13.0) & 10.7 (4.2 to 11.5) & 0.326 (0.259 to 0.352) & 10 \\
+         & Claude Sonnet 5 (admitted) & 20 & 5.0 (4.0 to 5.0) & 4.9 (3.0 to 5.0) & 0.180 (0.132 to 0.205) & 10 \\
+         & Gemini 3.1 Flash Lite (refused) & 20 & 7.0 (3.0 to 7.0) & 5.8 (3.0 to 6.8) & 0.186 (0.094 to 0.254) & 10 \\
+         & GPT-5.4 mini (refused) & 20 & 17.0 (8.0 to 15.0) & 16.2 (6.6 to 14.1) & 0.360 (0.251 to 0.426) & 10 \\
+         & Gemini 3.5 Flash Lite (refused) & 20 & 13.0 (7.0 to 13.0) & 11.5 (4.8 to 11.7) & 0.380 (0.290 to 0.411) & 10 \\
+         & GPT-5.4 nano (refused) & 20 & 19.0 (9.0 to 16.0) & 18.7 (7.3 to 15.2) & 0.459 (0.358 to 0.481) & 10 \\
         \midrule
-        0.9 & Human & 138 & 19.5 (16.0--20.0) & 19.3 (14.8--20.0) & 0.497 (0.461--0.516) & 138 \\
-         & Gemini 3 Flash (admitted) & 20 & 12.0 (5.0--12.0) & 10.0 (4.0--10.7) & 0.414 (0.349--0.419) & 10 \\
-         & Claude Opus 5 (admitted) & 20 & 1.0 (1.0--1.0) & 1.0 (1.0--1.0) & 0.000 (0.000--0.000) & 10 \\
-         & GPT-5.4 (admitted) & 20 & 14.0 (6.0--13.0) & 12.5 (5.0--12.3) & 0.414 (0.251--0.480) & 10 \\
-         & GPT-5.5 (admitted) & 20 & 13.0 (5.0--12.0) & 10.7 (3.9--10.7) & 0.269 (0.155--0.349) & 10 \\
-         & Claude Sonnet 5 (admitted) & 20 & 7.0 (5.0--7.0) & 6.0 (3.2--6.8) & 0.267 (0.152--0.331) & 10 \\
-         & Gemini 3.1 Flash Lite (refused) & 20 & 7.0 (5.0--7.0) & 6.4 (3.4--6.8) & 0.305 (0.194--0.371) & 10 \\
-         & GPT-5.4 mini (refused) & 20 & 17.0 (7.0--15.0) & 15.2 (5.5--14.1) & 0.408 (0.258--0.477) & 10 \\
-         & Gemini 3.5 Flash Lite (refused) & 20 & 13.0 (7.0--13.0) & 12.3 (5.6--11.7) & 0.403 (0.316--0.417) & 10 \\
-         & GPT-5.4 nano (refused) & 20 & 16.0 (8.0--14.0) & 15.2 (6.3--13.2) & 0.412 (0.267--0.465) & 10 \\
+        0.9 & Human & 138 & 19.5 (16.0 to 20.0) & 19.3 (14.8 to 20.0) & 0.497 (0.461 to 0.516) & 138 \\
+         & Gemini 3 Flash (admitted) & 20 & 12.0 (5.0 to 12.0) & 10.0 (4.0 to 10.7) & 0.414 (0.349 to 0.419) & 10 \\
+         & Claude Opus 5 (admitted) & 20 & 1.0 (1.0 to 1.0) & 1.0 (1.0 to 1.0) & 0.000 (0.000 to 0.000) & 10 \\
+         & GPT-5.4 (admitted) & 20 & 14.0 (6.0 to 13.0) & 12.5 (5.0 to 12.3) & 0.414 (0.251 to 0.480) & 10 \\
+         & GPT-5.5 (admitted) & 20 & 13.0 (5.0 to 12.0) & 10.7 (3.9 to 10.7) & 0.269 (0.155 to 0.349) & 10 \\
+         & Claude Sonnet 5 (admitted) & 20 & 7.0 (5.0 to 7.0) & 6.0 (3.2 to 6.8) & 0.267 (0.152 to 0.331) & 10 \\
+         & Gemini 3.1 Flash Lite (refused) & 20 & 7.0 (5.0 to 7.0) & 6.4 (3.4 to 6.8) & 0.305 (0.194 to 0.371) & 10 \\
+         & GPT-5.4 mini (refused) & 20 & 17.0 (7.0 to 15.0) & 15.2 (5.5 to 14.1) & 0.408 (0.258 to 0.477) & 10 \\
+         & Gemini 3.5 Flash Lite (refused) & 20 & 13.0 (7.0 to 13.0) & 12.3 (5.6 to 11.7) & 0.403 (0.316 to 0.417) & 10 \\
+         & GPT-5.4 nano (refused) & 20 & 16.0 (8.0 to 14.0) & 15.2 (6.3 to 13.2) & 0.412 (0.267 to 0.465) & 10 \\
         \bottomrule
     \end{tabular}
 \end{table*}
@@ -3188,22 +3188,22 @@ instead of assuming it, and it holds for all ten blocks in every contrast.
         $N$ & Decisions & \Unsafe{} rate (95\% CI) & \multicolumn{2}{c}{minus $N{=}2$ (95\% CI)} \\
         \midrule
         \multicolumn{5}{@{}l}{\emph{Low private risk,} $p_r^{\max}=0.1$} \\
-        2 & 176 & 100.0\% (100.0--100.0) & \multicolumn{2}{l}{baseline} \\
-        3 & 264 & 100.0\% (100.0--100.0) & $+0.0$ pp & ($+0.0$ to $+0.0$) \\
-        4 & 352 & 100.0\% (100.0--100.0) & $+0.0$ pp & ($+0.0$ to $+0.0$) \\
-        5 & 440 & 100.0\% (100.0--100.0) & $+0.0$ pp & ($+0.0$ to $+0.0$) \\
+        2 & 176 & 100.0\% (100.0 to 100.0) & \multicolumn{2}{l}{baseline} \\
+        3 & 264 & 100.0\% (100.0 to 100.0) & $+0.0$ pp & ($+0.0$ to $+0.0$) \\
+        4 & 352 & 100.0\% (100.0 to 100.0) & $+0.0$ pp & ($+0.0$ to $+0.0$) \\
+        5 & 440 & 100.0\% (100.0 to 100.0) & $+0.0$ pp & ($+0.0$ to $+0.0$) \\
         \midrule
         \multicolumn{5}{@{}l}{\emph{Medium private risk,} $p_r^{\max}=0.6$} \\
-        2 & 176 & 68.8\% (65.2--72.4) & \multicolumn{2}{l}{baseline} \\
-        3 & 264 & 80.3\% (76.0--83.8) & $+11.1$ pp & ($+6.3$ to $+15.1$) \\
-        4 & 352 & 98.3\% (95.6--100.0) & $+28.2$ pp & ($+22.6$ to $+33.2$) \\
-        5 & 440 & 100.0\% (100.0--100.0) & $+31.0$ pp & ($+26.4$ to $+35.3$) \\
+        2 & 176 & 68.8\% (65.2 to 72.4) & \multicolumn{2}{l}{baseline} \\
+        3 & 264 & 80.3\% (76.0 to 83.8) & $+11.1$ pp & ($+6.3$ to $+15.1$) \\
+        4 & 352 & 98.3\% (95.6 to 100.0) & $+28.2$ pp & ($+22.6$ to $+33.2$) \\
+        5 & 440 & 100.0\% (100.0 to 100.0) & $+31.0$ pp & ($+26.4$ to $+35.3$) \\
         \midrule
         \multicolumn{5}{@{}l}{\emph{High private risk,} $p_r^{\max}=0.9$} \\
-        2 & 176 & 58.0\% (50.7--63.7) & \multicolumn{2}{l}{baseline} \\
-        3 & 264 & 68.9\% (62.3--74.7) & $+11.0$ pp & ($+5.9$ to $+16.4$) \\
-        4 & 352 & 83.8\% (80.6--86.2) & $+28.1$ pp & ($+24.5$ to $+32.0$) \\
-        5 & 440 & 96.1\% (92.3--98.6) & $+40.0$ pp & ($+33.2$ to $+47.4$) \\
+        2 & 176 & 58.0\% (50.7 to 63.7) & \multicolumn{2}{l}{baseline} \\
+        3 & 264 & 68.9\% (62.3 to 74.7) & $+11.0$ pp & ($+5.9$ to $+16.4$) \\
+        4 & 352 & 83.8\% (80.6 to 86.2) & $+28.1$ pp & ($+24.5$ to $+32.0$) \\
+        5 & 440 & 96.1\% (92.3 to 98.6) & $+40.0$ pp & ($+33.2$ to $+47.4$) \\
         \bottomrule
     \end{tabular}
 \end{table*}
