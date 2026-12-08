@@ -1,6 +1,7 @@
 # STATE
 
 ## Now
+- 2026-12-08 21:30 VN: VENUE SWITCH. Target is now the journal Technology in Society (Elsevier), advisor's first choice; IJCAI 2027 dropped. Venue facts read on the official pages: docs/VENUE_JOURNAL_20261208.md. Advisor asked for a theoretical (EGT) analysis like the AAMAS version. Journal port goes to paper/journal_tis/.
 IJCAI 2027 port of the behaviour paper (`paper/ijcai/`), body 7 pages, refs p8-9.
 Story (2026-11-23, after the quantal fit): title "Self-Play Rates Are Not Risk Profiles: Five LLM Endpoints Against Fixed Rivals in an AI Race". Two benchmarks bracket the rival x risk interaction sign: exact best response (+33.3) and a noisy (logit quantal) best response fitted per endpoint (negative for all). Sonnet 5 and Gemini 3 Flash match the noisy benchmark (Sonnet -25.9 vs predicted -24.1); Opus 5 and GPT-5.5 show the exact benchmark's sign, which noise cannot produce; Sonnet 5 with reasoning on departs from both (-35.2 vs +0.1). A rival-blind model (race position + fixed belief) fits 4/5 endpoints better than the noisy best response.
 Reviews: round 1 (pre-reframe) 4.3/10 reject; round 2 6/5/4, AC borderline reject ~25% (`paper/reviews/ijcai_blind_round2.md`); round 3 running.
@@ -29,6 +30,7 @@ Review rounds 2 and 3 both scored 6/5/4 (AC borderline reject ~25%): text fixes 
 6. Submission: IJCAI abstract 2027-01-04 AoE, full paper 2027-01-11 AoE.
 
 ## Decisions ledger
+- 2026-12-08: target venue switched from IJCAI 2027 to Technology in Society (user, following advisor The Anh Han); fallbacks Advances in Complex Systems special issue (due 2027-06-30), then Chaos, Solitons & Fractals. Add an EGT theory section (advisor).
 - 2026-11-23: claim that Sonnet 'reverses the best response' withdrawn; its interaction matches a fitted noisy best response (Claude, forced by quantal-fit result). Paper reports both benchmarks.
 - 2026-11-22: target venue for the behaviour paper is IJCAI 2027 (user).
 - 2026-11-22: project lives in `~/PhD_Farming/active/AI_Race_Experiment` on the Mac.

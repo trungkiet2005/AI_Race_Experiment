@@ -9,7 +9,7 @@ touching anything under `paper/`.
 
 | paper | lives in | venue | status |
 |---|---|---|---|
-| behaviour: how routes trade danger against rivalry | `paper/main.tex`, `paper/supplementary.tex` | **IJCAI 2027** (was AAMAS 2027; user switched 2026-11-22) | AAMAS build exists; port to IJCAI template pending, see `STATE.md` |
+| behaviour: how routes trade danger against rivalry | `paper/main.tex`, `paper/supplementary.tex` | **Technology in Society** (Elsevier journal; user switched 2026-12-08 from IJCAI 2027, which replaced AAMAS) | journal port in `paper/journal_tis/`; venue facts `docs/VENUE_JOURNAL_20261208.md`; see `STATE.md` |
 | evaluation: what a comprehension screen measures | `paper/acl/main.tex` | ACL Rolling Review | **scaffold only, blocked on data** |
 
 The combined version is frozen at the git tag `combined-manuscript-2026-09-12`.
