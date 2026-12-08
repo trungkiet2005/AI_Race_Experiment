@@ -33,3 +33,10 @@ The pushes on chinguyentran, huynhthitrang and loanothyphng were refused with "P
 (failure records `results/_build/ijcai_revision/A_*_20261209045319`; no task was created, no request made). Their cells move to the declared reserves in order:
 AS 0.1 Gemini 3 Flash to devivrejoie; AS 0.9 Gemini 3 Flash to mlinhbng; AU 0.1 Gemini 3 Flash to thinthinudng. The other five cells did not start
 because of a shell syntax error in the driver while it was being read (no push happened); they are launched again on the same declared identities.
+
+## Amendment 1 (2026-12-09 04:56 VN, before the next request)
+
+Failure records: pushes by chinguyentran, huynhthitrang and loanothyphng were refused with "Phone and identity verification required for accounts created after 12/15/2025"
+(no request reached the model; not evidence). Replacement from the declared reserve order: Gemini 3 Flash AS 0.1 on devivrejoie, AS 0.9 on mlinhbng, AU 0.1 on thinthinudng.
+The runner of the other five cells (mlbang, mlinh776, trungkiet, foundnotkiet, vkhoinguyen) stopped after the push validated and before the run step, because the driver script was
+rewritten while bash was executing it; those five are resumed with `SKIP_PUSH=1` (same baked source, no new push) and each runs once.
