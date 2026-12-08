@@ -10,6 +10,7 @@ Reviews: round 1 (pre-reframe) 4.3/10 reject; round 2 6/5/4, AC borderline rejec
 - Subagent: E5 code port (`kaggle/benchmarks/ai_race_scripted_context_mapping.py`), code only.
 
 ## Running jobs
+- 2026-12-08 19:50 VN: pid 27068 no longer exists (`kill -0` fails); E4 contract-swap log ends 2026-11-23 06:44 UTC. Session 2026-12-08: text round T1-T20 + analysis-only E4/E5 (review numbering) on Mac CPU; no kbench job launched yet.
 - E4 contract-swap cells (amendment 5, `docs/ijcai-revision-e4-assignment.json`), Mac pid 27068, log `results/_build/ijcai_revision/e4_stdout.log`. Outputs `results/frontier/scripted_opponent_contract_swap/{sonnet_low,opus_active}/`. Do NOT edit `scripts/run_ijcai_revision_slice.sh` while it runs (bash reads scripts incrementally; an edit broke slices on 2026-11-23).
 
 ## Collected (2026-11-23)
