@@ -163,8 +163,8 @@ def main() -> None:
     words = {3: "three", 4: "four"}
     mac("eOneNComplete", words.get(ncomp, str(ncomp)))
     if e1["all_four_complete"]:
-        mac("eOneStatusText", "All sixteen cells were collected.")
-        mac("eOneTableNote", "At risk $0.1$ the endpoint played \\Unsafe{} on all decisions in every complete cell.")
+        mac("eOneStatusText", "All sixteen cells were collected, so all four renderings are complete.")
+        mac("eOneTableNote", "At risk $0.1$ the endpoint played \\Unsafe{} on at least $96.8\\%$ of decisions in every cell.")
     else:
         mac("eOneStatusText", "One of sixteen cells was not collected before the quota of the shared identities ran out, so one rendering is incomplete and is not tabulated.")
         mac("eOneTableNote", "At risk $0.1$ the endpoint played \\Unsafe{} on all decisions in every cell shown. The fourth rendering is incomplete and not shown.")

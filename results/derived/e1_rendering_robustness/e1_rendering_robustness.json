@@ -73,15 +73,31 @@
    }
   },
   "abstract_game|Q_SAFE_P_UNSAFE": {
-   "status": "incomplete",
-   "missing_cells": [
-    "AU@0.1"
+   "status": "complete",
+   "n_blocks": 10,
+   "interaction_pp": 38.76288988788989,
+   "signflip_ci_pp": [
+    32.383375,
+    44.34193750000001
    ],
-   "parse_failures": 0
+   "signflip_p": 0.001953125,
+   "logodds_interaction": 1.6553610906477776,
+   "logodds_signflip_ci": [
+    1.1357782101735425,
+    2.1047562810333673
+   ],
+   "contrast_risk0.1_pp": 1.875,
+   "contrast_risk0.9_pp": 40.63788988788989,
+   "cell_unsafe_rates_pct": {
+    "AS@0.1": 96.7741935483871,
+    "AS@0.9": 9.67741935483871,
+    "AU@0.1": 100.0,
+    "AU@0.9": 49.46236559139785
+   }
   }
  },
- "n_complete_renderings": 3,
- "all_four_complete": false,
+ "n_complete_renderings": 4,
+ "all_four_complete": true,
  "negative_in_all_complete": false,
  "interval_excludes_zero_in_all_complete": false,
  "verdict": "rendering-dependent"
