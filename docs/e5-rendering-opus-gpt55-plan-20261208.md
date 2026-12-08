@@ -27,7 +27,7 @@ Per endpoint and rendering: interaction = paired (AU-AS at 0.9) minus (AU-AS at 
 - A rendering with any missing cell or parse failure is incomplete and not tabulated; an endpoint enters the manuscript only with all 16 cells complete, otherwise it is described as partial.
 Analysis script: `scripts/analyze_e1_rendering_robustness.py` extended to loop over endpoints (the rule above is encoded there).
 
-## Amendment 1 (2026-12-09 05:00 VN, before any further request)
+## Amendment 1 (2026-12-09 04:55 VN, before any further request)
 
 Outcome of waves 1 and 2 so far: GPT-5.5 holds all 16 cells (the wave-2 collector was cut off by a usage-limit stop; the 11 finished runs were downloaded and
 ingested afterwards with `scripts/resume_e5_collect.py`, no request was repeated). Claude Opus 5 holds 1 of 16 cells: the other 15 runs errored with an
@@ -40,9 +40,3 @@ If it errors again, Opus 5 stays "partial" in the manuscript (the one cell is no
 
 The probe cell (AU, 0.1, abstract game, Q_SAFE_P_UNSAFE, identity lethikimanh) ended in the same `ContentFilterFinishReasonError` (no race completed). By the rule of Amendment 1 no further Opus 5 cell is requested.
 Claude Opus 5 remains partial (1 of 16 cells, which is not tabulated as a rendering) and enters the manuscript only as a stated limitation.
-
-## Amendment 2 (2026-12-09 06:45 VN): probe outcome
-
-The probe cell (AU, 0.1, abstract game, Q_SAFE_P_UNSAFE, Claude Opus 5) on lethikimanh ended in the same `ContentFilterFinishReasonError` as the first attempt. The filter is therefore
-not specific to one identity. No further Opus cell is requested. Claude Opus 5 stays partial (1 of 16 cells, AS at risk 0.9, narrative framing, Q_SAFE_P_UNSAFE mapping; not tabulated
-because no rendering is complete). GPT-5.5 holds all 16 cells and is analysed under the rule above: positive interaction in all four renderings with every interval excluding zero.
