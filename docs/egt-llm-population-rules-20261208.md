@@ -63,3 +63,24 @@ measurement of how L would behave if told p, and the text says so. For the four-
 No finite-mutation chain (the small-mutation limit is the declared regime; a finite-mutation check at reduced Z is a next step if a reviewer asks).
 No claim that the endpoints evolve; the meta-game treats each endpoint's measured policy as a fixed type (empirical game analysis).
 No interpolation of endpoint behaviour between measured risk levels.
+
+## Amendment 1 (declared before the second run; prompted by simulated review round 1, `paper/reviews/tis_sim_r1_20261208.md`)
+
+Status of the rules above: they were written before the first EGT run but after the behavioural data had been collected and analysed, so they are
+not preregistered against the behavioural data; the thresholds (+/-10 points, 95% of draws) were chosen knowing the behavioural results.
+
+Changes, all applied in one rerun of `scripts/analyze_egt_llm_population.py`; the first run's outputs stay in git history (commit before this amendment).
+
+A1 Bug fix. The Unsafe rate of a monomorphic L population was taken at its point estimate in every bootstrap draw, which gave zero-width intervals when the
+share of L was 1. It is now recomputed from the resampled self-play races of the same draw (same race indices as the L-versus-L payoff). Rules R1 to R3 unchanged.
+A2 Matched risk lever (replaces the fixed-behaviour lever as the headline lever). At true risk p the delegate is told p. Its payoff matrix is the measured matrix at the
+nearest measured stated risks r_lo <= p <= r_hi in {0.1, 0.6, 0.9}, each re-scored under true risk p, mixed with weight w = (p - r_lo)/(r_hi - r_lo)
+(a mixture of the two measured behaviours, i.e. interpolation of behaviour only between measured points); below 0.1 the 0.1 behaviour, above 0.9 the 0.9 behaviour.
+At p equal to a measured stated risk this is exactly the measured matrix. Point estimates, both beta. The fixed-behaviour lever of the first run is kept as a second
+curve, described as a miscalibrated delegate.
+A3 Matrix-noise sensitivity. For risk 0.9, both beta, every endpoint: the bootstrap deviations of every L-involving payoff entry from its point estimate are multiplied by k in {2, 3}
+(same draws, no new resampling); report the fraction of draws with a change in long-run Unsafe rate above +10 points and below -10 points.
+A4 Finite mutation. Z = 20, uniform mutation probability 0.05 to one of the other strategies, pairwise-comparison update, exact stationary distribution of the full Markov chain
+over compositions (sparse solve), beta in {2, 0.01}, point estimates, every endpoint and stated risk, plus the four-strategy reference. Compared with the small-mutation limit at the same Z = 20.
+Population Unsafe rate = stationary expectation of the composition-weighted monomorphic Unsafe rates (an approximation that ignores interaction effects inside mixed populations).
+A5 Full beta sweep over {0.001, 0.01, 0.1, 0.5, 1, 2, 5} at all three stated risks, point estimates, shown in an appendix figure.
