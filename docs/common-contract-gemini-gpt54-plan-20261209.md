@@ -1,0 +1,28 @@
+# Common decoding contract for Gemini 3 Flash and GPT-5.4 (declared 2026-12-09 05:05 VN, before any request)
+
+Authorisation: user go-ahead of 2026-12-08 21:45 VN (kbench runs on the Kaggle pool). Quota rule: one cell set per identity, Daily and Monthly rows probed first;
+a refused push is a failure record, never retried on the same identity, never evidence.
+
+## Question and claim at risk
+
+Claude Opus 5 and GPT-5.5 were collected with `reasoning=low` and a 1,024-token cap; Gemini 3 Flash and GPT-5.4 (and the campaign cells of Sonnet 5) under
+`reasoning=none`. Does the reasoning-mode difference alone explain why only some endpoints show the rival-by-risk behaviour reported in the manuscript?
+A prior swap on Claude Sonnet 5 (`results/frontier/scripted_opponent_contract_swap/sonnet_low`) did not turn its interaction positive (-35.2 under low reasoning).
+
+## Design, frozen
+
+- Task `ai_race_scripted_opponent` (protocol `ai-race-scripted-opponent-v1`), baked per cell by `scripts/bake_scripted_opponent_cell.py --add-reasoning-low <route prefix>`
+  (the only change versus the campaign source: the route moves to the low-reasoning, 1,024-token contract), block A seeds (260726 to 260735), ten races per cell.
+- Endpoints `google/gemini-3-flash-preview` (prefix `gemini-3-flash`) and `openai/gpt-5.4-2026-03-05` (prefix `gpt-5.4`).
+- Rival AS and AU at stated risks 0.1 and 0.9: four cells per endpoint, one identity per cell.
+- Assignment, Gemini 3 Flash: chinguyentran AS 0.1; huynhthitrang AS 0.9; loanothyphng AU 0.1; mlbang AU 0.9.
+  GPT-5.4: mlinh776 AS 0.1; trungkiet AS 0.9; foundnotkiet AU 0.1; vkhoinguyen AU 0.9. Reserves in order: devivrejoie, mlinhbng, thinthinudng.
+- Output: `results/frontier/scripted_opponent_contract_swap/gemini3flash_low` and `gpt54_low`.
+
+## Decision rule (frozen)
+
+Interaction = paired (AU - AS at 0.9) minus (AU - AS at 0.1), the same block-A estimator as the campaign, with the exact sign-flip 95% interval.
+- "Contract explains the sign" for an endpoint: its interaction under the common contract moves to the opposite sign of its campaign value and the interval excludes zero.
+- "Contract does not explain the sign": the sign is unchanged. Anything else: reported as inconclusive, with both values.
+An endpoint enters the manuscript only with all four cells complete; a cell with parse failures, a provider filter error or a rejected request argument
+(a route may refuse `reasoning`) is a failure record and the endpoint is reported as partial or refused, honestly.

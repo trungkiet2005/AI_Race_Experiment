@@ -8,7 +8,7 @@ IDENT="$1"; STRAT="$2"; RISK="$3"; BLOCK="$4"; GROUP="$5"
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 POOL="$HOME/PhD_Farming/infra/kaggle_for_research/scripts/kaggle_pool.py"
-PLAN="docs/ijcai-revision-collection-plan-2026-11-23.md"
+PLAN="${PLAN:-docs/ijcai-revision-collection-plan-2026-11-23.md}"
 TASK="ai-race-scripted-opponent"
 WORK="$REPO/results/_build/ijcai_revision/${BLOCK}_${STRAT}_${RISK}_${IDENT}_$(date +%Y%m%d%H%M%S)"
 mkdir -p "$WORK"
@@ -30,6 +30,10 @@ case "$GROUP" in
             CAMPAIGN="results/frontier/scripted_opponent_refused" ;;
   swap_sonnet) MODELS="claude-sonnet-5-default"; EXTRA_BAKE="--add-reasoning-low claude-sonnet-5"
             CAMPAIGN="results/frontier/scripted_opponent_contract_swap/sonnet_low" ;;
+  swap_gemini) MODELS="gemini-3-flash-preview"; EXTRA_BAKE="--add-reasoning-low gemini-3-flash"
+            CAMPAIGN="results/frontier/scripted_opponent_contract_swap/gemini3flash_low" ;;
+  swap_gpt54) MODELS="gpt-5.4-2026-03-05"; EXTRA_BAKE="--add-reasoning-low gpt-5.4"
+            CAMPAIGN="results/frontier/scripted_opponent_contract_swap/gpt54_low" ;;
   harmonize_opus) MODELS="claude-opus-5-default"
             CAMPAIGN="results/frontier/scripted_opponent_contract_swap/opus_active" ;;
   *) echo "bad group"; exit 2 ;;
