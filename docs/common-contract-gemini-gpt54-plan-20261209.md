@@ -1,4 +1,4 @@
-# Common decoding contract for Gemini 3 Flash and GPT-5.4 (declared 2026-12-09 05:05 VN, before any request)
+# Common decoding contract for Gemini 3 Flash and GPT-5.4 (declared 2026-12-09 04:53 VN, before any request)
 
 Authorisation: user go-ahead of 2026-12-08 21:45 VN (kbench runs on the Kaggle pool). Quota rule: one cell set per identity, Daily and Monthly rows probed first;
 a refused push is a failure record, never retried on the same identity, never evidence.
