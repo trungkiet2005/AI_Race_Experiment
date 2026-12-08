@@ -1,5 +1,6 @@
 {
   "sonnet_low": {
+    "status": "complete",
     "reasoning_requested": [
       "low"
     ],
@@ -36,7 +37,14 @@
     "au_minus_as_swapped": {
       "0.1": 80.55864968364969,
       "0.9": 45.35564435564435
-    }
+    },
+    "verdict": "contract does not explain the sign"
+  },
+  "gemini3flash_low": {
+    "status": "no cells collected"
+  },
+  "gpt54_low": {
+    "status": "no cells collected"
   },
   "opus_AS_0.6": {
     "active_contract_rate_pct": 4.301075268817204,

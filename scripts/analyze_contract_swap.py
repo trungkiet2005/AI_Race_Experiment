@@ -37,23 +37,51 @@ def rate(blk):
     return 100 * sum(b["unsafe"] for b in blk.values()) / sum(b["decisions"] for b in blk.values())
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(20261123)
-    swap, turns = blocks_of(SWAP / "sonnet_low", SONNET)
+ENDPOINTS = {
+    "sonnet_low": "anthropic/claude-sonnet-5@default",
+    "gemini3flash_low": "google/gemini-3-flash-preview",
+    "gpt54_low": "openai/gpt-5.4-2026-03-05",
+}
+
+
+def verdict(swapped, original):
+    lo, hi = swapped["signflip_ci_pp"]
+    if lo > 0 or hi < 0:
+        flipped = swapped["estimate_pp"] * original["estimate_pp"] < 0
+        return "contract explains the sign" if flipped else "contract does not explain the sign"
+    return "inconclusive"
+
+
+def one(name, route, rng_unused=None):
+    campaign = SWAP / name
+    if not campaign.exists():
+        return {"status": "no cells collected"}
+    try:
+        swap, turns = blocks_of(campaign, route)
+    except SystemExit as exc:
+        return {"status": f"incomplete: {exc}"}
+    need = {(s, r) for s in ("AS", "AU") for r in (0.1, 0.9)}
+    if not need <= set(swap):
+        return {"status": "incomplete: cells present " + str(sorted(swap))}
     reasoning = sorted(set(json.loads(p.read_text())["decoding"]["reasoning_requested"] or "none"
-                           for p in (SWAP / "sonnet_low").glob("*/*/run_manifest.json")))
-    orig, _ = blocks_of(ROOT / "results/frontier/scripted_opponent_campaign", SONNET)
-    out = {"sonnet_low": {"reasoning_requested": reasoning,
-                          "rates_pct": {f"{s}@{r}": rate(b) for (s, r), b in sorted(swap.items())},
-                          "original_rates_pct": {f"{s}@{r}": rate(orig[(s, r)]) for (s, r) in sorted(swap)}}}
-    for name, blk in (("swapped", swap), ("original", {k: orig[k] for k in swap})):
+                           for p in campaign.glob("*/*/run_manifest.json")))
+    orig, _ = blocks_of(ROOT / "results/frontier/scripted_opponent_campaign", route)
+    res = {"status": "complete", "reasoning_requested": reasoning,
+           "rates_pct": {f"{s}@{r}": rate(b) for (s, r), b in sorted(swap.items())},
+           "original_rates_pct": {f"{s}@{r}": rate(orig[(s, r)]) for (s, r) in sorted(swap)}}
+    for label, blk in (("swapped", swap), ("original", {k: orig[k] for k in swap})):
         v = interaction_values(blk)
         lo, hi = rob.signflip_interval(v)
-        out["sonnet_low"][f"interaction_{name}"] = {"estimate_pp": 100 * float(v.mean()),
-                                                     "signflip_ci_pp": [100 * lo, 100 * hi],
-                                                     "signflip_p": float(rob.signflip_p(v)), "n_blocks": int(len(v))}
-    out["sonnet_low"]["au_minus_as_swapped"] = {str(r): 100 * float(contrast_values(swap, r).mean()) for r in (0.1, 0.9)}
+        res[f"interaction_{label}"] = {"estimate_pp": 100 * float(v.mean()), "signflip_ci_pp": [100 * lo, 100 * hi],
+                                       "signflip_p": float(rob.signflip_p(v)), "n_blocks": int(len(v))}
+    res["au_minus_as_swapped"] = {str(r): 100 * float(contrast_values(swap, r).mean()) for r in (0.1, 0.9)}
+    res["verdict"] = verdict(res["interaction_swapped"], res["interaction_original"])
+    return res
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = {name: one(name, route) for name, route in ENDPOINTS.items()}
     opus, _ = blocks_of(SWAP / "opus_active", OPUS)
     oorig, _ = blocks_of(ROOT / "results/frontier/scripted_opponent_campaign", OPUS)
     out["opus_AS_0.6"] = {"active_contract_rate_pct": rate(opus[("AS", 0.6)]),
