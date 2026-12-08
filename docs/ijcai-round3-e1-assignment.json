@@ -1,0 +1,130 @@
+[
+ {
+  "identity": "boymagic",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 1
+ },
+ {
+  "identity": "chiboiz",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 1
+ },
+ {
+  "identity": "daosyduyminh",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 1
+ },
+ {
+  "identity": "hnhhctiliu",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 1
+ },
+ {
+  "identity": "hunhtrungkit",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 1
+ },
+ {
+  "identity": "kit567",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 1
+ },
+ {
+  "identity": "nguyendinhhaduong",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 1
+ },
+ {
+  "identity": "nvviet05",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 1
+ },
+ {
+  "identity": "osduyminh",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 1
+ },
+ {
+  "identity": "tnkiet",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 1
+ },
+ {
+  "identity": "tntduong",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 1
+ },
+ {
+  "identity": "trngbotrn",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 1
+ },
+ {
+  "identity": "trngthtnhi",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 1
+ },
+ {
+  "identity": "boymagic",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 2
+ },
+ {
+  "identity": "chiboiz",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 2
+ },
+ {
+  "identity": "daosyduyminh",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 2
+ }
+]
