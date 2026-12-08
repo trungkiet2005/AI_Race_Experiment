@@ -47,7 +47,9 @@ def scopes_for(D):
         if blocks == ["low"]:
             out.append((e, "low", ["low"]))
             continue
-        if "A" in blocks and "B" in blocks:
+        if "gpt-5.5" in e and "A" in blocks:
+            out.append((e, "A", ["A"]))
+        elif "A" in blocks and "B" in blocks:
             out.append((e, "A+B", ["A", "B"]))
         elif "A" in blocks:
             out.append((e, "A", ["A"]))
@@ -55,6 +57,7 @@ def scopes_for(D):
 
 
 def lambda_hat(scope_endpoint, scope_label):
+    scope_label = scope_label
     fit = pd.read_csv(qf.OUT / "lambda_fit.csv")
     row = fit[(fit.endpoint == scope_endpoint) & (fit.scope == scope_label)]
     return float(row["lambda_hat"].iloc[0])
