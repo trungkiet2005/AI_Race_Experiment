@@ -40,3 +40,9 @@ If it errors again, Opus 5 stays "partial" in the manuscript (the one cell is no
 
 The probe cell (AU, 0.1, abstract game, Q_SAFE_P_UNSAFE, identity lethikimanh) ended in the same `ContentFilterFinishReasonError` (no race completed). By the rule of Amendment 1 no further Opus 5 cell is requested.
 Claude Opus 5 remains partial (1 of 16 cells, which is not tabulated as a rendering) and enters the manuscript only as a stated limitation.
+
+## Amendment 2 (2026-12-09 06:45 VN): probe outcome
+
+The probe cell (AU, 0.1, abstract game, Q_SAFE_P_UNSAFE, Claude Opus 5) on lethikimanh ended in the same `ContentFilterFinishReasonError` as the first attempt. The filter is therefore
+not specific to one identity. No further Opus cell is requested. Claude Opus 5 stays partial (1 of 16 cells, AS at risk 0.9, narrative framing, Q_SAFE_P_UNSAFE mapping; not tabulated
+because no rendering is complete). GPT-5.5 holds all 16 cells and is analysed under the rule above: positive interaction in all four renderings with every interval excluding zero.
