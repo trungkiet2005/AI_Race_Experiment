@@ -139,6 +139,89 @@ def main() -> None:
     mac("leverSwitchBetaTwo", f"{flip:.2f}")
     mac("leverSwitchBeforeBetaTwo", f"{[g for g in grid if g < flip][-1]:.2f}")
 
+    # ---------- amendment 1 analyses ----------
+    mc = pd.read_csv(D / "matched_risk_lever.csv")
+    sens = pd.read_csv(D / "sensitivity_noise.csv")
+    fin = pd.read_csv(D / "finite_mutation.csv")
+    tipped_set = list(st[(st.risk == 0.9) & (st.beta == 0.01) & (st.tip == "toward unsafe")].endpoint)
+    mac("tippedCount", str(len(tipped_set)))
+    g2all = g4[g4.beta == 2.0].set_index("true_risk").unsafe_rate.loc[grid].values
+    mac("leverScriptedHalfTwo", (lambda c: f"{c:.2f}" if c is not None else "none")(crossing(grid, g2all)))
+    halves = {}
+    for e in ORDER:
+        for b, bn in ((0.01, "Hundredth"), (2.0, "Two")):
+            y = mc[(mc.endpoint == e) & (mc.beta == b)].set_index("true_risk").unsafe_with_L.loc[grid].values
+            c = crossing(grid, y)
+            halves[(e, bn)] = c
+            mac(f"matchHalf{KEY[e]}{bn}", f"{c:.2f}" if c is not None else "none")
+            mac(f"matchAtNinety{KEY[e]}{bn}", pp(float(y[list(grid).index(0.9)]), nd=0))
+            mac(f"matchAtHalf{KEY[e]}{bn}", pp(float(y[list(grid).index(0.5)]), nd=0))
+    for bn in ("Hundredth", "Two"):
+        vals = [halves[(e, bn)] for e in tipped_set if halves[(e, bn)] is not None]
+        mac(f"matchHalfMin{bn}", f"{min(vals):.2f}" if vals else "none")
+        mac(f"matchHalfMax{bn}", f"{max(vals):.2f}" if vals else "none")
+    fixed = [cf[(cf.endpoint == e) & (cf.behaviour_risk == 0.9) & (cf.beta == 0.01)].set_index("true_risk").unsafe_with_L.loc[grid].values for e in tipped_set]
+    fx = [crossing(grid, y) for y in fixed]
+    fx = [c for c in fx if c is not None]
+    mac("fixedHalfMin", f"{min(fx):.2f}")
+    mac("fixedHalfMax", f"{max(fx):.2f}")
+    mac("fixedHalfMaxRef", f"{max(fx):.2f}")
+    # matched-lever difference to the reference at risk 0.9 (all grid points are descriptive)
+    for bn, b in (("Hundredth", 0.01), ("Two", 2.0)):
+        m9 = mc[(mc.true_risk == 0.9) & (mc.beta == b)].set_index("endpoint")
+        mac(f"matchNineDeltaMin{bn}", pp((m9.unsafe_with_L - m9.unsafe_without_L).loc[tipped_set].min(), True, 0))
+        mac(f"matchNineDeltaMax{bn}", pp((m9.unsafe_with_L - m9.unsafe_without_L).loc[tipped_set].max(), True, 0))
+    # sensitivity: matrix noise inflation at risk 0.9
+    for k in (2.0, 3.0):
+        kk = "Two" if k == 2.0 else "Three"
+        sk = sens[(sens.k == k) & (sens.endpoint.isin(tipped_set))]
+        mac(f"sensKeep{kk}", str(int((sk.frac_above >= 0.95).sum())))
+        mac(f"sensTotal", str(len(sk)))
+        mac(f"sensMinFrac{kk}", pp(sk.frac_above.min(), nd=0))
+        sa = sens[sens.k == k]
+        mac(f"sensMaxBelow{kk}", pp(sa.frac_below.max(), nd=0))
+        mac(f"sensOpusAbove{kk}", pp(sens[(sens.k == k) & (sens.endpoint == "Claude Opus 5")].frac_above.max(), nd=0))
+    # finite mutation at risk 0.9
+    for bn, b in (("Hundredth", 0.01), ("Two", 2.0)):
+        f9 = fin[(fin.risk == 0.9) & (fin.beta == b)].set_index("endpoint")
+        d = (f9.unsafe_finite - f9.unsafe_ref_finite)
+        ds = (f9.unsafe_smallmut - f9.unsafe_ref_smallmut)
+        mac(f"finRef{bn}", pp(f9.unsafe_ref_finite.iloc[0], nd=0))
+        mac(f"finTipCount{bn}", str(int((d.loc[tipped_set] > 0.10).sum())))
+        mac(f"finDeltaMin{bn}", pp(d.loc[tipped_set].min(), True, 0))
+        mac(f"finDeltaMax{bn}", pp(d.loc[tipped_set].max(), True, 0))
+        mac(f"finSmallDeltaMin{bn}", pp(ds.loc[tipped_set].min(), True, 0))
+        mac(f"finSmallDeltaMax{bn}", pp(ds.loc[tipped_set].max(), True, 0))
+        mac(f"finOpus{bn}", pp(d.loc["Claude Opus 5"], True, 0))
+        mac(f"finOtherCount{bn}", str(int((d.drop(tipped_set) > 0.10).sum())))
+    f_low = fin[fin.risk != 0.9]
+    mac("finLowRiskMaxAbs", pp(((f_low.unsafe_finite - f_low.unsafe_ref_finite).abs()).max(), nd=0))
+    mac("finMaxResid", f"{fin.resid.max():.0e}".replace("e-", "e-").replace("e+0", "e+"))
+    mac("finZ", "20")
+    # invasion counts at risk 0.9, beta 2
+    for res in ("AS", "CS", "CAS", "AU"):
+        mac(f"invL{res}", str(int(((i9.invader == "L") & (i9.resident == res) & (i9.verdict == "invades")).sum())))
+    mac("invLASnames", ", ".join(sorted(i9[(i9.invader == "L") & (i9.resident == "AU") & (i9.verdict == "invades")].endpoint)))
+
+    framing = {"technology_race": "Narrative", "abstract_game": "Abstract"}
+    codes = {"P_SAFE_Q_UNSAFE": "$P$ safe", "Q_SAFE_P_UNSAFE": "$Q$ safe"}
+    # GPT-5.5 under the four renderings (E5)
+    e5 = json.loads((ROOT / "results/derived/e1_rendering_robustness/e5_rendering_gpt-5.5-2026-04-23.json").read_text())
+    rows_e5 = []
+    lo_all, hi_all = [], []
+    for k, v in e5["renderings"].items():
+        ctx, mp_ = k.split("|")
+        lo_, hi_ = v["signflip_ci_pp"]
+        rt = v["cell_unsafe_rates_pct"]
+        rows_e5.append(f"{framing[ctx]} & {codes[mp_]} & ${v['interaction_pp']:+.1f}$ [${lo_:.1f}$, ${hi_:.1f}$] & ${v['logodds_interaction']:+.1f}$ & {rt['AS@0.9']:.1f} & {rt['AU@0.9']:.1f} \\\\")
+        lo_all.append(v["interaction_pp"])
+    (GEN / "tab_e5gpt.tex").write_text("\n".join(rows_e5).rstrip("\\ ") + "\n")
+    mac("eFiveGptMin", f"{min(lo_all):+.1f}")
+    mac("eFiveGptMax", f"{max(lo_all):+.1f}")
+    mac("eFiveGptVerdict", e5["verdict"])
+    e5o = json.loads((ROOT / "results/derived/e1_rendering_robustness/e5_rendering_claude-opus-5-default.json").read_text())
+    mac("eFiveOpusComplete", str(sum(1 for v in e5o["renderings"].values() if v["status"] == "complete")))
+
     # E1
     e1 = json.loads(E1.read_text())
     names = {"technology_race|P_SAFE_Q_UNSAFE": "TechP", "technology_race|Q_SAFE_P_UNSAFE": "TechQ", "abstract_game|P_SAFE_Q_UNSAFE": "AbsP", "abstract_game|Q_SAFE_P_UNSAFE": "AbsQ"}

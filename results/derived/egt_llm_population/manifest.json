@@ -1,6 +1,12 @@
 {
- "rules": "docs/egt-llm-population-rules-20261208.md",
+ "rules": "docs/egt-llm-population-rules-20261208.md (Amendment 1)",
  "Z": 100,
+ "Z_finite": 20,
+ "mu_finite": 0.05,
+ "k_sens": [
+  2.0,
+  3.0
+ ],
  "B": 2000,
  "seed": 20261208,
  "betas": [

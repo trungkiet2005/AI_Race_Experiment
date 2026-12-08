@@ -15,3 +15,8 @@ realised_minus_expected_mean_over_se,0.1526901270837488,Claude Sonnet 5,0.9,40
 realised_minus_expected_mean_over_se,-0.019714175549325592,Claude Opus 5,0.1,40
 realised_minus_expected_mean_over_se,-0.1698727248932635,Claude Opus 5,0.6,40
 realised_minus_expected_mean_over_se,0.5393981782110107,Claude Opus 5,0.9,40
+matched_equals_measured_at_0.6_max_abs_diff,0.0,Gemini 3 Flash,,
+matched_equals_measured_at_0.6_max_abs_diff,0.0,GPT-5.4,,
+matched_equals_measured_at_0.6_max_abs_diff,0.0,GPT-5.5,,
+matched_equals_measured_at_0.6_max_abs_diff,0.0,Claude Sonnet 5,,
+matched_equals_measured_at_0.6_max_abs_diff,0.0,Claude Opus 5,,
