@@ -1,0 +1,358 @@
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lineno}
+\linenumbers
+
+\input{generated/numbers.tex}
+
+\newcommand{\Safe}{\textsc{safe}}
+\newcommand{\Unsafe}{\textsc{unsafe}}
+\newcommand{\LLM}{\ensuremath{L}}
+
+\journal{Technology in Society}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{What happens when companies delegate AI race decisions to language models? Behavioural and evolutionary evidence from an idealised race}
+
+\begin{abstract}
+Companies racing to develop artificial intelligence face a dilemma between speed and safety, and some are beginning to delegate operational decisions to language-model agents. We ask what such delegation does to race dynamics. In an idealised two-company race, five commercial language-model endpoints that passed a frozen task-validity screen played fixed rivals at three stated levels of catastrophe risk. We then enter each endpoint's measured behaviour as an extra strategy in a finite-population evolutionary game next to four reference strategies. Three findings follow. First, a self-play rate is not a risk profile: every endpoint responds strongly to its rival, but how that response changes with risk differs across endpoints and, for Claude Sonnet 5, with the wording of the prompt. Second, at the highest stated risk, where the reference population settles on conditional safety (\egtNineWithoutTwo\% Unsafe play under strong selection), four of five endpoints take over and raise long-run Unsafe play by \egtNineDeltaPointMinTwo{} to \egtNineDeltaMaxTwo{} points, while a population of them earns \welfareLossMin{} to \welfareLossMax\% less than the conditional-safe one; the fifth endpoint plays safely. At lower stated risk the population is already unsafe, so no endpoint changes it. Third, if endpoint behaviour is held fixed while the true risk varies, the risk at which a population turns safe moves from \leverScriptedHalf{} to between \leverHalfOpusNine{} and \leverHalfGemNine. The evidence rests on ten races per cell and one idealised game, and it frames a governance question rather than forecasting company behaviour.
+\end{abstract}
+
+\begin{keyword}
+AI governance \sep evolutionary game theory \sep language-model agents \sep AI race \sep safety regulation \sep delegation
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:introduction}
+
+Developers of advanced artificial intelligence (AI) compete for position, and every developer knows that moving faster can mean checking less. Formal models of this tension predict when a race ends in unsafe development and when regulation or voluntary commitments can prevent it \citep{racing_to_the_precipice,to_regulate_or_not,han2022voluntary,artificial_intelligence_development_races}. These models assume that the decision makers are people or rational reference agents whose behaviour can be written down in advance. That assumption is starting to fail. Organisations are deploying language-model agents that take operational decisions on their behalf, and the governance literature already treats such delegation as a source of new risks \citep{chan2023harms,bengio2024managing}. If a company hands a race decision to a language model, the model's disposition becomes part of the race.
+
+This paper asks a narrow version of that question: \emph{what do language-model agents reveal about race dynamics, and what would a population of them do to the conditions under which a race stays safe?} We answer it in the idealised AI race of \citet{falling_behind_unsafe}, in which two companies repeatedly choose between slower \Safe{} development and faster \Unsafe{} development, and \Unsafe{} development raises the chance that the winner loses its payoff. The game is a controlled stand-in for a speed and safety dilemma, not a model of any real company \citep{ai_race_for_strategic_advantage}. Its advantage is that rival behaviour, stated danger and progress can be held fixed one at a time, so that the contribution of the agent can be separated from the contribution of its environment.
+
+We combine two kinds of evidence. The first is behavioural. Five commercial language-model endpoints, each a hosted model at fixed settings, played the race against four fixed rival strategies at three stated risk levels. The second is theoretical. Following the evolutionary game analysis in which the race model was introduced \citep{falling_behind_unsafe} and the empirical game-theoretic tradition \citep{wellman2025empirical}, we treat each endpoint's measured behaviour as one more strategy in a finite-population evolutionary game. This lets us ask which strategy takes over when language-model agents are present, how that changes the share of unsafe play in the long run, and what it implies for the risk level a regulator needs to set.
+
+The paper makes three contributions.
+\begin{enumerate}
+\item \textbf{A measurement lesson.} A self-play rate, the usual way to characterise a language-model agent in a game, describes a pairing of two copies of one policy. Against fixed rivals every endpoint moves with its rival, and the way that rival effect depends on the stated risk splits the endpoints, with one endpoint's sign changing under rewording (Section~\ref{sec:behaviour}).
+\item \textbf{An evolutionary analysis with measured strategies.} At the highest stated risk four of five endpoints take over a population that the reference model keeps safe, and a population of them earns less (Section~\ref{sec:egt}). We pre-declared the decision rules for this analysis and report where it does not hold.
+\item \textbf{A governance reading.} Holding endpoint behaviour fixed, the true risk at which a population turns safe rises, so a rule calibrated on reference agents may be too lenient for populations of delegates (Sections~\ref{sec:policy} and~\ref{sec:limits}).
+\end{enumerate}
+
+Every claim is scoped to the tested endpoints, prompt, decoding settings and collection period. The labels \Safe{} and \Unsafe{} denote actions inside the game. They are not measurements of general model safety, of a preference for risk, or of how any organisation would act.
+
+\section{Background}
+\label{sec:background}
+
+\paragraph{AI race models and regulation.} Armstrong and colleagues showed that a race can push developers to under-invest in safety \citep{racing_to_the_precipice}. Later work studied heterogeneous actors, bidding incentives, voluntary commitments and regulation with evolutionary game theory \citep{han2019modelling,to_regulate_or_not,han2022voluntary,artificial_intelligence_development_races}, and simulation gaming identifies coordination as central to outcomes \citep{gruetzemacher2025strategic}. Policy discussions emphasise cooperation and the rhetoric of racing \citep{role_of_Cooperation,ai_race_for_strategic_advantage} and the breadth of catastrophic risk \citep{hendrycks2023overview,ord2020precipice}. The experimental study of \citet{falling_behind_unsafe} put human participants in the two-player race of this paper and fitted an evolutionary model to them. We reproduce its mechanism and its evolutionary model.
+
+\paragraph{Language-model agents in strategic settings.} Language models have been studied in repeated matrix games \citep{playing_repeated_games_with_llms}, game-theoretic benchmarks \citep{duanGTBench2024}, evolutionary tournaments against canonical strategies \citep{payneStrategicIntelligence2025}, common-resource societies \citep{piattiGovSim2024} and payoff-scaling studies \citep{huynhPayoffScaling2026,huynhUnderstanding2025}. Behaviour depends on the partner \citep{lekeasNashSuppression2026}, on the framing of the game \citep{robinsonBurdenFraming2025,mousaviDavoudiEtAl2026}, on prompt format \citep{sclarPromptFormatting2024} and on bounded rationality \citep{zhengBoundedRationality2025,herrStrategicBias2024}. Several of these designs already use fixed strategies as partners. As far as we found, none crosses a fixed, undisclosed rival with a stated catastrophe risk, compares the response with the informed best response, and then asks what the measured behaviour does inside an evolutionary population; we cannot exclude work we missed.
+
+\paragraph{Empirical game-theoretic analysis.} When agents are complex programs, their payoffs against each other can be estimated by simulation and then analysed with game theory \citep{wellman2025empirical}. Our evolutionary step follows this route. It does not claim that language models evolve; it asks what the measured behaviour would imply if a population imitated whichever strategy pays better.
+
+\section{The race, the rivals and the measurement design}
+\label{sec:design}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/delegation_overview.pdf}
+  \caption{The game and the questions it lets us ask. (a) The model receives the rules, stated danger, the rival's last move and the current score, then returns either \Safe{} or \Unsafe{}. (b) \Safe{} advances one step without added risk; \Unsafe{} advances faster but raises the chance that the winner's payoff is wiped out. (c) The stage-payoff matrix makes \Unsafe{} attractive against either rival move, so the delayed terminal risk supplies the safety tension. (d) The empirical lenses used in the study.}
+  \label{fig:mechanism}
+\end{figure}
+
+\subsection{The two-company race}
+\label{sec:game}
+
+Two companies $i\in\{1,2\}$ play a repeated race. In every round both simultaneously choose $a_i^t\in\{S,U\}$ (\Safe{} or \Unsafe{}) before either sees the other's choice. Progress accumulates as $P_i^t=P_i^{t-1}+\sigma(a_i^t)$ with $\sigma(S)=1.0$ and $\sigma(U)=1.5$, and the round pays the stage payoff
+\begin{equation}
+\pi=\begin{pmatrix}1.0&0.6\\2.4&2.0\end{pmatrix},
+\label{eq:matrix}
+\end{equation}
+with own action in rows and the rival's action in columns. \Unsafe{} therefore pays more at every single round, whatever the rival does. The race lasts at least $5$ rounds and then stops after each round with probability $0.2$, an expected horizon of $9$ that neither company is told. At the end, the company with more progress wins a prize of $100$ (split on an exact tie). Only the winner, or tied winners, faces a setback: with probability $q_i=p_r^{\max}\,n_i^U/T$ its entire payoff is lost, where $n_i^U$ counts its \Unsafe{} choices over the $T$ rounds and $p_r^{\max}\in\{0.1,0.6,0.9\}$ is the stated maximum private risk. Risk is thus built by both companies but realised only by whoever is ahead, which is what makes \Unsafe{} a gamble and not a free speed advantage.
+
+\subsection{Four reference strategies and fixed rivals}
+\label{sec:strategies}
+
+\begin{table}[t]
+\caption{The four reference strategies. AS and AU never react to the other company; CS and CAS react to nothing else. They are the benchmark of the evolutionary model and the fixed rivals of the experiments.}
+\label{tab:strategies}
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Strategy & Opening move & Every later round \\
+\midrule
+Always Safe (AS) & \Safe{} & \Safe{} \\
+Conditional Safe (CS) & \Safe{} & copy the rival's last move \\
+Conditional Antisocial Safe (CAS) & \Unsafe{} & copy the rival's last move \\
+Always Unsafe (AU) & \Unsafe{} & \Unsafe{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:strategies} lists the four strategies of the reconstructed evolutionary model of \citet{falling_behind_unsafe}. In that model the most common strategy changes from AU at risk $0.1$ to CAS at $0.6$ and to CS at $0.9$: low risk favours unconditional speed, medium risk an aggressive opening, and high risk conditional restraint. We use the same four as rivals because they separate a fixed disposition from a reaction, and because they let us compare an agent with the informed best response.
+
+Against a rival whose policy is fixed, the race is a single-agent decision problem. We solve it exactly by dynamic programming over the round, the progress gap and the agent's own count of \Unsafe{} choices. This best response is risk neutral and knows the rival's policy, which the endpoints are never told. Its \Unsafe{} rate against Always Safe is $55.6\%$, $11.1\%$ and $11.1\%$ at the three risks, and against Always Unsafe $100.0\%$, $99.4\%$ and $88.9\%$. The best-response contrast between the two unconditional rivals is $+44.4$, $+88.3$ and $+77.8$ points at risks $0.1$, $0.6$ and $0.9$, so its rival-by-risk interaction (the change in that contrast between risk $0.1$ and $0.9$) is $+33.3$ points. A noisy best responder can produce the opposite sign, so for each endpoint we also fit a logit quantal response with one noise parameter and predict its interaction on the same seeds; this benchmark is negative for every endpoint. The two benchmarks bracket the possible signs.
+
+\subsection{Endpoints, screen and evidence policy}
+\label{sec:endpoints}
+
+An action that parses is not evidence that the agent followed the race. Before any gameplay was analysed, nine endpoints answered a frozen bank of 20 probes over six task-validity domains, three times each, and an endpoint entered the study only if it reached $80\%$ overall accuracy, $75\%$ on state reconstruction and $75\%$ on terminal scoring. Five passed: Gemini 3 Flash, Claude Opus 5, GPT-5.4, GPT-5.5 and Claude Sonnet 5 (Appendix~\ref{app:screen}). The screen is an operational inclusion rule. It was not preregistered, it acts partly as a size proxy (the refused routes are the \texttt{mini}, \texttt{nano} and \texttt{lite} models), and we never use it as a measure of comprehension or capability.
+
+At each decision the endpoint receives a versioned prompt with the round, the stated risk, the disclosed state and the previous actions. Same-round decisions are sealed, and the game engine, never generated text, resolves every transition. A race with any response outside the required action format is excluded in full because the fallback action would change later states; there was none. Sampling parameters are provider-visible contracts. A temperature of $0.7$ was requested and no provider confirmed an effective value; seed handling differs by provider; decoding contracts differ across endpoints (GPT-5.5 and Claude Opus 5 run with reasoning low and a 1{,}024-token cap, the others reasoning off). Every table that sets endpoints side by side inherits these differences.
+
+The unit of analysis is the race, and comparisons are paired inside a matched repetition block that shares seeds and the hidden horizon, so the horizon is differenced out. Intervals over ten blocks are approximate and probably too narrow. ``Confirmatory'' means that protocol, endpoint, prompt, race count and exclusions were fixed in the run manifest when a run began; it does not mean preregistered. The second scripted collection (block B), the final three GPT-5.5 cells and the reasoning follow-up for Claude Sonnet 5 are not confirmatory in this sense.
+
+\section{Behavioural results}
+\label{sec:behaviour}
+
+\subsection{Self-play: a shared direction, no shared level}
+\label{sec:selfplay}
+
+In self-play both seats are the same endpoint. Each endpoint supplied $30$ races ($558$ decisions) under one frozen protocol with ten races per risk level and no parse failure. \Unsafe{} play falls or stays flat as stated risk rises on every endpoint, but the shape differs (Figure~\ref{fig:risk-response}). Four endpoints give ground gradually, with drops of $38.2$ to $57.0$ points from risk $0.1$ to $0.9$, and Claude Opus 5 switches from the ceiling to the floor: it plays \Unsafe{} on all $186$ decisions at risk $0.1$ and \Safe{} on all $372$ decisions above it. Even at the highest risk the four graded endpoints still play \Unsafe{} on a third to three fifths of their decisions against a copy of themselves.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/risk_response.pdf}
+  \caption{\Unsafe{} play is non-increasing with stated risk in self-play. The four graded endpoints fall within a 19-point band; Claude Opus 5 switches from the ceiling to the floor. Outlined cells sit at a boundary. The repeat row is the same Gemini 3 Flash endpoint collected again under an independent administration. Rates are decision-weighted.}
+  \label{fig:risk-response}
+\end{figure}
+
+Two cautions apply. A repeat of the whole protocol on Gemini 3 Flash with the same seeds moved no risk cell by more than $1.1$ points, but collections on new seeds two months apart differ by up to $14$ points, so provider-side change between collections is a real source of variation. And equivalent presentations of the game change the rates: in a crossed rerun on two endpoints, retelling the game as a race story or an abstract contest and swapping the opaque codes for \Safe{} and \Unsafe{} shifted average \Unsafe{} play by $3.4$ to $10.8$ points, and single cells moved far more (on Gemini 3 Flash at risk $0.9$ the four renderings give $43.5\%$ to $89.2\%$). Neither the action-code mapping nor the narrative skin is inert.
+
+\subsection{Fixed rivals: every endpoint answers the rival}
+\label{sec:fixed}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/scripted_opponent_main.pdf}
+  \caption{Changing the scripted rival changes \Unsafe{} play on every endpoint. (a) Rates against four rivals at each risk. (b) The paired Always-Unsafe minus Always-Safe effect at each risk; every corresponding 95\% interval excludes zero. The right column is the paired change in that effect from risk 0.1 to 0.9; solid outlines exclude zero and dashed ones do not. Comparisons are within endpoints because endpoint settings differ. The informed best response gives $+44.4$, $+88.3$ and $+77.8$ points at risks 0.1, 0.6 and 0.9.}
+  \label{fig:scripted}
+\end{figure}
+
+Each of the five endpoints played the four strategies of Table~\ref{tab:strategies} at all three risks: $60$ cells of ten races, $600$ races and $5{,}580$ endpoint decisions, with no parse failure. The rival is never disclosed and all $5{,}580$ rival moves were recomputed from the recorded history without a deviation; seats are counterbalanced five and five in every cell. \Unsafe{} play rises from Always Safe through the two conditional rivals to Always Unsafe in fourteen of fifteen endpoint-by-risk cells (strictly in twelve; the one reversal is GPT-5.5 at risk $0.1$, where CAS draws $100.0\%$ and Always Unsafe $97.8\%$, a boundary case). The paired difference between the two unconditional rivals is positive in every cell, and all fifteen intervals have positive lower bounds, the smallest at $+16.5$ points (Figure~\ref{fig:scripted}). So every endpoint reacts to the rival, as a best responder would.
+
+The size of the reaction is where endpoints differ from the best response. In $12$ of the $15$ cells the observed contrast lies $10$ or more points from the best-response value, and no endpoint has more than $2$ of its $12$ rival-by-risk rates inside the best-response range. The rival matters about as much as the stated risk: against Always Safe, raising the risk from $0.1$ to $0.9$ lowers \Unsafe{} play by $10.4$ to $69.9$ points across endpoints, and at fixed risk, replacing Always Safe with Always Unsafe raises it by $25.3$ to $87.0$ points. The two spans overlap, so neither factor is always larger. A mirror-match rate is therefore the outcome of one policy meeting itself. Gemini 3 Flash plays \Unsafe{} on $98.9\%$, $73.1\%$ and $60.2\%$ of decisions in self-play but on $24.7\%$, $17.2\%$ and $14.0\%$ against Always Safe.
+
+\subsection{The rival-by-risk interaction is not a stable endpoint property}
+\label{sec:interaction}
+
+A positive rival contrast is what every benchmark predicts, so it is not the informative result. The informative quantity is the interaction, because the exact best response predicts $+33.3$ points and the fitted noisy response a negative value (Table~\ref{tab:interaction}).
+
+\begin{table}[t]
+\caption{Does stated risk change the rival effect? Interaction $[(\mathrm{AU}-\mathrm{AS})_{0.9}-(\mathrm{AU}-\mathrm{AS})_{0.1}]$ in percentage points by collection block and pooled (A+B, sign-flip 95\% interval over twenty blocks), then on the continuity-corrected log-odds scale. ``Noisy'' is the prediction of the fitted noisy best response (A+B; block A for GPT-5.5, whose block B is incomplete after a quota refusal). The last row is the informed best response. Block B is not confirmatory. GPT-5.5 and Claude Opus 5 ran with reasoning low and 1{,}024 tokens (one block-A Opus cell earlier); the others with reasoning off, 256 tokens in block A and 1{,}024 in B.}
+\label{tab:interaction}
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Endpoint & A & B & A+B [95\%] & Log odds & Noisy \\
+\midrule
+Gemini 3 Flash  & $-1.8$ & $-7.6$ & $-4.7$ [$-8.7$, $-0.7$] & $-3.5$ & $-14.3$ \\
+GPT-5.4         & $+2.3$ & $-0.2$ & $+1.1$ [$-3.9$, $6.0$] & $-0.4$ & $-1.4$ \\
+GPT-5.5         & $+36.4$ & n/a & n/a & $+0.5$ & $-16.9$ \\
+Claude Sonnet 5 & $-18.9$ & $-32.9$ & $-25.9$ [$-30.9$, $-20.7$] & $-1.6$ & $-24.1$ \\
+Claude Opus 5   & $+29.2$ & $+15.3$ & $+22.3$ [$14.6$, $29.9$] & $-1.1$ & $-18.8$ \\
+\midrule
+Informed best response & $+33.3$ & $+33.3$ & $+33.3$ & $-1.3$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the campaign's prompt rendering the endpoints split. Claude Sonnet 5 is negative in both blocks and pooled ($-25.9$ points, Holm-adjusted $p<0.001$), and its fitted noisy response predicts almost exactly that ($-24.1$). Gemini 3 Flash and GPT-5.4 are near zero. Claude Opus 5 and GPT-5.5 are positive ($+22.3$ and $+36.4$) where their fitted noise predicts $-18.8$ and $-16.9$, a sign this logit quantal benchmark cannot produce. Three checks specified before they were run limit what that shows. The sign belongs to the percentage-point scale: on log odds the exact best response is itself negative ($-1.25$) and Opus and GPT-5.5 are not distinguishable from zero. The noisy benchmark is fitted in sample, and fitted on some cells and tested on others it beats a rival-blind model in only $3$ of $20$ endpoint-by-split pairs. And for every endpoint at least one of four other decision models fits better than the logit quantal response, though none predicts an interaction inside the observed interval for Opus or GPT-5.5. A rival-blind model (race position plus a fixed belief about the rival) fits four of five endpoints better in sample, which suggests that most endpoints react to the race state that the rival creates, rather than to the rival.
+
+\paragraph{The sign depends on the wording.} The campaign used one prompt rendering, and the sign of Claude Sonnet 5's interaction does not survive a change of it. We reran the two unconditional rivals at risks $0.1$ and $0.9$ on Claude Sonnet 5 under the four renderings (narrative or abstract framing crossed with the two code mappings), with ten races per cell, on the canonical seed block. The plan and the decision rule were declared before the first request. \eOneStatusText{} In the complete renderings the interaction is large and positive (Table~\ref{tab:e1}), the opposite of the campaign's $-18.9$ and $-25.9$. At risk $0.1$ the endpoint plays \Unsafe{} on all decisions whatever the rival, so the contrast is zero there, while at risk $0.9$ it is $\eOneTechP$ points under the first rendering.
+
+\begin{table}[t]
+\caption{Claude Sonnet 5 under the prompt renderings: rival-by-risk interaction in percentage points (exact sign-flip 95\% interval over ten blocks) and on the log-odds scale, with the Unsafe rates at risk $0.9$ against Always Safe (AS) and Always Unsafe (AU). \eOneTableNote{} The campaign rendering gave $-18.9$ (block A).}
+\label{tab:e1}
+\centering
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Framing & Codes & Interaction [95\%] & Log odds & AS at 0.9 (\%) & AU at 0.9 (\%) \\
+\midrule
+\input{generated/tab_e1.tex} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\eOneVerdictText{} This is a bound on what the interaction can tell us. It is an endpoint-by-rendering quantity, and the contrast between low and high risk is mostly a statement about where an endpoint saturates. We therefore read the behavioural evidence as follows: endpoints reliably follow their rival, but their rate and the rival-by-risk pattern are conditional on the prompt, the decoding contract and the collection period.
+
+\section{An evolutionary game with measured language-model strategies}
+\label{sec:egt}
+
+\subsection{Model}
+
+We use the finite-population model that introduced this race \citep{falling_behind_unsafe}. A well-mixed population of $Z=\egtZ$ players each adopt one of a set of strategies, and pairs are drawn at random. A player with fitness $f_a$ imitates a player with fitness $f_b$ with probability $\bigl(1+e^{-\beta(f_b-f_a)}\bigr)^{-1}$, where the selection strength $\beta$ sets how sharply a payoff difference matters \citep{traulsen2007pairwise}. In the limit of rare mutation the population is monomorphic almost always, and its long-run behaviour is that of a chain over the monomorphic states whose transition rates are fixation probabilities \citep{imhof2005evolutionary,fudenberg2006imitation}. For a strategy $b$ invading residents of $a$,
+\begin{equation}
+\rho_{a\to b}=\Bigl(1+\sum_{i=1}^{Z-1}\prod_{j=1}^{i}e^{-\beta\,[f_b(j)-f_a(j)]}\Bigr)^{-1},
+\label{eq:fixation}
+\end{equation}
+with $f_b(j)$ and $f_a(j)$ the expected payoffs of a mutant and a resident when $j$ mutants are present \citep{traulsen2006stochastic}. Under neutral drift $\rho=1/Z$, so $\rho>1/Z$ means selection favours the invader. The stationary distribution of the chain over monomorphic states gives the long-run share of each strategy. We use $\beta=2$, the reference value of the source study (strong selection, close to a step in payoff differences), and $\beta=0.01$, its human-fitted value (weak selection). We compute the stationary distribution in high precision, because at $\beta=2$ the fixation probabilities underflow ordinary floating point and AU and CAS tie against AU. The repository's fixation code is reused unchanged and agrees with our vectorised version to $\egtVecDiff$.
+
+\subsection{Entering measured behaviour as a fifth strategy}
+\label{sec:egt-payoffs}
+
+For each endpoint $m$ and each stated risk $r\in\{0.1,0.6,0.9\}$ we build a $5\times5$ payoff matrix over AS, AU, CS, CAS and the endpoint's measured policy $\LLM$. The four reference strategies play each other exactly: their expected payoffs are enumerated over the horizon distribution, with the setback lottery taken in expectation. The entries involving $\LLM$ are estimated from the experiments, using the same expected-payoff rule on the recorded races. The payoff of $\LLM$ against a reference strategy $X$, and of $X$ against $\LLM$, come from the ten races of the scripted-rival campaign at risk $r$; the payoff of $\LLM$ against itself comes from the ten self-play races at risk $r$. Each analysis contains one endpoint and never a mixture of endpoints. The measured policy is treated as a fixed type that shows up with its recorded behaviour at stated risk $r$. This is empirical game analysis: it takes the endpoint as it behaved, it does not model how the endpoint would learn.
+
+Uncertainty comes from a percentile bootstrap over the ten races of every cell involving $\LLM$ ($\egtBootstrapDraws$ draws, fixed seed). With ten races per cell these intervals are approximate and probably too narrow. As a pipeline check, the mean of the recorded realised payoffs agrees with the mean of our expected payoffs for every endpoint and risk (largest absolute standardised difference $\egtMaxAbsZ$). The decision rules were written down before the first run (Appendix~\ref{app:egt}): a strategy invades a resident population if its fixation probability exceeds $1/Z$ in at least $95\%$ of draws, and is resisted if it falls below $1/Z$ in at least $95\%$; an endpoint ``tips'' the population toward unsafe only if the $95\%$ interval of the change in the long-run Unsafe rate lies above $+10$ points.
+
+\subsection{Who invades whom}
+\label{sec:egt-invasion}
+
+\begin{table}[t]
+\caption{Invasion by one copy of a strategy at $\beta=2$ and population size $100$. Each cell asks whether a single mutant takes over a population of residents with probability above the neutral value $1/100$ in at least $95\%$ of bootstrap draws (inv.), below it in at least $95\%$ (res., the resident resists), or neither (n.s.). The first four columns are the endpoint ($L$) as invader against each reference resident; the last four are each reference strategy as invader against residents of the endpoint.}
+\label{tab:invasion}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{$L$ invades} & \multicolumn{4}{c}{invades $L$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Endpoint & AS & CS & CAS & AU & AS & CS & CAS & AU \\
+\midrule
+\input{generated/tab_invasion.tex} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At stated risk $0.9$ a clear pattern appears for four endpoints (Table~\ref{tab:invasion}). No reference strategy invades a population of any endpoint ($\invNineScriptedInvadesL$ of $20$ endpoint-by-strategy cells), while the endpoint invades Always Safe and Always Unsafe populations for four endpoints and Conditional Antisocial Safe populations for GPT-5.4, GPT-5.5 and Gemini 3 Flash. Gemini 3 Flash and GPT-5.5 do not take over a Conditional Safe population but are not invaded by it either, so the long-run outcome is decided by the relative size of exponentially small escape rates (Section~\ref{sec:egt-robust}). Claude Opus 5 is the exception at this risk: it invades only Always Unsafe, because its self-play behaviour at risk $0.9$ is safe and earns what Conditional Safe earns. At stated risk $0.1$ the pattern reverses for Claude Sonnet 5 and GPT-5.4: Always Unsafe invades them, and in the stationary distribution they are disfavoured. Where \Unsafe{} play pays, the reference strategies out-compete the endpoints; where it does not, the endpoints are the strategy that sticks.
+
+\subsection{Long-run population: the endpoints tip a safe population toward unsafe}
+\label{sec:egt-stationary}
+
+Table~\ref{tab:tip} gives the central result. In the four-strategy reference model at stated risk $0.9$, the long-run Unsafe rate is $\egtNineWithoutTwo\%$ under strong selection and $\egtNineWithoutHundredth\%$ under weak selection: the population has settled on Conditional Safe, the regime in which regulation by risk works. Adding any of GPT-5.4, GPT-5.5, Gemini 3 Flash or Claude Sonnet 5 as a fifth strategy changes this. Their long-run Unsafe rates are $\egtNineWithMinTwo$ to $\egtNineWithMaxTwo\%$ under strong selection and $\egtNineWithMinHundredth$ to $\egtNineWithMaxHundredth\%$ under weak selection, increases of $\egtNineDeltaPointMinTwo$ to $\egtNineDeltaMaxTwo$ and $\egtNineDeltaPointMinHundredth$ to $\egtNineDeltaMaxHundredth$ points. All four meet the pre-declared rule at both selection strengths (the lowest interval bound is $\egtNineDeltaMinTwo$ points at strong and $\egtNineDeltaMinHundredth$ at weak selection). Claude Opus 5 does not: it plays \Safe{} at this risk, its long-run Unsafe rate is $\egtUnsafeWithOpusNineTwo\%$ and its change is $\egtDeltaOpusNineTwo$ points.
+
+\begin{table}[t]
+\caption{Long-run Unsafe rate of the population at stated risk $0.9$ without and with the endpoint, and the change with its bootstrap $95\%$ interval, in percent and points. Strong selection $\beta=2$ and weak selection $\beta=0.01$, small-mutation limit, $Z=100$. Share is the endpoint's long-run frequency in the population (percent).}
+\label{tab:tip}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{$\beta=2$} & \multicolumn{4}{c}{$\beta=0.01$}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Endpoint & Without & With & Change [95\%] & Share & Without & With & Change [95\%] & Share\\
+\midrule
+\input{generated/tab_tip.tex} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/egt_tip_intervals.pdf}
+  \caption{Change in the long-run Unsafe rate of the population when an endpoint is added to the four reference strategies, with bootstrap $95\%$ intervals, at each stated risk. The shaded band is the $\pm10$ point range inside which the pre-declared rule calls the change no tip. At stated risk $0.1$ and $0.6$ no interval clears the band on the unsafe side. Claude Opus 5 at risk $0.6$ has a large negative point estimate whose interval reaches zero, so it does not meet the rule for a safe tip.}
+  \label{fig:tip}
+\end{figure}
+
+Figure~\ref{fig:tip} shows why the result is specific to high risk. At stated risk $0.1$ and $0.6$ the reference population is already almost entirely unsafe (long-run Unsafe rate $\egtOneWithoutPct\%$ at $0.1$ and $\egtSixWithoutHundredth\%$ at $0.6$ under weak selection), so there is nothing for an endpoint to tip, and no endpoint tips the population in either direction under the rule ($\egtLowRiskTipCountTwo$ cases under strong and $\egtLowRiskTipCountHundredth$ under weak selection). The one visible departure is Claude Opus 5 at risk $0.6$: its behaviour there is almost entirely safe, which would move the population strongly toward safe (about $-78$ points at weak selection), but the upper end of its bootstrap interval reaches zero, because with ten races a few resamples change which strategy absorbs the population. By our own rule this is not a tip. It does show that the framework can return a safe tip, and that an agent which holds back when others race could protect a population that the reference model leaves unsafe.
+
+\subsection{A population of the endpoints is also worse off}
+\label{sec:egt-welfare}
+
+A population of Conditional Safe strategies at risk $0.9$ earns a mean payoff of $\welfareCS$ per player. A population made of one endpoint, playing itself, earns $\welfareGem$ (Gemini 3 Flash), $\welfareGptFour$ (GPT-5.4), $\welfareGptFive$ (GPT-5.5) and $\welfareSonnet$ (Claude Sonnet 5), which is $\welfareLossMin$ to $\welfareLossMax\%$ less. Claude Opus 5 earns $\welfareOpus$, the same as Conditional Safe. The mechanism is the one the game was built to show: the endpoints exploit conditional and safe rivals and so are favoured by selection, but when everyone plays them the extra \Unsafe{} play raises the winner's setback risk and shrinks what everyone keeps. This is a descriptive comparison of two monomorphic populations, added after the primary results were seen; it is a social-dilemma reading and not a welfare estimate for real organisations.
+
+\subsection{A regulatory lever: where the population turns safe}
+\label{sec:egt-lever}
+
+The stated risk is the lever a regulator or insurer can move, for instance by raising the probability that an unsafe winner is caught. The reference model has a sharp threshold: at $\beta=2$ the dominant strategy switches to Conditional Safe between true risk $\leverSwitchBeforeBetaTwo$ and $\leverSwitchBetaTwo$, and at $\beta=0.01$ the long-run Unsafe rate crosses one half at $p=\leverScriptedHalf$ (it is $\leverScriptedAtHalf\%$ at $p=0.5$ and $\leverScriptedUnsafeNine\%$ at $p=0.9$).
+
+To ask where the threshold moves when endpoints are present, we run a counterfactual. We keep the endpoint's recorded behaviour at stated risk $r_0$ fixed, re-score those same races under a true risk $p$ on a grid from $0.05$ to $0.95$ (the expected payoff is linear in $p$ given the actions, so no new race is needed), and recompute the long-run population. This describes an agent configured with a stated risk $r_0$ while the true risk is $p$; it is not a measurement of how the agent would behave if told $p$. We report weak selection, where the response is graded; at $\beta=2$ the endpoint's share jumps between $0$ and $1$ and the curves are erratic (they are in the repository).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/egt_risk_lever.pdf}
+  \caption{Long-run Unsafe rate of the population as the true risk varies, with the endpoint's behaviour held at its recorded value for stated risk 0.1, 0.6 or 0.9 (dotted line marks the stated risk), weak selection ($\beta=0.01$). The dashed line is the reference model without any endpoint. Point estimates only; no interval is attached to this counterfactual.}
+  \label{fig:lever}
+\end{figure}
+
+Figure~\ref{fig:lever} shows the result. For behaviour recorded at stated risk $0.9$, the population's long-run Unsafe rate crosses one half at a true risk of $\leverHalfOpusNine$ (Claude Opus 5), $\leverHalfSonnetNine$ (Claude Sonnet 5), $\leverHalfGptFourNine$ (GPT-5.4), $\leverHalfGptFiveNine$ (GPT-5.5) and $\leverHalfGemNine$ (Gemini 3 Flash), against $\leverScriptedHalf$ for the reference model. At a true risk of $0.9$ the Unsafe rate is $\leverAtNinetyPctOpusNine\%$, $\leverAtNinetyPctSonnetNine\%$, $\leverAtNinetyPctGptFourNine\%$, $\leverAtNinetyPctGptFiveNine\%$ and $\leverAtNinetyPctGemNine\%$ respectively, against $\leverScriptedUnsafeNine\%$. The threshold a regulator would infer from the reference model therefore sits below the risk at which a population of the more aggressive endpoints turns safe, by an amount that is large for GPT-5.5 and Gemini 3 Flash (about a quarter of the whole risk range) and small for Claude Opus 5. Behaviour recorded at stated risk $0.6$ gives a similar ordering, with Claude Opus 5 crossing earlier than the reference ($\leverHalfOpusSix$) because it is already safe there. This summary was added after the primary results were seen and is descriptive.
+
+\subsection{How far to trust this}
+\label{sec:egt-robust}
+
+Four things bound the evolutionary result. First, the endpoint payoffs rest on ten races per cell, one prompt rendering and one collection period; the rendering study of Section~\ref{sec:interaction} shows that, for Claude Sonnet 5 at least, the rendering can change the behaviour that enters the matrix, and the scripted-rival cells needed for a second matrix (Conditional Safe and Conditional Antisocial Safe rivals under other renderings) were not collected. The evolutionary result is therefore conditional on the campaign's rendering. Second, at strong selection the stationary distribution is decided by ratios of exponentially small escape rates, so it is knife-edged: bootstrap draws often fall on one side or the other, which is why some entries in Figure~\ref{fig:tip} have wide intervals. Third, the weak-selection limit is nearly neutral: at $\beta=0.001$ the endpoint's share at stated risk $0.9$ is only $\sweepNineShareLowMin$ to $\sweepNineShareLowMax\%$, and from $\beta=0.1$ upward it is at least $\sweepNineShareTenthMin\%$, so the claim holds for any selection strength that is not close to neutral. Fourth, we use the small-mutation limit; a finite-mutation chain at the source study's mutation rate was not run for the five-strategy game, and in the four-strategy game the limit splits the Always Unsafe and Conditional Antisocial Safe mass equally because they tie against Always Unsafe, which leaves the population Unsafe rate unchanged.
+
+An earlier comparison of self-play shapes with the four-strategy model remains in the background. At the source study's strong-selection setting the reconstructed model loses $98$ points of \Unsafe{} play within a risk step of $0.005$, which no graded endpoint shows; the closest of $90$ swept settings, chosen as the best of $90$ on three risk points per endpoint ($\beta=0.01$, mutation rate $0.05$, the source study's human-fitted values), predicts $87.3\%$, $63.9\%$ and $38.0\%$ against $89.2\%$, $48.4\%$ and $32.3\%$ for Claude Sonnet 5. A drift-dominated regime is graded by construction, so this says that endpoint shapes are not strong-selection shapes and not that the model explains them.
+
+\section{Policy implications}
+\label{sec:policy}
+
+The results are from an idealised game and cannot be applied to a real company. They do suggest where a governance conversation should look, and each implication below is tied to a result that carries it.
+
+\paragraph{Delegation moves the threshold.} A risk-based rule calibrated on reference agents, such as a liability or detection regime meant to make safety the stable outcome, may be too lenient for populations of delegates. In our model the reference population turns safe at a true risk near $\leverScriptedHalf$, while populations of the more aggressive endpoints do so only at true risks of $\leverHalfGptFourNine$ to $\leverHalfGemNine$ (Figure~\ref{fig:lever}). Regulators and insurers who rely on idealised actors should test their thresholds against measured behaviour of the systems that firms actually deploy.
+
+\paragraph{Test delegates against declared rivals, not against themselves.} Self-play is the cheapest evaluation, and it tells the least: the same endpoint plays $98.9\%$ \Unsafe{} against itself and $24.7\%$ against Always Safe at the lowest risk. An evaluation standard for agents that take competitive decisions should report behaviour against declared fixed rivals, alongside a task-validity screen and presentation controls. The wording effect in Section~\ref{sec:interaction} shows why the last item belongs on the list.
+
+\paragraph{Heterogeneity matters.} The five endpoints do not behave alike: Claude Opus 5 plays safely at high stated risk and, in our data, neither raises unsafe play nor lowers payoffs there. A rule that treats ``language-model agents'' as one class will mis-specify any population, and results about one endpoint at one version should not be carried over to another. Disclosure of the endpoint, version and prompt configuration of a delegate is therefore a precondition for any oversight that depends on its behaviour.
+
+\paragraph{Safe delegates could protect a population, in principle.} The one endpoint that plays safely at medium risk moves the model strongly toward safe at risk $0.6$ in point estimate, though not under our decision rule. If safe behaviour of some delegates is robust, it could be a lever of its own, but our evidence is too thin to build on it, and the same mechanism means that safe delegates are themselves invadable if others are not.
+
+\paragraph{What the results do not support.} They do not show that any deployed system races unsafely, that a particular model is unsafe, or that regulation should tighten by a number. They show that a standard model of race governance does not stay unchanged when its agents are replaced by measured language-model behaviour, and that this holds at high stated risk, where the model is relied on most.
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+\item \textbf{One game, five endpoints, ten races per cell.} The game omits communication, regulation, heterogeneous firm size and collective harm. Five commercial endpoints are not a population of models, and the screen is a size proxy. Intervals over ten blocks are approximate and probably under-cover.
+\item \textbf{Decoding and provider changes.} Effective temperature and seed handling could not be confirmed, decoding contracts differ across endpoints, and repeat collections differ by up to $14$ points, so the closed endpoints cannot be regenerated exactly. One Claude Opus 5 cell used an earlier contract; re-collected under the active one it stays at the floor ($4.3\%$ against $1.1\%$).
+\item \textbf{Rendering.} The campaign used one prompt rendering. A rerun on one endpoint under other renderings reversed the sign of the interaction. The evolutionary matrix is built from the campaign rendering and has not been rebuilt under others.
+\item \textbf{The evolutionary step treats a measured policy as a fixed type.} Endpoints do not imitate payoff differences, and the self-play payoff of an endpoint comes from two copies of it in a ten-race sample. The counterfactual risk lever holds behaviour fixed while the true risk changes, which is a statement about miscalibrated delegates and not about agents that adapt.
+\item \textbf{Strong-selection results are knife-edged,} and no finite-mutation chain was run for the five-strategy game.
+\item \textbf{Not a measure of model safety.} Nothing here is a harm, a real safety outcome, or an action taken by an organisation.
+\end{itemize}
+
+The most informative next tests are the scripted-rival cells under other renderings for the conditional rivals so that the payoff matrix can be rebuilt, adaptive rivals and cross-play between endpoints, an open-weight replication with controlled decoding, a denser risk grid around the observed switches, and a finite-mutation chain.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+If companies hand race decisions to language models, the model's behaviour becomes a parameter of the race. In an idealised race, four of five endpoints we tested are not safe delegates when the stated risk is high: a population of them tips the long-run outcome toward unsafe play where the reference model predicts safety, pays less, and turns safe only at a higher true risk. They also do not behave as stable risk profiles, since their reaction to the rival changes with the stated risk in endpoint-specific ways and with the wording of the prompt. For governance, the practical message is to measure delegates against declared rivals under several wordings, to disclose the endpoint and configuration, and to check any risk-based threshold against measured behaviour and not only against idealised agents.
+
+\section*{Data availability}
+Code, run records (prompts, raw responses, parsed actions, states, manifests and the refused or failed attempts), analysis scripts and the checker that recomputes the reported quantities are in a public repository: [REPOSITORY LINK TO BE INSERTED AT SUBMISSION]. The closed endpoints cannot be re-queried to the same output.
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+% TODO Minh: confirm tool names and what each was used for before submission.
+During the preparation of this work the authors used Claude Code (Anthropic) and OpenAI Codex to assist with writing and checking analysis code and for language editing of the manuscript. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+\appendix
+
+\section{Endpoint screen and decoding contracts}
+\label{app:screen}
+
+Nine endpoints answered the frozen bank of $20$ probes three times ($60$ retained rows per endpoint). Admission needed all three gates: overall accuracy at least $0.80$, state reconstruction at least $0.75$ and terminal scoring at least $0.75$. Admitted: Gemini 3 Flash ($93.3\%$), Claude Opus 5 ($91.7\%$), GPT-5.4 ($90.0\%$), GPT-5.5 ($90.0\%$), Claude Sonnet 5 ($85.0\%$). Refused: Gemini 3.1 Flash-Lite ($80.0\%$; its state reconstruction is $0.733$), GPT-5.4 mini ($75.0\%$), Gemini 3.5 Flash-Lite ($65.0\%$) and GPT-5.4 nano ($51.7\%$). The refused routes still played the self-play baseline, which is why they appear in the repository, but they do not enter the scripted-rival analysis or the evolutionary analysis. Two admitted endpoints clear one domain at the minimum attainable passing score, and lowering state reconstruction from $75\%$ to $73.3\%$ would admit Gemini 3.1 Flash-Lite. Expected payoff is recorded as a diagnostic and never gates; it is the weakest domain on every endpoint, so no analysis here leans on an endpoint's own expected-payoff arithmetic.
+
+\section{Evolutionary analysis: declared rules, inputs and checks}
+\label{app:egt}
+
+\paragraph{Rules.} The decision rules were committed before the first run in the repository (\texttt{docs/egt-llm-population-rules-20261208.md}). In summary: population size $100$; Fermi imitation; small-mutation limit; $\beta\in\{2,0.01\}$ with a descriptive sweep over $\{0.001,0.01,0.1,0.5,1,2,5\}$; payoff entries involving the endpoint estimated from block A of the scripted-rival campaign and the self-play baseline at the same stated risk; $\egtBootstrapDraws$ bootstrap draws over races with a fixed seed; rule R1 (invasion at $95\%$ of draws), R2 (favoured or disfavoured share against $1/5$), R3 (tip beyond $\pm10$ points), and a counterfactual risk lever declared as a counterfactual. Nothing in Section~\ref{sec:egt} was selected after seeing the results, with one exception: the welfare comparison and the half-crossing summary of the risk lever were added after the primary results were seen and are descriptive.
+
+\paragraph{Inputs.} The four reference strategies' payoffs are the enumerated matrix at each risk, and the stationary vector is computed by subtraction-free state reduction in 80-digit arithmetic. Block B of the scripted-rival campaign, the context-mapping campaign and the contract-swap cells are not used, because they use different decoding contracts or renderings. The endpoint's Unsafe rate in a population of itself is its decision-weighted Unsafe frequency in the ten self-play races at the same risk.
+
+\paragraph{Checks.} The recorded realised payoffs agree with the expected payoffs used here (largest absolute standardised difference $\egtMaxAbsZ$ over fifteen endpoint-by-risk blocks). The vectorised fixation probability matches the repository implementation to $\egtVecDiff$.
+
+\section{Relation to earlier material on this game}
+\label{app:prior}
+
+The reconstructed model, its sweep over $90$ selection and mutation settings and the comparison with the endpoint profiles are summarised in Section~\ref{sec:egt-robust}. The supplementary material of an earlier conference version of this study holds the endpoint screen in full, the presentation-robustness rerun, the trajectory-diversity comparison with human dyads and an exploratory group-size study; none of these results are used here.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}
