@@ -1,0 +1,322 @@
+[
+ {
+  "identity": "boymagic",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "daosyduyminh",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "hnhhctiliu",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "hunhtrungkit",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "kit567",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "nguyendinhhaduong",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "nvviet05",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "osduyminh",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "tnkiet",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "tntduong",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "trngbotrn",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "trngthtnhi",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "mlinhbng",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "thinthinudng",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "vietnamdz39",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "devivrejoie",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 1,
+  "model": "claude-opus-5-default",
+  "route": "anthropic/claude-opus-5@default"
+ },
+ {
+  "identity": "boymagic",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "daosyduyminh",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "hnhhctiliu",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "hunhtrungkit",
+  "context": "technology_race",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "kit567",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "nguyendinhhaduong",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "nvviet05",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "osduyminh",
+  "context": "technology_race",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "tnkiet",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "tntduong",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "trngbotrn",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "trngthtnhi",
+  "context": "abstract_game",
+  "mapping": "P_SAFE_Q_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "mlinhbng",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.1",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "thinthinudng",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AS",
+  "risk": "0.9",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "vietnamdz39",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.1",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ },
+ {
+  "identity": "devivrejoie",
+  "context": "abstract_game",
+  "mapping": "Q_SAFE_P_UNSAFE",
+  "strategy": "AU",
+  "risk": "0.9",
+  "wave": 2,
+  "model": "gpt-5.5-2026-04-23",
+  "route": "openai/gpt-5.5-2026-04-23"
+ }
+]
