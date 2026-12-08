@@ -172,11 +172,11 @@ def main() -> None:
         mac(f"matchNineDeltaMin{bn}", pp((m9.unsafe_with_L - m9.unsafe_without_L).loc[tipped_set].min(), True, 0))
         mac(f"matchNineDeltaMax{bn}", pp((m9.unsafe_with_L - m9.unsafe_without_L).loc[tipped_set].max(), True, 0))
     # sensitivity: matrix noise inflation at risk 0.9
+    mac("sensTotal", str(len(sens[(sens.k == 2.0) & (sens.endpoint.isin(tipped_set))])))
     for k in (2.0, 3.0):
         kk = "Two" if k == 2.0 else "Three"
         sk = sens[(sens.k == k) & (sens.endpoint.isin(tipped_set))]
         mac(f"sensKeep{kk}", str(int((sk.frac_above >= 0.95).sum())))
-        mac(f"sensTotal", str(len(sk)))
         mac(f"sensMinFrac{kk}", pp(sk.frac_above.min(), nd=0))
         sa = sens[sens.k == k]
         mac(f"sensMaxBelow{kk}", pp(sa.frac_below.max(), nd=0))
@@ -195,7 +195,9 @@ def main() -> None:
         mac(f"finOpus{bn}", pp(d.loc["Claude Opus 5"], True, 0))
         mac(f"finOtherCount{bn}", str(int((d.drop(tipped_set) > 0.10).sum())))
     f_low = fin[fin.risk != 0.9]
-    mac("finLowRiskMaxAbs", pp(((f_low.unsafe_finite - f_low.unsafe_ref_finite).abs()).max(), nd=0))
+    dl = f_low.unsafe_finite - f_low.unsafe_ref_finite
+    mac("finLowRiskMax", pp(dl.max(), True, 0))
+    mac("finLowRiskMin", pp(dl.min(), True, 0))
     mac("finMaxResid", f"{fin.resid.max():.0e}".replace("e-", "e-").replace("e+0", "e+"))
     mac("finZ", "20")
     # invasion counts at risk 0.9, beta 2
@@ -271,10 +273,31 @@ def main() -> None:
         + "".join(f"\\newcommand{{\\{n}}}{{{v}}}\n" for n, v in macros)
     )
 
-    # ---------- Figure: risk lever ----------
+    # ---------- Figure: risk lever (matched) ----------
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.9), sharey=True)
+    for ax, (bt, ttl) in zip(axes, ((0.01, "Weak selection ($\\beta=0.01$)"), (2.0, "Strong selection ($\\beta=2$)"))):
+        ref = g4[g4.beta == bt].set_index("true_risk").unsafe_rate.loc[grid].values
+        ax.plot(grid, ref, color="black", lw=2, ls="--", label="Reference model without endpoint")
+        for e in ORDER:
+            y = mc[(mc.endpoint == e) & (mc.beta == bt)].set_index("true_risk").unsafe_with_L.loc[grid].values
+            ax.plot(grid, y, color=COL[e], lw=1.4, label=e)
+        for r0 in (0.1, 0.6, 0.9):
+            ax.axvline(r0, color="grey", lw=0.6, ls=":")
+        ax.axhline(0.5, color="grey", lw=0.5)
+        ax.set_xlabel("True risk $p$ (endpoint told $p$, measured behaviour interpolated)")
+        ax.set_title(ttl, fontsize=8.5)
+        ax.set_ylim(-0.03, 1.05)
+    axes[0].set_ylabel("Long-run Unsafe rate of population")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, -0.14))
+    fig.tight_layout()
+    fig.savefig(FIG / "egt_risk_lever.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # ---------- Figure: fixed-behaviour (miscalibrated delegate) lever, appendix ----------
     fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.5), sharey=True)
     for ax, b0 in zip(axes, (0.1, 0.6, 0.9)):
-        ax.plot(grid, sc, color="black", lw=2, ls="--", label="Reduced model without LLM")
+        ax.plot(grid, sc, color="black", lw=2, ls="--", label="Reference model without endpoint")
         for e in ORDER:
             y = cf[(cf.endpoint == e) & (cf.behaviour_risk == b0) & (cf.beta == 0.01)].set_index("true_risk").unsafe_with_L.loc[grid].values
             ax.plot(grid, y, color=COL[e], lw=1.4, label=e)
@@ -286,7 +309,24 @@ def main() -> None:
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, -0.12))
     fig.tight_layout()
-    fig.savefig(FIG / "egt_risk_lever.pdf", bbox_inches="tight")
+    fig.savefig(FIG / "egt_risk_lever_fixed.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # ---------- Figure: beta sweep, appendix ----------
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.6), sharey=True)
+    for ax, r0 in zip(axes, (0.1, 0.6, 0.9)):
+        for e in ORDER:
+            q = sw[(sw.endpoint == e) & (sw.risk == r0)].sort_values("beta")
+            ax.plot(q.beta, 100 * (q.unsafe_with_L - q.unsafe_without_L), color=COL[e], lw=1.4, marker="o", ms=3, label=e)
+        ax.axhspan(-10, 10, color="grey", alpha=0.15, lw=0)
+        ax.set_xscale("log")
+        ax.set_xlabel("Selection strength $\\beta$")
+        ax.set_title(f"Stated risk {r0}", fontsize=8.5)
+    axes[0].set_ylabel("Change in long-run Unsafe rate (points)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=5, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, -0.12))
+    fig.tight_layout()
+    fig.savefig(FIG / "egt_beta_sweep.pdf", bbox_inches="tight")
     plt.close(fig)
 
     # ---------- Figure: tip intervals ----------
