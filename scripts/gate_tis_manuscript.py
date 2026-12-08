@@ -35,6 +35,13 @@ def main() -> int:
     for step in (["pdflatex", "-interaction=nonstopmode", "main.tex"], ["bibtex", "main"],
                  ["pdflatex", "-interaction=nonstopmode", "main.tex"], ["pdflatex", "-interaction=nonstopmode", "main.tex"]):
         run(step, d)
+    rep["extra_passes"] = 0
+    for _ in range(4):
+        log = (d / "main.log").read_text(errors="replace")
+        if not ("Rerun to get" in log or "may have changed" in log):
+            break
+        run(["pdflatex", "-interaction=nonstopmode", "main.tex"], d)
+        rep["extra_passes"] += 1
     log = (d / "main.log").read_text(errors="replace")
     rep["latex_errors"] = len(re.findall(r"^!", log, re.M))
     rep["undefined_citations"] = len(re.findall(r"Citation `[^']*' .*undefined", log))

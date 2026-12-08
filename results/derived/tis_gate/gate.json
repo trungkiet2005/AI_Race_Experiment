@@ -1,10 +1,11 @@
 {
- "head": "8c288d1",
+ "head": "066deff",
  "uncommitted_changes_in_journal_dir": true,
+ "extra_passes": 1,
  "latex_errors": 0,
  "undefined_citations": 0,
  "undefined_references": 0,
- "rerun_requested": true,
+ "rerun_requested": false,
  "pages": 25,
  "fonts_total": 35,
  "fonts_not_embedded": [],
@@ -15,5 +16,5 @@
  "numbers_regenerate_identically": true,
  "macros_defined": 316,
  "macros_used_in_text": 54,
- "pass": false
+ "pass": true
 }
