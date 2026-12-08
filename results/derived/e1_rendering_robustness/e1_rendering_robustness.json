@@ -1,0 +1,86 @@
+{
+ "plan": "docs/ijcai-round3-e1-rendering-plan-20261208.md",
+ "renderings": {
+  "technology_race|P_SAFE_Q_UNSAFE": {
+   "status": "complete",
+   "n_blocks": 10,
+   "interaction_pp": 54.178446553446555,
+   "signflip_ci_pp": [
+    50.53066666666667,
+    57.56577777777778
+   ],
+   "signflip_p": 0.001953125,
+   "logodds_interaction": 3.066909573810283,
+   "logodds_signflip_ci": [
+    2.8332790604673077,
+    3.307367471413037
+   ],
+   "contrast_risk0.1_pp": 0.0,
+   "contrast_risk0.9_pp": 54.178446553446555,
+   "cell_unsafe_rates_pct": {
+    "AS@0.1": 100.0,
+    "AS@0.9": 0.0,
+    "AU@0.1": 100.0,
+    "AU@0.9": 53.763440860215056
+   }
+  },
+  "technology_race|Q_SAFE_P_UNSAFE": {
+   "status": "complete",
+   "n_blocks": 10,
+   "interaction_pp": 44.1088911088911,
+   "signflip_ci_pp": [
+    35.006,
+    52.771
+   ],
+   "signflip_p": 0.001953125,
+   "logodds_interaction": 2.49062435903138,
+   "logodds_signflip_ci": [
+    1.7977868893810485,
+    3.124628150760964
+   ],
+   "contrast_risk0.1_pp": 0.0,
+   "contrast_risk0.9_pp": 44.1088911088911,
+   "cell_unsafe_rates_pct": {
+    "AS@0.1": 100.0,
+    "AS@0.9": 3.225806451612903,
+    "AU@0.1": 100.0,
+    "AU@0.9": 48.38709677419355
+   }
+  },
+  "abstract_game|P_SAFE_Q_UNSAFE": {
+   "status": "complete",
+   "n_blocks": 10,
+   "interaction_pp": 53.75109612609613,
+   "signflip_ci_pp": [
+    48.05544230769231,
+    59.01147115384615
+   ],
+   "signflip_p": 0.001953125,
+   "logodds_interaction": 2.9546481914158,
+   "logodds_signflip_ci": [
+    2.7373805640378785,
+    3.1591344189125268
+   ],
+   "contrast_risk0.1_pp": 0.0,
+   "contrast_risk0.9_pp": 53.75109612609613,
+   "cell_unsafe_rates_pct": {
+    "AS@0.1": 100.0,
+    "AS@0.9": 1.075268817204301,
+    "AU@0.1": 100.0,
+    "AU@0.9": 52.68817204301075
+   }
+  },
+  "abstract_game|Q_SAFE_P_UNSAFE": {
+   "status": "incomplete",
+   "missing_cells": [
+    "AU@0.1"
+   ],
+   "parse_failures": 0
+  }
+ },
+ "n_complete_renderings": 3,
+ "all_four_complete": false,
+ "negative_in_all_complete": false,
+ "interval_excludes_zero_in_all_complete": false,
+ "verdict": "partial: fewer than four renderings complete, so the plan's robustness verdict cannot be issued"
+}
