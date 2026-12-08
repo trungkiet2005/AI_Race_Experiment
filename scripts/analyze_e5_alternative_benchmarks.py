@@ -310,8 +310,10 @@ def load_reference():
     rep = json.loads((ROOT / "results" / "derived" / "scripted_replication" / "scripted_replication.json").read_text())
     obs = {}
     for route, v in rep["routes"].items():
-        pooled = v["pooled"]["interaction"]
-        obs[route] = {"estimate_pp": pooled["estimate_pp"], "ci_pp": pooled["signflip_ci_pp"], "scope": "A+B"}
+        obs[route] = {"scope": "A+B"}
+        if "pooled" in v:
+            pooled = v["pooled"]["interaction"]
+            obs[route].update({"estimate_pp": pooled["estimate_pp"], "ci_pp": pooled["signflip_ci_pp"]})
         a = v["per_block"]["A"]["interaction"]
         obs[route]["A"] = {"estimate_pp": a["estimate_pp"], "ci_pp": a["signflip_ci_pp"]}
     return ll, obs
@@ -366,9 +368,10 @@ def main():
         if lab == "low" or o is None:
             entry["observed_pp"] = None
         else:
-            src = o["A"] if lab == "A" else o
-            entry["observed_pp"] = src["estimate_pp"]
-            entry["observed_ci_pp"] = src["ci_pp"]
+            src = o["A"] if lab == "A" else o if "estimate_pp" in o else None
+            entry["observed_pp"] = src["estimate_pp"] if src else None
+            if src:
+                entry["observed_ci_pp"] = src["ci_pp"]
         fitted = {}
         for tag in ("bayes", "level1"):
             c = curves[tag][key]
