@@ -1,5 +1,7 @@
 {
  "plan": "docs/ijcai-round3-e1-rendering-plan-20261208.md",
+ "endpoint": "claude-sonnet-5-default",
+ "robust_direction": "negative",
  "renderings": {
   "technology_race|P_SAFE_Q_UNSAFE": {
    "status": "complete",
@@ -82,5 +84,5 @@
  "all_four_complete": false,
  "negative_in_all_complete": false,
  "interval_excludes_zero_in_all_complete": false,
- "verdict": "partial: fewer than four renderings complete, so the plan's robustness verdict cannot be issued"
+ "verdict": "rendering-dependent"
 }

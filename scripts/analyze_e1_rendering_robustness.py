@@ -23,7 +23,11 @@ from scripts import analyze_scripted_interaction_robust as rob  # noqa: E402
 
 CAMPAIGN = ROOT / "results/frontier/scripted_context_mapping_campaign"
 OUT = ROOT / "results/derived/e1_rendering_robustness"
-ENDPOINT = "claude-sonnet-5-default"
+ENDPOINTS = {
+    "claude-sonnet-5-default": ("negative", "docs/ijcai-round3-e1-rendering-plan-20261208.md"),
+    "claude-opus-5-default": ("positive", "docs/e5-rendering-opus-gpt55-plan-20261208.md"),
+    "gpt-5.5-2026-04-23": ("positive", "docs/e5-rendering-opus-gpt55-plan-20261208.md"),
+}
 CONTEXTS = ("technology_race", "abstract_game")
 MAPPINGS = ("P_SAFE_Q_UNSAFE", "Q_SAFE_P_UNSAFE")
 CELLS = [(s, r) for s in ("AS", "AU") for r in ("0p1", "0p9")]
@@ -43,9 +47,8 @@ def cell_blocks(path: Path):
     return blocks, parse
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    report = {"plan": "docs/ijcai-round3-e1-rendering-plan-20261208.md", "renderings": {}}
+def analyse(ENDPOINT, direction, plan):
+    report = {"plan": plan, "endpoint": ENDPOINT, "robust_direction": direction, "renderings": {}}
     for ctx in CONTEXTS:
         for mp in MAPPINGS:
             key = f"{ctx}|{mp}"
@@ -81,15 +84,19 @@ def main():
     complete = {k: v for k, v in report["renderings"].items() if v["status"] == "complete"}
     report["n_complete_renderings"] = len(complete)
     report["all_four_complete"] = len(complete) == 4
-    report["negative_in_all_complete"] = all(v["interaction_pp"] < 0 for v in complete.values())
-    report["interval_excludes_zero_in_all_complete"] = all(v["signflip_ci_pp"][1] < 0 for v in complete.values())
-    report["verdict"] = (
-        "rendering-robust" if report["all_four_complete"] and report["negative_in_all_complete"] and report["interval_excludes_zero_in_all_complete"]
-        else "partial: fewer than four renderings complete, so the plan's robustness verdict cannot be issued"
-        if not report["all_four_complete"] else "rendering-dependent"
-    )
-    (OUT / "e1_rendering_robustness.json").write_text(json.dumps(report, indent=1))
-    with (OUT / "e1_rendering_robustness.csv").open("w", newline="") as h:
+    sign = -1 if direction == "negative" else 1
+    report["negative_in_all_complete"] = all(sign * v["interaction_pp"] > 0 for v in complete.values())
+    report["interval_excludes_zero_in_all_complete"] = all((v["signflip_ci_pp"][1] < 0) if sign < 0 else (v["signflip_ci_pp"][0] > 0) for v in complete.values())
+    holds = report["negative_in_all_complete"] and report["interval_excludes_zero_in_all_complete"]
+    if not holds:
+        report["verdict"] = "rendering-dependent"
+    elif report["all_four_complete"]:
+        report["verdict"] = "rendering-robust"
+    else:
+        report["verdict"] = "partial: holds on the complete renderings, fewer than four complete, no robustness verdict"
+    tag = "e1_rendering_robustness" if ENDPOINT.startswith("claude-sonnet") else f"e5_rendering_{ENDPOINT}"
+    (OUT / f"{tag}.json").write_text(json.dumps(report, indent=1))
+    with (OUT / f"{tag}.csv").open("w", newline="") as h:
         w = csv.writer(h)
         w.writerow(["rendering", "status", "interaction_pp", "ci_lo", "ci_hi", "p", "logodds", "ci_lo_log", "ci_hi_log"])
         for k, v in report["renderings"].items():
@@ -97,7 +104,16 @@ def main():
                 w.writerow([k, "complete", v["interaction_pp"], *v["signflip_ci_pp"], v["signflip_p"], v["logodds_interaction"], *v["logodds_signflip_ci"]])
             else:
                 w.writerow([k, "incomplete: " + ",".join(v["missing_cells"])])
-    print(json.dumps(report, indent=1))
+    return report
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    for ep, (direction, plan) in ENDPOINTS.items():
+        if not any(CAMPAIGN.glob(f"*/{ep}")):
+            continue
+        r = analyse(ep, direction, plan)
+        print(ep, r["n_complete_renderings"], r["verdict"])
 
 
 if __name__ == "__main__":
