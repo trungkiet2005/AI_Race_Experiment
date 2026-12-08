@@ -96,6 +96,15 @@ def main() -> None:
     mac("egtMaxAbsZ", f"{chk[chk.check.str.startswith('realised')].value.abs().max():.2f}")
     mac("egtVecDiff", f"{chk[chk.check.str.startswith('vectorised')].value.iloc[0]:.0e}".replace("e-0", "e-"))
 
+    sw = pd.read_csv(D / "beta_sweep.csv")
+    s9 = sw[sw.risk == 0.9]
+    low = s9[s9.beta == 0.001].share_L
+    mac("sweepNineShareLowMin", pp(low.min(), nd=0))
+    mac("sweepNineShareLowMax", pp(low.max(), nd=0))
+    mac("sweepNineShareTenthMin", pp(s9[s9.beta == 0.1].share_L.min(), nd=0))
+    for r in (0.1, 0.6):
+        mac("sweepLowRiskLMax" + RW[r], pp(sw[(sw.risk == r) & (sw.beta == 2.0)].share_L.max(), nd=0))
+
     # welfare of a monomorphic population at risk 0.9
     w = pm[(pm.risk == 0.9) & (pm.row == "L") & (pm.col == "L")].set_index("endpoint").payoff
     cs = pm[(pm.risk == 0.9) & (pm.row == "CS") & (pm.col == "CS") & (pm.endpoint == "Claude Opus 5")].payoff.iloc[0]
