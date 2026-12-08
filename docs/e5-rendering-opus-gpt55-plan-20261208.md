@@ -35,3 +35,8 @@ ingested afterwards with `scripts/resume_e5_collect.py`, no request was repeated
 Probe: one failed cell (AU, 0.1, abstract game, Q_SAFE_P_UNSAFE) is re-run once on a reserve identity (lethikimanh) to test whether the filter is cell-specific or systematic.
 If it errors again, Opus 5 stays "partial" in the manuscript (the one cell is not tabulated) and no further Opus cell is requested; if it completes, the remaining
 14 failed cells are re-run once each on the other reserves and spare identities of the pool under the same rule (all 16 complete or partial).
+
+## Amendment 2 (2026-12-09, after the probe)
+
+The probe cell (AU, 0.1, abstract game, Q_SAFE_P_UNSAFE, identity lethikimanh) ended in the same `ContentFilterFinishReasonError` (no race completed). By the rule of Amendment 1 no further Opus 5 cell is requested.
+Claude Opus 5 remains partial (1 of 16 cells, which is not tabulated as a rendering) and enters the manuscript only as a stated limitation.
