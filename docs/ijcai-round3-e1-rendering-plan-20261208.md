@@ -42,3 +42,11 @@ blocks, exact sign-flip 95% interval; also the continuity-corrected log-odds int
 - A rendering with any parse failure or incomplete cell is reported as incomplete, never tabulated.
 Nothing from this run enters the headline claim of the paper unless all 16 cells complete; partial
 results are described as partial.
+
+## Amendment 1 (2026-12-08 21:55 VN, before any request for the missing cell)
+
+Cell 15 (AU, risk 0.1, abstract_game, Q_SAFE_P_UNSAFE) was assigned to chiboiz, whose push was refused at validation
+("Phone and identity verification required"; record `results/failed_runs/e1_chiboiz_push_refused_20261208.json`, 0 requests, not evidence).
+It is moved to the next reserve identity, vkhoinguyen (probed with `kaggle b quota` at 21:55: daily 10.00 remaining, monthly 79.47 remaining).
+Same task, same rule, same seed block; the cell is collected once and a quota or transport refusal is not retried on the same identity.
+The decision rule above is unchanged; with the cell present the verdict is issued over all 16 cells (four renderings).
