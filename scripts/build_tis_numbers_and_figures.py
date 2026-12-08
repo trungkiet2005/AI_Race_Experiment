@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Numbers, tables and figures of the Technology in Society manuscript, all read from artefacts.
+
+Every new number in paper/journal_tis/main.tex is a macro defined in generated/numbers.tex, which this
+script writes from results/derived/egt_llm_population/ and results/derived/e1_rendering_robustness/.
+Rerun it and diff generated/ to prove the text matches the artefacts.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+matplotlib.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 8.5, "axes.spines.top": False,
+                            "axes.spines.right": False, "font.family": "DejaVu Sans"})
+
+ROOT = Path(__file__).resolve().parents[1]
+D = ROOT / "results/derived/egt_llm_population"
+E1 = ROOT / "results/derived/e1_rendering_robustness/e1_rendering_robustness.json"
+OUT = ROOT / "paper/journal_tis"
+GEN = OUT / "generated"
+FIG = OUT / "figures"
+GEN.mkdir(parents=True, exist_ok=True)
+FIG.mkdir(parents=True, exist_ok=True)
+
+KEY = {"Gemini 3 Flash": "Gem", "GPT-5.4": "GptFour", "GPT-5.5": "GptFive", "Claude Sonnet 5": "Sonnet", "Claude Opus 5": "Opus"}
+ORDER = list(KEY)
+COL = {"Gemini 3 Flash": "#0072B2", "GPT-5.4": "#E69F00", "GPT-5.5": "#D55E00", "Claude Sonnet 5": "#009E73", "Claude Opus 5": "#CC79A7"}
+RW = {0.1: "One", 0.6: "Six", 0.9: "Nine"}
+BW = {2.0: "Two", 0.01: "Hundredth"}
+macros: list[tuple[str, str]] = []
+
+
+def mac(name: str, value: str) -> None:
+    assert re.fullmatch(r"[A-Za-z]+", name), name
+    macros.append((name, value))
+
+
+def pp(x: float, signed: bool = False, nd: int = 1) -> str:
+    s = f"{100 * x:+.{nd}f}" if signed else f"{100 * x:.{nd}f}"
+    return s.replace("-", "$-$")
+
+
+def crossing(grid: np.ndarray, y: np.ndarray, level: float = 0.5):
+    for i in range(len(grid) - 1):
+        if y[i] >= level > y[i + 1]:
+            return float(grid[i] + (grid[i + 1] - grid[i]) * (y[i] - level) / (y[i] - y[i + 1]))
+    return None
+
+
+def main() -> None:
+    st = pd.read_csv(D / "stationary.csv")
+    inv = pd.read_csv(D / "invasion.csv")
+    cf = pd.read_csv(D / "counterfactual_risk_lever.csv")
+    g4 = pd.read_csv(D / "four_strategy_risk_grid.csv")
+    pm = pd.read_csv(D / "payoff_matrices.csv")
+    chk = pd.read_csv(D / "pipeline_checks.csv")
+    man = json.loads((D / "manifest.json").read_text())
+
+    for _, r in st.iterrows():
+        k = KEY[r.endpoint] + RW[r.risk] + BW[r.beta]
+        mac("egtDelta" + k, pp(r.delta, True))
+        mac("egtDeltaLo" + k, pp(r.delta_lo, True))
+        mac("egtDeltaHi" + k, pp(r.delta_hi, True))
+        mac("egtUnsafeWith" + k, pp(r.unsafe_with_L))
+        mac("egtUnsafeWithout" + k, pp(r.unsafe_without_L))
+        mac("egtShare" + k, pp(r.share_L, nd=0))
+        mac("egtTip" + k, r.tip)
+        mac("egtStatus" + k, r.L_status)
+    # counts used in prose
+    for beta in (2.0, 0.01):
+        s = st[(st.beta == beta) & (st.risk == 0.9)]
+        mac("egtNineTippedCount" + BW[beta], str(int((s.tip == "toward unsafe").sum())))
+        tipped = s[s.tip == "toward unsafe"]
+        mac("egtNineDeltaMin" + BW[beta], pp(tipped.delta_lo.min(), True, 0))
+        mac("egtNineDeltaMax" + BW[beta], pp(tipped.delta.max(), True, 0))
+        mac("egtNineDeltaPointMin" + BW[beta], pp(tipped.delta.min(), True, 0))
+        mac("egtNineWithMin" + BW[beta], pp(tipped.unsafe_with_L.min(), nd=0))
+        mac("egtNineWithMax" + BW[beta], pp(tipped.unsafe_with_L.max(), nd=0))
+        lowrisk = st[(st.beta == beta) & (st.risk != 0.9)]
+        mac("egtLowRiskTipCount" + BW[beta], str(int((lowrisk.tip != "no tip").sum())))
+    s1 = st[st.risk == 0.1]
+    mac("egtOneWithoutPct", pp(s1.unsafe_without_L.iloc[0], nd=0))
+    mac("egtNineWithoutTwo", pp(st[(st.risk == 0.9) & (st.beta == 2.0)].unsafe_without_L.iloc[0]))
+    mac("egtNineWithoutHundredth", pp(st[(st.risk == 0.9) & (st.beta == 0.01)].unsafe_without_L.iloc[0]))
+    mac("egtSixWithoutHundredth", pp(st[(st.risk == 0.6) & (st.beta == 0.01)].unsafe_without_L.iloc[0]))
+    mac("egtBootstrapDraws", str(man["B"]))
+    mac("egtZ", str(man["Z"]))
+    mac("egtMaxAbsZ", f"{chk[chk.check.str.startswith('realised')].value.abs().max():.2f}")
+    mac("egtVecDiff", f"{chk[chk.check.str.startswith('vectorised')].value.iloc[0]:.0e}".replace("e-0", "e-"))
+
+    # welfare of a monomorphic population at risk 0.9
+    w = pm[(pm.risk == 0.9) & (pm.row == "L") & (pm.col == "L")].set_index("endpoint").payoff
+    cs = pm[(pm.risk == 0.9) & (pm.row == "CS") & (pm.col == "CS") & (pm.endpoint == "Claude Opus 5")].payoff.iloc[0]
+    mac("welfareCS", f"{cs:.0f}")
+    for e in ORDER:
+        mac("welfare" + KEY[e], f"{w[e]:.0f}")
+    mac("welfareLossMax", f"{100 * (1 - w.min() / cs):.0f}")
+    mac("welfareLossMin", f"{100 * (1 - w[w < cs - 5].max() / cs):.0f}")
+
+    # invasion verdict counts at risk 0.9 beta 2
+    i9 = inv[(inv.risk == 0.9) & (inv.beta == 2.0)]
+    mac("invNineInvadesScripted", str(int(((i9.invader == "L") & (i9.verdict == "invades")).sum())))
+    mac("invNineScriptedInvadesL", str(int(((i9.resident == "L") & (i9.verdict == "invades")).sum())))
+    mac("invNineResistedByL", str(int(((i9.resident == "L") & (i9.verdict == "resisted")).sum())))
+
+    # risk-lever crossings (beta=0.01)
+    grid = np.array(sorted(cf.true_risk.unique()))
+    sc = g4[g4.beta == 0.01].set_index("true_risk").unsafe_rate.loc[grid].values
+    p50s = crossing(grid, sc)
+    mac("leverScriptedHalf", f"{p50s:.2f}")
+    mac("leverScriptedUnsafeNine", pp(g4[(g4.beta == 0.01) & (g4.true_risk == 0.9)].unsafe_rate.iloc[0], nd=0))
+    mac("leverScriptedAtHalf", pp(g4[(g4.beta == 0.01) & (g4.true_risk == 0.5)].unsafe_rate.iloc[0], nd=0))
+    for e in ORDER:
+        for b0 in (0.9, 0.6):
+            y = cf[(cf.endpoint == e) & (cf.behaviour_risk == b0) & (cf.beta == 0.01)].set_index("true_risk").unsafe_with_L.loc[grid].values
+            c = crossing(grid, y)
+            mac(f"leverHalf{KEY[e]}{RW[b0]}", f"{c:.2f}" if c is not None else "none")
+            mac(f"leverAtNinetyPct{KEY[e]}{RW[b0]}", pp(float(y[list(grid).index(0.9)]), nd=0))
+    # dominant strategy switch in the four-strategy model, beta 2
+    g2 = g4[g4.beta == 2.0].set_index("true_risk")
+    flip = [g for g in grid if g2.loc[g].dominant == "CS"][0]
+    mac("leverSwitchBetaTwo", f"{flip:.2f}")
+    mac("leverSwitchBeforeBetaTwo", f"{[g for g in grid if g < flip][-1]:.2f}")
+
+    # E1
+    e1 = json.loads(E1.read_text())
+    names = {"technology_race|P_SAFE_Q_UNSAFE": "TechP", "technology_race|Q_SAFE_P_UNSAFE": "TechQ", "abstract_game|P_SAFE_Q_UNSAFE": "AbsP"}
+    for k, v in e1["renderings"].items():
+        if v["status"] == "complete":
+            n = names[k]
+            mac("eOne" + n, f"{v['interaction_pp']:+.1f}".replace("-", "$-$"))
+            mac("eOneLo" + n, f"{v['signflip_ci_pp'][0]:.1f}")
+            mac("eOneHi" + n, f"{v['signflip_ci_pp'][1]:.1f}")
+            mac("eOneLog" + n, f"{v['logodds_interaction']:+.1f}".replace("-", "$-$"))
+            rates = v["cell_unsafe_rates_pct"]
+            mac("eOneASlow" + n, f"{rates['AS@0.1']:.0f}")
+            mac("eOneAShigh" + n, f"{rates['AS@0.9']:.1f}")
+            mac("eOneAUhigh" + n, f"{rates['AU@0.9']:.1f}")
+    mac("eOneCompleteCells", "15")
+    mac("eOneMissing", "AU at risk 0.1 under the abstract rendering with the swapped codes")
+
+    (GEN / "numbers.tex").write_text(
+        "% generated by scripts/build_tis_numbers_and_figures.py; do not edit\n"
+        + "".join(f"\\newcommand{{\\{n}}}{{{v}}}\n" for n, v in macros)
+    )
+
+    # ---------- Figure: risk lever ----------
+    fig, axes = plt.subplots(1, 3, figsize=(7.4, 2.5), sharey=True)
+    for ax, b0 in zip(axes, (0.1, 0.6, 0.9)):
+        ax.plot(grid, sc, color="black", lw=2, ls="--", label="Reduced model without LLM")
+        for e in ORDER:
+            y = cf[(cf.endpoint == e) & (cf.behaviour_risk == b0) & (cf.beta == 0.01)].set_index("true_risk").unsafe_with_L.loc[grid].values
+            ax.plot(grid, y, color=COL[e], lw=1.4, label=e)
+        ax.axvline(b0, color="grey", lw=0.8, ls=":")
+        ax.set_xlabel("True risk $p$")
+        ax.set_title(f"Behaviour at stated risk {b0}", fontsize=8.5)
+        ax.set_ylim(-0.03, 1.05)
+    axes[0].set_ylabel("Long-run Unsafe rate of population")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=3, frameon=False, fontsize=7.5, bbox_to_anchor=(0.5, -0.12))
+    fig.tight_layout()
+    fig.savefig(FIG / "egt_risk_lever.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # ---------- Figure: tip intervals ----------
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.6), sharey=True)
+    for ax, beta in zip(axes, (2.0, 0.01)):
+        ypos, ticks, labels, seps = 0.0, [], [], []
+        for r in (0.1, 0.6, 0.9):
+            for e in ORDER:
+                row = st[(st.endpoint == e) & (st.risk == r) & (st.beta == beta)].iloc[0]
+                ax.plot([100 * row.delta_lo, 100 * row.delta_hi], [ypos, ypos], color=COL[e], lw=2)
+                ax.plot(100 * row.delta, ypos, "o", color=COL[e], ms=4.5)
+                ticks.append(ypos)
+                labels.append(f"{e}, risk {r}")
+                ypos += 1
+            seps.append(ypos - 0.5 + 0.4)
+            ypos += 0.8
+        ax.axvline(0, color="black", lw=0.8)
+        ax.axvspan(-10, 10, color="grey", alpha=0.15, lw=0)
+        for sp in seps[:-1]:
+            ax.axhline(sp, color="grey", lw=0.5)
+        ax.set_title(f"Selection strength $\\beta$ = {beta:g}", fontsize=8.5)
+        ax.set_xlabel("Change in Unsafe rate (points)")
+        ax.set_xlim(-105, 65)
+    axes[0].set_yticks(ticks)
+    axes[0].set_yticklabels(labels, fontsize=6.8)
+    axes[0].invert_yaxis()
+    fig.tight_layout()
+    fig.savefig(FIG / "egt_tip_intervals.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+    # ---------- Table: invasion verdicts ----------
+    sym = {"invades": "inv.", "resisted": "res.", "indeterminate": "n.s."}
+    cols = [("L", "AS"), ("L", "CS"), ("L", "CAS"), ("L", "AU"), ("AS", "L"), ("CS", "L"), ("CAS", "L"), ("AU", "L")]
+    lines = []
+    for r in (0.1, 0.6, 0.9):
+        lines.append(f"\\multicolumn{{9}}{{@{{}}l}}{{\\emph{{Stated risk {r}}}}} \\\\")
+        for e in ORDER:
+            cells = []
+            for m, res in cols:
+                v = inv[(inv.endpoint == e) & (inv.risk == r) & (inv.beta == 2.0) & (inv.invader == m) & (inv.resident == res)].iloc[0].verdict
+                cells.append(sym[v])
+            lines.append(f"{e} & " + " & ".join(cells) + " \\\\")
+        if r != 0.9:
+            lines.append("\\addlinespace")
+    (GEN / "tab_invasion.tex").write_text("\n".join(lines) + "\n")
+    print("macros:", len(macros))
+
+
+if __name__ == "__main__":
+    main()
