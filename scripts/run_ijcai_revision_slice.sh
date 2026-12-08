@@ -34,10 +34,6 @@ case "$GROUP" in
             CAMPAIGN="results/frontier/scripted_opponent_contract_swap/gemini3flash_low" ;;
   swap_gpt54) MODELS="gpt-5.4-2026-03-05"; EXTRA_BAKE="--add-reasoning-low gpt-5.4"
             CAMPAIGN="results/frontier/scripted_opponent_contract_swap/gpt54_low" ;;
-  swap_gemini3flash) MODELS="gemini-3-flash-preview"; EXTRA_BAKE="--add-reasoning-low gemini-3-flash"
-            CAMPAIGN="results/frontier/scripted_opponent_contract_swap/gemini3flash_low" ;;
-  swap_gpt54) MODELS="gpt-5.4-2026-03-05"; EXTRA_BAKE="--add-reasoning-low gpt-5.4"
-            CAMPAIGN="results/frontier/scripted_opponent_contract_swap/gpt54_low" ;;
   harmonize_opus) MODELS="claude-opus-5-default"
             CAMPAIGN="results/frontier/scripted_opponent_contract_swap/opus_active" ;;
   *) echo "bad group"; exit 2 ;;
