@@ -1,0 +1,20 @@
+{
+ "rules": "docs/egt-llm-population-rules-20261208.md",
+ "Z": 100,
+ "B": 2000,
+ "seed": 20261208,
+ "betas": [
+  2.0,
+  0.01
+ ],
+ "inputs": {
+  "payoff_v2_sha256": "eba8b0f9a9ad3e8cadc10b46a90be71cf38ffe3138c944fd4b03dade2ff5fc8b",
+  "pair_unsafe_sha256": "4b5e022d4cd167bb16d43af77f170dd8217f6149e731960427f9cf315f0de32f"
+ },
+ "scripted_unsafe_monomorphic": {
+  "AS": 0.0,
+  "AU": 0.9999999999999997,
+  "CS": 0.0,
+  "CAS": 0.9999999999999997
+ }
+}

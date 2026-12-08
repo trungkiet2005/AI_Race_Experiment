@@ -189,8 +189,28 @@ def unsafe_rate(share: dict[str, float], u: dict[str, float], u_self: float | No
     return float(sum(w * (u_self if s == "L" and u_self is not None else u.get(s, 0.0)) for s, w in share.items()))
 
 
+def dump_matrices() -> None:
+    """Point-estimate 5x5 payoff matrices (inputs of every result), one row per ordered pair."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for slug, label in ENDPOINTS.items():
+        for r0 in RISKS:
+            data = load_endpoint(slug, r0)
+            names, M = build_matrix(data, r0, None)
+            for a in names:
+                for b in names:
+                    rows.append(dict(endpoint=label, risk=r0, row=a, col=b, payoff=M[(a, b)]))
+    with (OUT / "payoff_matrices.csv").open("w", newline="") as h:
+        w = csv.DictWriter(h, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+
+
 def main() -> None:
     global B, OUT
+    if len(sys.argv) > 1 and sys.argv[1] == "--matrices":
+        dump_matrices()
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "--smoke":
         B = 20
         OUT = Path(sys.argv[2])

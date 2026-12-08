@@ -1,0 +1,17 @@
+check,value,endpoint,risk,n
+vectorised_fixation_vs_repo_beta0.01_max_abs_diff,0.0,,,
+realised_minus_expected_mean_over_se,0.33650284844249956,Gemini 3 Flash,0.1,40
+realised_minus_expected_mean_over_se,-0.2446355530063641,Gemini 3 Flash,0.6,40
+realised_minus_expected_mean_over_se,-0.4596285536653171,Gemini 3 Flash,0.9,40
+realised_minus_expected_mean_over_se,0.025100831355613917,GPT-5.4,0.1,40
+realised_minus_expected_mean_over_se,-0.09519264622379418,GPT-5.4,0.6,40
+realised_minus_expected_mean_over_se,-0.20252529260193097,GPT-5.4,0.9,40
+realised_minus_expected_mean_over_se,-0.057724582709819776,GPT-5.5,0.1,40
+realised_minus_expected_mean_over_se,0.00496555487019532,GPT-5.5,0.6,40
+realised_minus_expected_mean_over_se,-0.47966796708265846,GPT-5.5,0.9,40
+realised_minus_expected_mean_over_se,0.38176321556514375,Claude Sonnet 5,0.1,40
+realised_minus_expected_mean_over_se,-0.04561187290425344,Claude Sonnet 5,0.6,40
+realised_minus_expected_mean_over_se,0.1526901270837488,Claude Sonnet 5,0.9,40
+realised_minus_expected_mean_over_se,-0.019714175549325592,Claude Opus 5,0.1,40
+realised_minus_expected_mean_over_se,-0.1698727248932635,Claude Opus 5,0.6,40
+realised_minus_expected_mean_over_se,0.5393981782110107,Claude Opus 5,0.9,40
