@@ -46,3 +46,9 @@ rewritten while bash was executing it; those five are resumed with `SKIP_PUSH=1`
 All four Gemini 3 Flash cells (identities mlbang, devivrejoie, mlinhbng, thinthinudng) ended in a run error within two minutes: under `reasoning=low` the route returned its reasoning trace
 (`<think>...`) in the message content, which the task's structured action decoder rejects as invalid JSON, and the transport retries were exhausted. No race completed and no action was
 substituted. By the plan's rule this is a refused contract, recorded as a failure, not as behaviour; Gemini 3 Flash is reported as untestable under the common contract and no further Gemini cell is requested.
+
+## Amendment 3 (2026-12-09, outcome of the GPT-5.4 cells)
+
+All four GPT-5.4 cells (mlinh776, trungkiet, foundnotkiet, vkhoinguyen) ended in `openai.LengthFinishReasonError`: under `reasoning=low` the route spent the whole 1,024-token cap (1,024 reasoning tokens)
+before emitting an action, and the task's structured decoder had no action to read. No race completed and no action was substituted. This is a decoding-contract failure, not behaviour. No cell is requested at a larger
+cap here, because a different cap would be a different contract from the one Claude Opus 5, GPT-5.5 and Sonnet 5 ran under. Neither endpoint enters the manuscript under the common contract; the question stays open for them.
