@@ -224,6 +224,16 @@ def main() -> None:
     e5o = json.loads((ROOT / "results/derived/e1_rendering_robustness/e5_rendering_claude-opus-5-default.json").read_text())
     mac("eFiveOpusComplete", str(sum(1 for v in e5o["renderings"].values() if v["status"] == "complete")))
 
+    cs = json.loads((ROOT / "results/derived/contract_swap/contract_swap.json").read_text())
+    mac("campaignSonnetASLow", f"{cs['sonnet_low']['original_rates_pct']['AS@0.1']:.1f}")
+    import csv as _csv
+    pooled = {}
+    for r in ("0p1", "0p9"):
+        rows = list(_csv.DictReader(open(ROOT / f"results/frontier/scripted_opponent_campaign/AS_risk{r}/claude-opus-5-default/races.csv")))
+        num = sum(float(x[f"player_{int(x['route_seat']) + 1}_unsafe_count"]) for x in rows)
+        den = sum(float(x["n_rounds"]) for x in rows)
+        pooled[r] = num / den
+    mac("opusPooledDrop", f"{100 * (pooled['0p1'] - pooled['0p9']):.1f}")
     # E1
     e1 = json.loads(E1.read_text())
     names = {"technology_race|P_SAFE_Q_UNSAFE": "TechP", "technology_race|Q_SAFE_P_UNSAFE": "TechQ", "abstract_game|P_SAFE_Q_UNSAFE": "AbsP", "abstract_game|Q_SAFE_P_UNSAFE": "AbsQ"}

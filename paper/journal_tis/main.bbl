@@ -1,0 +1,211 @@
+\begin{thebibliography}{34}
+\expandafter\ifx\csname natexlab\endcsname\relax\def\natexlab#1{#1}\fi
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\href}[2]{#2}
+\providecommand{\path}[1]{#1}
+\providecommand{\DOIprefix}{doi:}
+\providecommand{\ArXivprefix}{arXiv:}
+\providecommand{\URLprefix}{URL: }
+\providecommand{\Pubmedprefix}{pmid:}
+\providecommand{\doi}[1]{\href{http://dx.doi.org/#1}{\path{#1}}}
+\providecommand{\Pubmed}[1]{\href{pmid:#1}{\path{#1}}}
+\providecommand{\bibinfo}[2]{#2}
+\ifx\xfnm\relax \def\xfnm[#1]{\unskip,\space#1}\fi
+%Type = Article
+\bibitem[{Akata et~al.(2025)Akata, Schulz, Coda-Forno, Oh, Bethge and Schulz}]{playing_repeated_games_with_llms}
+\bibinfo{author}{Akata, E.}, \bibinfo{author}{Schulz, L.}, \bibinfo{author}{Coda-Forno, J.}, \bibinfo{author}{Oh, S.J.}, \bibinfo{author}{Bethge, M.}, \bibinfo{author}{Schulz, E.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Playing repeated games with large language models}.
+\newblock \bibinfo{journal}{Nature Human Behaviour} \bibinfo{volume}{9}, \bibinfo{pages}{1380--1390}.
+\newblock \URLprefix \url{https://doi.org/10.1038/s41562-025-02172-y}, \DOIprefix\doi{10.1038/s41562-025-02172-y}.
+%Type = Article
+\bibitem[{Armstrong et~al.(2016)Armstrong, Bostrom and Shulman}]{racing_to_the_precipice}
+\bibinfo{author}{Armstrong, S.}, \bibinfo{author}{Bostrom, N.}, \bibinfo{author}{Shulman, C.}, \bibinfo{year}{2016}.
+\newblock \bibinfo{title}{Racing to the precipice: a model of artificial intelligence development}.
+\newblock \bibinfo{journal}{AI {\&} SOCIETY} \bibinfo{volume}{31}, \bibinfo{pages}{201--206}.
+\newblock \URLprefix \url{https://doi.org/10.1007/s00146-015-0590-y}, \DOIprefix\doi{10.1007/s00146-015-0590-y}.
+%Type = Misc
+\bibitem[{Askell et~al.(2019)Askell, Brundage and Hadfield}]{role_of_Cooperation}
+\bibinfo{author}{Askell, A.}, \bibinfo{author}{Brundage, M.}, \bibinfo{author}{Hadfield, G.K.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{The role of cooperation in responsible {AI} development}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:1907.04534}.
+\newblock \URLprefix \url{https://arxiv.org/abs/1907.04534}, \href{http://arxiv.org/abs/1907.04534}{{\tt arXiv:1907.04534}}.
+%Type = Misc
+\bibitem[{Backlund and Petersson(2025)}]{backlund2025vending}
+\bibinfo{author}{Backlund, A.}, \bibinfo{author}{Petersson, L.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Vending-bench: A benchmark for long-term coherence of autonomous agents}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2502.15840}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2502.15840}, \href{http://arxiv.org/abs/2502.15840}{{\tt arXiv:2502.15840}}.
+%Type = Article
+\bibitem[{Bengio et~al.(2024)Bengio, Hinton, Yao, Song, Abbeel, Darrell, Harari, Zhang, Xue, Shalev-Shwartz et~al.}]{bengio2024managing}
+\bibinfo{author}{Bengio, Y.}, \bibinfo{author}{Hinton, G.}, \bibinfo{author}{Yao, A.}, \bibinfo{author}{Song, D.}, \bibinfo{author}{Abbeel, P.}, \bibinfo{author}{Darrell, T.}, \bibinfo{author}{Harari, Y.N.}, \bibinfo{author}{Zhang, Y.Q.}, \bibinfo{author}{Xue, L.}, \bibinfo{author}{Shalev-Shwartz, S.}, et~al., \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Managing extreme {AI} risks amid rapid progress}.
+\newblock \bibinfo{journal}{Science} \bibinfo{volume}{384}, \bibinfo{pages}{842--845}.
+%Type = Inproceedings
+\bibitem[{Cave and \'{O}h\'{E}igeartaigh(2018)}]{ai_race_for_strategic_advantage}
+\bibinfo{author}{Cave, S.}, \bibinfo{author}{\'{O}h\'{E}igeartaigh, S.S.}, \bibinfo{year}{2018}.
+\newblock \bibinfo{title}{An ai race for strategic advantage: Rhetoric and risks}, in: \bibinfo{booktitle}{Proceedings of the 2018 AAAI/ACM Conference on AI, Ethics, and Society}, \bibinfo{publisher}{Association for Computing Machinery}, \bibinfo{address}{New York, NY, USA}. pp. \bibinfo{pages}{36--40}.
+\newblock \URLprefix \url{https://doi.org/10.1145/3278721.3278780}, \DOIprefix\doi{10.1145/3278721.3278780}.
+%Type = Inproceedings
+\bibitem[{Chan et~al.(2023)Chan, Salganik, Markelius, Pang et~al.}]{chan2023harms}
+\bibinfo{author}{Chan, A.}, \bibinfo{author}{Salganik, R.}, \bibinfo{author}{Markelius, A.}, \bibinfo{author}{Pang, C.}, et~al., \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{Harms from increasingly agentic algorithmic systems}, in: \bibinfo{booktitle}{Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency}, pp. \bibinfo{pages}{651--666}.
+\newblock \DOIprefix\doi{10.1145/3593013.3594033}.
+%Type = Article
+\bibitem[{Cimpeanu et~al.(2022)Cimpeanu, Santos, Pereira, Lenaerts and Han}]{artificial_intelligence_development_races}
+\bibinfo{author}{Cimpeanu, T.}, \bibinfo{author}{Santos, F.C.}, \bibinfo{author}{Pereira, L.M.}, \bibinfo{author}{Lenaerts, T.}, \bibinfo{author}{Han, T.A.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Artificial intelligence development races in heterogeneous settings}.
+\newblock \bibinfo{journal}{Scientific Reports} \bibinfo{volume}{12}, \bibinfo{pages}{1723}.
+\newblock \URLprefix \url{https://doi.org/10.1038/s41598-022-05729-3}, \DOIprefix\doi{10.1038/s41598-022-05729-3}.
+%Type = Misc
+\bibitem[{Duan et~al.(2024)Duan, Zhang, Diffenderfer, Kailkhura, Sun, Stengel-Eskin, Bansal, Chen and Xu}]{duanGTBench2024}
+\bibinfo{author}{Duan, J.}, \bibinfo{author}{Zhang, R.}, \bibinfo{author}{Diffenderfer, J.}, \bibinfo{author}{Kailkhura, B.}, \bibinfo{author}{Sun, L.}, \bibinfo{author}{Stengel-Eskin, E.}, \bibinfo{author}{Bansal, M.}, \bibinfo{author}{Chen, T.}, \bibinfo{author}{Xu, K.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{{GTBench}: Uncovering the strategic reasoning limitations of {LLMs} via game-theoretic evaluations}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2402.12348}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2402.12348}, \href{http://arxiv.org/abs/2402.12348}{{\tt arXiv:2402.12348}}.
+%Type = Misc
+\bibitem[{Fern{\'a}ndez~Domingos and Han(2026)}]{falling_behind_unsafe}
+\bibinfo{author}{Fern{\'a}ndez~Domingos, E.}, \bibinfo{author}{Han, T.A.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Falling behind drives unsafe development in an idealised ai race experiment}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2607.26034}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2607.26034}, \href{http://arxiv.org/abs/2607.26034}{{\tt arXiv:2607.26034}}.
+%Type = Article
+\bibitem[{Fern{\'a}ndez~Domingos et~al.(2022)Fern{\'a}ndez~Domingos, Terrucha, Suchon, Gruji{\'c}, Burguillo, Santos and Lenaerts}]{fernandezDomingos2022delegation}
+\bibinfo{author}{Fern{\'a}ndez~Domingos, E.}, \bibinfo{author}{Terrucha, I.}, \bibinfo{author}{Suchon, R.}, \bibinfo{author}{Gruji{\'c}, J.}, \bibinfo{author}{Burguillo, J.C.}, \bibinfo{author}{Santos, F.C.}, \bibinfo{author}{Lenaerts, T.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Delegation to artificial agents fosters prosocial behaviors in the collective risk dilemma}.
+\newblock \bibinfo{journal}{Scientific Reports} \bibinfo{volume}{12}, \bibinfo{pages}{8492}.
+\newblock \DOIprefix\doi{10.1038/s41598-022-11518-9}.
+%Type = Misc
+\bibitem[{Fish et~al.(2024)Fish, Gonczarowski and Shorrer}]{fish2024collusion}
+\bibinfo{author}{Fish, S.}, \bibinfo{author}{Gonczarowski, Y.A.}, \bibinfo{author}{Shorrer, R.I.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Algorithmic collusion by large language models}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2404.00806}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2404.00806}, \href{http://arxiv.org/abs/2404.00806}{{\tt arXiv:2404.00806}}.
+%Type = Article
+\bibitem[{Fudenberg and Imhof(2006)}]{fudenberg2006imitation}
+\bibinfo{author}{Fudenberg, D.}, \bibinfo{author}{Imhof, L.A.}, \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{Imitation processes with small mutations}.
+\newblock \bibinfo{journal}{Journal of Economic Theory} \bibinfo{volume}{131}, \bibinfo{pages}{251--262}.
+\newblock \DOIprefix\doi{10.1016/j.jet.2005.04.006}.
+%Type = Article
+\bibitem[{Gruetzemacher et~al.(2025)Gruetzemacher, Avin, Fox and Saeri}]{gruetzemacher2025strategic}
+\bibinfo{author}{Gruetzemacher, R.}, \bibinfo{author}{Avin, S.}, \bibinfo{author}{Fox, J.}, \bibinfo{author}{Saeri, A.K.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Strategic insights from simulation gaming of {AI} race dynamics}.
+\newblock \bibinfo{journal}{Futures} \bibinfo{volume}{167}, \bibinfo{pages}{103563}.
+\newblock \URLprefix \url{https://doi.org/10.1016/j.futures.2025.103563}, \DOIprefix\doi{10.1016/j.futures.2025.103563}.
+%Type = Article
+\bibitem[{Han et~al.(2022)Han, Lenaerts, Santos and Pereira}]{han2022voluntary}
+\bibinfo{author}{Han, T.A.}, \bibinfo{author}{Lenaerts, T.}, \bibinfo{author}{Santos, F.C.}, \bibinfo{author}{Pereira, L.M.}, \bibinfo{year}{2022}.
+\newblock \bibinfo{title}{Voluntary safety commitments provide an escape from over-regulation in {AI} development}.
+\newblock \bibinfo{journal}{Technology in Society} \bibinfo{volume}{68}, \bibinfo{pages}{101843}.
+\newblock \URLprefix \url{https://doi.org/10.1016/j.techsoc.2021.101843}, \DOIprefix\doi{10.1016/j.techsoc.2021.101843}.
+%Type = Inproceedings
+\bibitem[{Han et~al.(2019)Han, Pereira and Lenaerts}]{han2019modelling}
+\bibinfo{author}{Han, T.A.}, \bibinfo{author}{Pereira, L.M.}, \bibinfo{author}{Lenaerts, T.}, \bibinfo{year}{2019}.
+\newblock \bibinfo{title}{Modelling and influencing the ai bidding war: a research agenda}, in: \bibinfo{booktitle}{Proceedings of the 2019 AAAI/ACM Conference on AI, Ethics, and Society}, \bibinfo{publisher}{Association for Computing Machinery}, \bibinfo{address}{New York, NY, USA}. pp. \bibinfo{pages}{5--11}.
+\newblock \URLprefix \url{https://doi.org/10.1145/3306618.3314265}, \DOIprefix\doi{10.1145/3306618.3314265}.
+%Type = Article
+\bibitem[{Han et~al.(2020)Han, Pereira, Santos and Lenaerts}]{to_regulate_or_not}
+\bibinfo{author}{Han, T.A.}, \bibinfo{author}{Pereira, L.M.}, \bibinfo{author}{Santos, F.C.}, \bibinfo{author}{Lenaerts, T.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{To regulate or not: A social dynamics analysis of an idealised {AI} race}.
+\newblock \bibinfo{journal}{Journal of Artificial Intelligence Research} \bibinfo{volume}{69}, \bibinfo{pages}{881--921}.
+\newblock \DOIprefix\doi{10.1613/jair.1.12225}.
+%Type = Article
+\bibitem[{Hendrycks et~al.(2023)Hendrycks, Mazeika and Woodside}]{hendrycks2023overview}
+\bibinfo{author}{Hendrycks, D.}, \bibinfo{author}{Mazeika, M.}, \bibinfo{author}{Woodside, T.}, \bibinfo{year}{2023}.
+\newblock \bibinfo{title}{An overview of catastrophic {AI} risks}.
+\newblock \bibinfo{journal}{arXiv preprint arXiv:2306.12001} .
+%Type = Misc
+\bibitem[{Herr et~al.(2024)Herr, Acero, Raileanu, P{\'e}rez-Ortiz and Li}]{herrStrategicBias2024}
+\bibinfo{author}{Herr, N.}, \bibinfo{author}{Acero, F.}, \bibinfo{author}{Raileanu, R.}, \bibinfo{author}{P{\'e}rez-Ortiz, M.}, \bibinfo{author}{Li, Z.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Are large language models strategic decision makers? a study of performance and bias in two-player non-zero-sum games}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2407.04467}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2407.04467}, \href{http://arxiv.org/abs/2407.04467}{{\tt arXiv:2407.04467}}.
+%Type = Misc
+\bibitem[{Huynh et~al.(2026)}]{huynh2026cooperation}
+\bibinfo{author}{Huynh, T.K.}, et~al., \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Cooperation without adaptation: {LLM} agents in a collective-risk dilemma}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2610.22882}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2610.22882}, \href{http://arxiv.org/abs/2610.22882}{{\tt arXiv:2610.22882}}.
+%Type = Article
+\bibitem[{Imhof et~al.(2005)Imhof, Fudenberg and Nowak}]{imhof2005evolutionary}
+\bibinfo{author}{Imhof, L.A.}, \bibinfo{author}{Fudenberg, D.}, \bibinfo{author}{Nowak, M.A.}, \bibinfo{year}{2005}.
+\newblock \bibinfo{title}{Evolutionary cycles of cooperation and defection}.
+\newblock \bibinfo{journal}{Proceedings of the National Academy of Sciences} \bibinfo{volume}{102}, \bibinfo{pages}{10797--10800}.
+\newblock \DOIprefix\doi{10.1073/pnas.0502589102}.
+%Type = Misc
+\bibitem[{Lekeas and Stamatopoulos(2026)}]{lekeasNashSuppression2026}
+\bibinfo{author}{Lekeas, P.V.}, \bibinfo{author}{Stamatopoulos, G.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{How a cooperative-override circuit suppresses {N}ash play in large language models}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2604.27167}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2604.27167}, \href{http://arxiv.org/abs/2604.27167}{{\tt arXiv:2604.27167}}.
+%Type = Misc
+\bibitem[{Mousavi~Davoudi et~al.(2026)Mousavi~Davoudi, Gharagozlou, Amiri-Margavi, Gholami~Davodi and Hasani~Balyani}]{mousaviDavoudiEtAl2026}
+\bibinfo{author}{Mousavi~Davoudi, S.P.}, \bibinfo{author}{Gharagozlou, A.}, \bibinfo{author}{Amiri-Margavi, A.}, \bibinfo{author}{Gholami~Davodi, A.}, \bibinfo{author}{Hasani~Balyani, H.}, \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Same game, different story: A minimal conservative strategic robustness benchmark for large language model agents}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2607.19670}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2607.19670}, \href{http://arxiv.org/abs/2607.19670}{{\tt arXiv:2607.19670}}.
+%Type = Book
+\bibitem[{Ord(2020)}]{ord2020precipice}
+\bibinfo{author}{Ord, T.}, \bibinfo{year}{2020}.
+\newblock \bibinfo{title}{The precipice: Existential risk and the future of humanity}.
+\newblock \bibinfo{publisher}{Hachette UK}, \bibinfo{address}{London}.
+%Type = Misc
+\bibitem[{Payne and Alloui-Cros(2025)}]{payneStrategicIntelligence2025}
+\bibinfo{author}{Payne, K.}, \bibinfo{author}{Alloui-Cros, B.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Strategic intelligence in large language models: Evidence from evolutionary game theory}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2507.02618}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2507.02618}, \href{http://arxiv.org/abs/2507.02618}{{\tt arXiv:2507.02618}}.
+%Type = Misc
+\bibitem[{Pham et~al.(2026)}]{pham2026humans}
+\bibinfo{author}{Pham, P.H.}, et~al., \bibinfo{year}{2026}.
+\newblock \bibinfo{title}{Humans are more diverse: Frontier {LLMs} show extreme policies in idealised {AI} development races}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2608.01193}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2608.01193}, \href{http://arxiv.org/abs/2608.01193}{{\tt arXiv:2608.01193}}.
+%Type = Inproceedings
+\bibitem[{Piatti et~al.(2024)Piatti, Jin, Kleiman-Weiner, Sch{\"o}lkopf, Sachan and Mihalcea}]{piattiGovSim2024}
+\bibinfo{author}{Piatti, G.}, \bibinfo{author}{Jin, Z.}, \bibinfo{author}{Kleiman-Weiner, M.}, \bibinfo{author}{Sch{\"o}lkopf, B.}, \bibinfo{author}{Sachan, M.}, \bibinfo{author}{Mihalcea, R.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Cooperate or collapse: Emergence of sustainable cooperation in a society of {LLM} agents}, in: \bibinfo{booktitle}{Advances in Neural Information Processing Systems}, \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{address}{Red Hook, NY, USA}.
+\newblock \DOIprefix\doi{10.52202/079017-3548}.
+%Type = Misc
+\bibitem[{Robinson and Burden(2025)}]{robinsonBurdenFraming2025}
+\bibinfo{author}{Robinson, I.}, \bibinfo{author}{Burden, J.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Framing the game: How context shapes {LLM} decision-making}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2503.04840}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2503.04840}, \href{http://arxiv.org/abs/2503.04840}{{\tt arXiv:2503.04840}}.
+%Type = Inproceedings
+\bibitem[{Sclar et~al.(2024)Sclar, Choi, Tsvetkov and Suhr}]{sclarPromptFormatting2024}
+\bibinfo{author}{Sclar, M.}, \bibinfo{author}{Choi, Y.}, \bibinfo{author}{Tsvetkov, Y.}, \bibinfo{author}{Suhr, A.}, \bibinfo{year}{2024}.
+\newblock \bibinfo{title}{Quantifying language models' sensitivity to spurious features in prompt design or: How i learned to start worrying about prompt formatting}, in: \bibinfo{booktitle}{International Conference on Learning Representations}, \bibinfo{publisher}{OpenReview.net}, \bibinfo{address}{Vienna, Austria}. pp. \bibinfo{pages}{25055--25083}.
+\newblock \URLprefix \url{https://proceedings.iclr.cc/paper_files/paper/2024/hash/6c0e99d736da621403018ca7b32b1a4d-Abstract-Conference.html}.
+%Type = Techreport
+\bibitem[{{Stanford Institute for Human-Centered Artificial Intelligence}(2025)}]{aiindex2025}
+\bibinfo{author}{{Stanford Institute for Human-Centered Artificial Intelligence}}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{The 2025 {AI} Index Report}.
+\newblock \bibinfo{type}{Technical Report}. Stanford HAI.
+\newblock \URLprefix \url{https://hai.stanford.edu/ai-index/2025-ai-index-report}.
+%Type = Article
+\bibitem[{Traulsen et~al.(2006)Traulsen, Nowak and Pacheco}]{traulsen2006stochastic}
+\bibinfo{author}{Traulsen, A.}, \bibinfo{author}{Nowak, M.A.}, \bibinfo{author}{Pacheco, J.M.}, \bibinfo{year}{2006}.
+\newblock \bibinfo{title}{Stochastic dynamics of invasion and fixation}.
+\newblock \bibinfo{journal}{Physical Review E} \bibinfo{volume}{74}, \bibinfo{pages}{011909}.
+\newblock \DOIprefix\doi{10.1103/PhysRevE.74.011909}.
+%Type = Article
+\bibitem[{Traulsen et~al.(2007)Traulsen, Pacheco and Nowak}]{traulsen2007pairwise}
+\bibinfo{author}{Traulsen, A.}, \bibinfo{author}{Pacheco, J.M.}, \bibinfo{author}{Nowak, M.A.}, \bibinfo{year}{2007}.
+\newblock \bibinfo{title}{Pairwise comparison and selection temperature in evolutionary game dynamics}.
+\newblock \bibinfo{journal}{Journal of Theoretical Biology} \bibinfo{volume}{246}, \bibinfo{pages}{522--529}.
+\newblock \DOIprefix\doi{10.1016/j.jtbi.2007.01.002}.
+%Type = Article
+\bibitem[{Wellman et~al.(2025)Wellman, Tuyls and Greenwald}]{wellman2025empirical}
+\bibinfo{author}{Wellman, M.P.}, \bibinfo{author}{Tuyls, K.}, \bibinfo{author}{Greenwald, A.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Empirical game-theoretic analysis: A survey}.
+\newblock \bibinfo{journal}{Journal of Artificial Intelligence Research} \bibinfo{volume}{82}, \bibinfo{pages}{1017--1076}.
+\newblock \DOIprefix\doi{10.1613/jair.1.16146}.
+%Type = Misc
+\bibitem[{Zheng et~al.(2025)Zheng, Zhou and Wang}]{zhengBoundedRationality2025}
+\bibinfo{author}{Zheng, K.}, \bibinfo{author}{Zhou, J.}, \bibinfo{author}{Wang, H.}, \bibinfo{year}{2025}.
+\newblock \bibinfo{title}{Beyond nash equilibrium: Bounded rationality of {LLM}s and humans in strategic decision-making}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2506.09390}.
+\newblock \URLprefix \url{https://arxiv.org/abs/2506.09390}, \href{http://arxiv.org/abs/2506.09390}{{\tt arXiv:2506.09390}}.
+
+\end{thebibliography}
