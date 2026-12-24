@@ -54,13 +54,20 @@ def solve(s, risk):
         p = stop_p(n)
         mean += sum(m * p * F(u, n) for (u, _, _, _), m in new.items())
         mass = {k: m * (1 - p) for k, m in new.items() if p < 1}
-    path, state = [], (0, 0, 0, F(0))
+    path, dist = [], {(0, 0, 0, F(0)): F(1)}
     for r in range(CAP):
-        u, v, last, stage = state
-        qs, qu = q(r, u, v, last, stage)
-        a, b = int(qu > qs), rival(s, r, last)
-        path.append(a if qu != qs else F(1, 2))
-        state = (u + a, v + b, a, stage + PAY[(a, b)])
+        rate, new = F(0), {}
+        for (u, v, last, stage), m in dist.items():
+            qs, qu = q(r, u, v, last, stage)
+            pu = F(int(qu > qs)) if qu != qs else F(1, 2)
+            rate += m * pu
+            b = rival(s, r, last)
+            for a, pa in ((0, 1 - pu), (1, pu)):
+                if pa:
+                    k = (u + a, v + b, a, stage + PAY[(a, b)])
+                    new[k] = new.get(k, 0) + m * pa
+        path.append(rate)
+        dist = new
     return moves / rounds, mean, path
 
 

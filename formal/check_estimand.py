@@ -1,6 +1,6 @@
 """Informed best response on the same estimand and horizons as the observed table (race-mean rate),
 plus the race accounting identities. Run: python3 -I formal/check_estimand.py"""
-import contextlib, csv, io, runpy
+import contextlib, csv, io, json, runpy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -47,6 +47,7 @@ for blocks in (("A",), ("A", "B")):
             for name, val in values.items():
                 far[name] += abs(o - val) * 100 >= 10 - 1e-9
     print("  AU-AS cells >= 10 points from best response (of 15):", far)
+record = {}
 h = {key: val for key, val in horizon.items() if key[0] in "AB"}
 for e in ENDPOINTS:
     for blocks in (("A",), ("B",)):
@@ -55,4 +56,6 @@ for e in ENDPOINTS:
             continue
         c = {k: mean([sum(br[("AU", k)][2][:n]) / n for n in h[(b, e, "AU", k)]])
              - mean([sum(br[("AS", k)][2][:n]) / n for n in h[(b, e, "AS", k)]]) for k in (1, 9)}
+        record[f"{e} block {b}"] = round(100 * float(c[9] - c[1]), 1)
         print(f"  best-response interaction on realised horizons, {e} block {b}: {100*float(c[9]-c[1]):+.1f}")
+(ROOT / "results/derived/best_response/realised_horizon_interaction.json").write_text(json.dumps(record, indent=1) + "\n")

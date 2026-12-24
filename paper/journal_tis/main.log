@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.19)  9 DEC 2026 06:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.10.19)  24 DEC 2026 23:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -331,11 +331,7 @@ Package: lineno 2026/03/08 line numbers on paragraphs v5.9
 \bframesep=\dimen196
 \bframebox=\box61
 \@LN@amsmath@ams@eqpen=\count329
-) (./generated/numbers.tex) (./main.aux
-
-LaTeX Warning: Label `tab:e5gpt' multiply defined.
-
-)
+) (./generated/numbers.tex) (./main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 21.
@@ -434,48 +430,44 @@ Overfull \hbox (6.25311pt too wide) in paragraph at lines 198--205
  [][] 
  []
 
-(./generated/tab_e5gpt.tex)
-Overfull \hbox (6.25311pt too wide) in paragraph at lines 214--221
+[12] [13] (./generated/tab_invasion.tex) [14] [15] (./generated/tab_tip.tex)
+Overfull \hbox (1.72618pt too wide) in paragraph at lines 264--273
  [][] 
  []
 
-[12] [13] [14] (./generated/tab_invasion.tex) [15] (./generated/tab_tip.tex)
-Overfull \hbox (1.72618pt too wide) in paragraph at lines 282--291
- [][] 
- []
-
-<figures/egt_tip_intervals.pdf, id=432, 530.0923pt x 255.1111pt>
+<figures/egt_tip_intervals.pdf, id=428, 530.0923pt x 255.1111pt>
 File: figures/egt_tip_intervals.pdf Graphic file (type pdf)
 <use figures/egt_tip_intervals.pdf>
-Package pdftex.def Info: figures/egt_tip_intervals.pdf  used on input line 295.
+Package pdftex.def Info: figures/egt_tip_intervals.pdf  used on input line 277.
 (pdftex.def)             Requested size: 390.0pt x 187.69708pt.
 [16] [17 <./figures/egt_tip_intervals.pdf>]
-<figures/egt_risk_lever.pdf, id=462, 546.38693pt x 240.19939pt>
+<figures/egt_risk_lever.pdf, id=457, 546.38693pt x 240.19939pt>
 File: figures/egt_risk_lever.pdf Graphic file (type pdf)
 <use figures/egt_risk_lever.pdf>
-Package pdftex.def Info: figures/egt_risk_lever.pdf  used on input line 316.
+Package pdftex.def Info: figures/egt_risk_lever.pdf  used on input line 298.
 (pdftex.def)             Requested size: 390.0pt x 171.4517pt.
- [18] [19 <./figures/egt_risk_lever.pdf>] [20] [21]
-Overfull \hbox (1.24467pt too wide) in paragraph at lines 359--360
+ [18 <./figures/egt_risk_lever.pdf>] [19] [20] [21]
+Overfull \hbox (1.24467pt too wide) in paragraph at lines 341--342
 \T1/cmr/m/n/12 com-mu-ni-ca-tion, reg-u-la-tion, het-ero-ge-neous firm size and col-lec-tive harm.
  []
 
-[22{/Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [23] [24]
-Overfull \hbox (15.25645pt too wide) in paragraph at lines 389--389
+[22{/Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [23]
+Overfull \hbox (15.25645pt too wide) in paragraph at lines 371--371
 []\T1/cmr/bx/n/12 Evolutionary anal-y-sis: de-clared rules, in-puts and checks 
  []
 
-<figures/egt_beta_sweep.pdf, id=528, 528.81941pt x 220.93698pt>
+[24]
+<figures/egt_beta_sweep.pdf, id=524, 528.81941pt x 220.93698pt>
 File: figures/egt_beta_sweep.pdf Graphic file (type pdf)
 <use figures/egt_beta_sweep.pdf>
-Package pdftex.def Info: figures/egt_beta_sweep.pdf  used on input line 398.
+Package pdftex.def Info: figures/egt_beta_sweep.pdf  used on input line 380.
 (pdftex.def)             Requested size: 390.0pt x 162.93791pt.
-<figures/egt_risk_lever_fixed.pdf, id=529, 529.07225pt x 204.93413pt>
+<figures/egt_risk_lever_fixed.pdf, id=525, 529.07225pt x 204.93413pt>
 File: figures/egt_risk_lever_fixed.pdf Graphic file (type pdf)
 <use figures/egt_risk_lever_fixed.pdf>
-Package pdftex.def Info: figures/egt_risk_lever_fixed.pdf  used on input line 405.
+Package pdftex.def Info: figures/egt_risk_lever_fixed.pdf  used on input line 387.
 (pdftex.def)             Requested size: 390.0pt x 151.06725pt.
-[25] (./main.bbl [26 <./figures/egt_beta_sweep.pdf>] [27 <./figures/egt_risk_lever_fixed.pdf>]
+ [25 <./figures/egt_beta_sweep.pdf>] (./main.bbl [26 <./figures/egt_risk_lever_fixed.pdf>]
 Underfull \hbox (badness 1997) in paragraph at lines 67--72
 []\T1/cmr/m/n/12 Fernández Domin-gos, E., Han, T.A., 2026.  Falling be-hind drives
  []
@@ -485,7 +477,7 @@ Underfull \hbox (badness 3492) in paragraph at lines 67--72
 \T1/cmr/m/n/12 un-safe de-vel-op-ment in an ide-alised ai race ex-per-i-ment.  arXiv
  []
 
-
+[27]
 Underfull \hbox (badness 1675) in paragraph at lines 91--96
 []\T1/cmr/m/n/12 Gruetzemacher, R., Avin, S., Fox, J., Saeri, A.K., 2025.  Strate-
  []
@@ -515,7 +507,7 @@ Underfull \hbox (badness 2065) in paragraph at lines 160--165
 \T1/cmr/m/n/12 show ex-treme poli-cies in ide-alised AI de-vel-op-ment races.  arXiv
  []
 
-[29]
+
 Underfull \hbox (badness 3343) in paragraph at lines 177--181
 []\T1/cmr/m/n/12 Sclar, M., Choi, Y., Tsvetkov, Y., Suhr, A., 2024.  Quan-ti-fy-
  []
@@ -545,31 +537,27 @@ Underfull \hbox (badness 10000) in paragraph at lines 177--181
 []$\T1/cmtt/m/n/12 https : / / proceedings . iclr . cc / paper _ files / paper / 2024 / hash /
  []
 
-) [30] (./main.aux)
+[29]) [30] (./main.aux)
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
-
-
-LaTeX Warning: There were multiply-defined labels.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 885CD6B07B02419B743AB490563AFCFA;5893.
  ) 
 Here is how much of TeX's memory you used:
- 13674 strings out of 467050
- 220346 string characters out of 5398377
- 651028 words of memory out of 5000000
- 42745 multiletter control sequences out of 15000+600000
+ 13672 strings out of 467050
+ 220304 string characters out of 5398377
+ 651253 words of memory out of 5000000
+ 42747 multiletter control sequences out of 15000+600000
  646554 words of font info for 87 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 74i,8n,79p,1816b,631s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 74i,8n,79p,1816b,637s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfcc1000.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfcc1095.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfcc1200.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfrm0800.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfrm1728.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfss0800.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sfti1200.pfb></Users/duyminh12122005/Library/TinyTeX/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb>
-Output written on main.pdf (30 pages, 673528 bytes).
+Output written on main.pdf (30 pages, 671803 bytes).
 PDF statistics:
- 829 PDF objects out of 1000 (max. 8388607)
- 669 compressed objects within 7 object streams
- 127 named destinations out of 1000 (max. 500000)
+ 823 PDF objects out of 1000 (max. 8388607)
+ 664 compressed objects within 7 object streams
+ 125 named destinations out of 1000 (max. 500000)
  236 words of extra memory for PDF output out of 10000 (max. 10000000)
 

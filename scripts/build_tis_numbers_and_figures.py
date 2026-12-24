@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -17,6 +18,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import analyze_egt_llm_population as egt  # noqa: E402
 
 matplotlib.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 8.5, "axes.spines.top": False,
                             "axes.spines.right": False, "font.family": "DejaVu Sans"})
@@ -48,11 +52,51 @@ def pp(x: float, signed: bool = False, nd: int = 1) -> str:
     return s.replace("-", "$-$")
 
 
-def crossing(grid: np.ndarray, y: np.ndarray, level: float = 0.5):
+def crossing(grid: np.ndarray, y: np.ndarray, curve, level: float = 0.5):
+    """First downward crossing: bracketed on the stored grid, then bisected on the model itself."""
     for i in range(len(grid) - 1):
         if y[i] >= level > y[i + 1]:
-            return float(grid[i] + (grid[i + 1] - grid[i]) * (y[i] - level) / (y[i] - y[i + 1]))
+            lo, hi = float(grid[i]), float(grid[i + 1])
+            assert max(abs(curve(lo) - y[i]), abs(curve(hi) - y[i + 1])) < 1e-9
+            for _ in range(20):
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if curve(mid) >= level else (lo, mid)
+            return (lo + hi) / 2
     return None
+
+
+_US, _LOADED = egt.scripted_unsafe(), {}
+_M1, _M9 = egt.scripted_matrix(0.1), egt.scripted_matrix(0.9)
+
+
+def _affine_scripted_matrix(p: float) -> dict[tuple[str, str], float]:
+    """Expected payoffs are affine in the true risk, so two exact matrices fix every other one."""
+    w = (p - 0.1) / 0.8
+    return {k: (1 - w) * _M1[k] + w * _M9[k] for k in _M1}
+
+
+egt.scripted_matrix = _affine_scripted_matrix
+
+
+def reference_curve(beta: float):
+    names = list(egt.SCRIPTED)
+    return lambda p: egt.unsafe_rate(egt.stationary(names, egt.scripted_matrix(p), beta)[0], _US, None)
+
+
+def endpoint_curve(endpoint: str, beta: float, behaviour_risk: float | None = None):
+    slug = next(s for s, e in egt.ENDPOINTS.items() if e == endpoint)
+
+    def curve(p: float) -> float:
+        if behaviour_risk is None:
+            names, m, u = egt.matched_matrix(slug, p, _LOADED)
+        else:
+            key = (slug, behaviour_risk)
+            if key not in _LOADED:
+                _LOADED[key] = egt.load_endpoint(*key)
+            names, m, u = egt.build_matrix(_LOADED[key], p, None)
+        return egt.unsafe_rate(egt.stationary(names, m, beta)[0], _US, u)
+
+    return curve
 
 
 def main() -> None:
@@ -123,14 +167,14 @@ def main() -> None:
     # risk-lever crossings (beta=0.01)
     grid = np.array(sorted(cf.true_risk.unique()))
     sc = g4[g4.beta == 0.01].set_index("true_risk").unsafe_rate.loc[grid].values
-    p50s = crossing(grid, sc)
+    p50s = crossing(grid, sc, reference_curve(0.01))
     mac("leverScriptedHalf", f"{p50s:.2f}")
     mac("leverScriptedUnsafeNine", pp(g4[(g4.beta == 0.01) & (g4.true_risk == 0.9)].unsafe_rate.iloc[0], nd=0))
     mac("leverScriptedAtHalf", pp(g4[(g4.beta == 0.01) & (g4.true_risk == 0.5)].unsafe_rate.iloc[0], nd=0))
     for e in ORDER:
         for b0 in (0.9, 0.6):
             y = cf[(cf.endpoint == e) & (cf.behaviour_risk == b0) & (cf.beta == 0.01)].set_index("true_risk").unsafe_with_L.loc[grid].values
-            c = crossing(grid, y)
+            c = crossing(grid, y, endpoint_curve(e, 0.01, b0))
             mac(f"leverHalf{KEY[e]}{RW[b0]}", f"{c:.2f}" if c is not None else "none")
             mac(f"leverAtNinetyPct{KEY[e]}{RW[b0]}", pp(float(y[list(grid).index(0.9)]), nd=0))
     # dominant strategy switch in the four-strategy model, beta 2
@@ -146,12 +190,12 @@ def main() -> None:
     tipped_set = list(st[(st.risk == 0.9) & (st.beta == 0.01) & (st.tip == "toward unsafe")].endpoint)
     mac("tippedCount", str(len(tipped_set)))
     g2all = g4[g4.beta == 2.0].set_index("true_risk").unsafe_rate.loc[grid].values
-    mac("leverScriptedHalfTwo", (lambda c: f"{c:.2f}" if c is not None else "none")(crossing(grid, g2all)))
+    mac("leverScriptedHalfTwo", (lambda c: f"{c:.2f}" if c is not None else "none")(crossing(grid, g2all, reference_curve(2.0))))
     halves = {}
     for e in ORDER:
         for b, bn in ((0.01, "Hundredth"), (2.0, "Two")):
             y = mc[(mc.endpoint == e) & (mc.beta == b)].set_index("true_risk").unsafe_with_L.loc[grid].values
-            c = crossing(grid, y)
+            c = crossing(grid, y, endpoint_curve(e, b))
             halves[(e, bn)] = c
             mac(f"matchHalf{KEY[e]}{bn}", f"{c:.2f}" if c is not None else "none")
             mac(f"matchAtNinety{KEY[e]}{bn}", pp(float(y[list(grid).index(0.9)]), nd=0))
@@ -161,7 +205,7 @@ def main() -> None:
         mac(f"matchHalfMin{bn}", f"{min(vals):.2f}" if vals else "none")
         mac(f"matchHalfMax{bn}", f"{max(vals):.2f}" if vals else "none")
     fixed = [cf[(cf.endpoint == e) & (cf.behaviour_risk == 0.9) & (cf.beta == 0.01)].set_index("true_risk").unsafe_with_L.loc[grid].values for e in tipped_set]
-    fx = [crossing(grid, y) for y in fixed]
+    fx = [crossing(grid, y, endpoint_curve(e, 0.01, 0.9)) for e, y in zip(tipped_set, fixed)]
     fx = [c for c in fx if c is not None]
     mac("fixedHalfMin", f"{min(fx):.2f}")
     mac("fixedHalfMax", f"{max(fx):.2f}")
