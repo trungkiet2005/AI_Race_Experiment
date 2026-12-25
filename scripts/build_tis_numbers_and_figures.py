@@ -20,7 +20,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import analyze_egt_llm_population as egt  # noqa: E402
+import analyze_egt_llm_population as egt
 
 matplotlib.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 8.5, "axes.spines.top": False,
                             "axes.spines.right": False, "font.family": "DejaVu Sans"})
@@ -53,7 +53,6 @@ def pp(x: float, signed: bool = False, nd: int = 1) -> str:
 
 
 def crossing(grid: np.ndarray, y: np.ndarray, curve, level: float = 0.5):
-    """First downward crossing: bracketed on the stored grid, then bisected on the model itself."""
     for i in range(len(grid) - 1):
         if y[i] >= level > y[i + 1]:
             lo, hi = float(grid[i]), float(grid[i + 1])
@@ -70,7 +69,6 @@ _M1, _M9 = egt.scripted_matrix(0.1), egt.scripted_matrix(0.9)
 
 
 def _affine_scripted_matrix(p: float) -> dict[tuple[str, str], float]:
-    """Expected payoffs are affine in the true risk, so two exact matrices fix every other one."""
     w = (p - 0.1) / 0.8
     return {k: (1 - w) * _M1[k] + w * _M9[k] for k in _M1}
 

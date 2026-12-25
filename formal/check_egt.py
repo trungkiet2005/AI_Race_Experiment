@@ -1,5 +1,3 @@
-"""Independent rebuild of the five-strategy game: exact reference payoffs, fixation by the product
-formula, stationary law by the Markov chain tree theorem. Run: python3 -I formal/check_egt.py"""
 import csv
 from fractions import Fraction as F
 from itertools import product

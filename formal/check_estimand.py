@@ -1,5 +1,3 @@
-"""Informed best response on the same estimand and horizons as the observed table (race-mean rate),
-plus the race accounting identities. Run: python3 -I formal/check_estimand.py"""
 import contextlib, csv, io, json, runpy
 from pathlib import Path
 

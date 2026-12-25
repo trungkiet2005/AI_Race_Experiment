@@ -1,5 +1,3 @@
-"""Exact-fraction best response against the four scripted rivals (independent of scripts/).
-Run: python3 -I formal/check_best_response.py"""
 from fractions import Fraction as F
 from functools import lru_cache
 

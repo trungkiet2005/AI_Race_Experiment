@@ -1,4 +1,3 @@
-"""Exact beta=2 long-run Unsafe rate between the 0.05 grid points. Run: python3 -I formal/check_lever_beta2.py"""
 import contextlib, io, runpy
 from pathlib import Path
 
